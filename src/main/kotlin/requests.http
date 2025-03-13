@@ -1,0 +1,4 @@
+### Create User
+GET http://localhost:8080/users/1
+accept: application/json
+
