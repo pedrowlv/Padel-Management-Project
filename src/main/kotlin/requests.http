@@ -1,4 +1,13 @@
-### Create User
+### Get User
 GET http://localhost:8080/users/1
 accept: application/json
+
+### Create User
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "JohnDoe",
+  "email": "pedrotest@gmail.com"
+}
 

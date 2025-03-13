@@ -1,7 +1,7 @@
 package http_server
 
 
-import http_webApi.getUser
+import http_webApi.*
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
 import org.http4k.core.Request
@@ -30,6 +30,7 @@ fun main()  {
     val userRoutes =
         routes(
             "/{number}" bind GET to ::getUser,
+            "/" bind POST to ::createUser,
         )
 
     val app =
