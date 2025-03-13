@@ -6,11 +6,10 @@ import http.Email
 import http.User
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 
 class CourtTests {
-
     @Test
     fun `Court is created successfully`() {
         // Arrange
@@ -40,9 +39,10 @@ class CourtTests {
         val club = Club(cid, clubName, owner)
 
         // Act & Assert
-        val exception = assertFailsWith<IllegalArgumentException> {
-            Court(100, "", club)
-        }
+        val exception =
+            assertFailsWith<IllegalArgumentException> {
+                Court(100, "", club)
+            }
 
         assertEquals("Court name cannot be empty", exception.message)
     }

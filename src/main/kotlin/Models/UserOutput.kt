@@ -5,8 +5,10 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @Serializable
-class UserOutput @OptIn(ExperimentalUuidApi::class) constructor(val uid: Int, val name: String, val token: Uuid) {
-    init {
-        require(name.isNotEmpty()) { "Invalid name" }
+class UserOutput
+    @OptIn(ExperimentalUuidApi::class)
+    constructor(val uid: Int, val name: String, val token: Uuid) {
+        init {
+            require(name.isNotEmpty()) { "Invalid name" }
+        }
     }
-}

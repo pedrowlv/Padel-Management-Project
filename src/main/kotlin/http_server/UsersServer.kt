@@ -1,14 +1,10 @@
 package http_server
 
-
 import http_webApi.*
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
 import org.http4k.core.Request
-import org.http4k.core.Response
-import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.bind
-import org.http4k.routing.path
 import org.http4k.routing.routes
 import org.http4k.server.Jetty
 import org.http4k.server.asServer
@@ -26,20 +22,27 @@ fun logRequest(request: Request) {
     )
 }
 
-fun main()  {
+fun main() {
     val userRoutes =
         routes(
             "/{number}" bind GET to ::getUser,
             "/" bind POST to ::createUser,
         )
 
+    val clubRoutes =
+        routes(
+            "/" bind GET to ::getClubs,
+        )
+
     val app =
         routes(
             "users" bind userRoutes,
+            "clubs" bind clubRoutes,
         )
 
     val jettyServer = app.asServer(Jetty(8080)).start()
     logger.info("server started listening")
+    logger.info("ta nice")
 
     readln()
     jettyServer.stop()

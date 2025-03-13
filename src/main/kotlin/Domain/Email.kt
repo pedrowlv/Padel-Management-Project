@@ -6,5 +6,4 @@ data class Email(val email: String) {
         require('@' in email) { "Invalid email" }
         require(email.matches(emailRegex)) { "Invalid email" }
     }
-
 }

@@ -11,3 +11,6 @@ Content-Type: application/json
   "email": "pedrotest@gmail.com"
 }
 
+### Get Clubs
+GET http://localhost:8080/clubs/?limit=6&skip=0
+

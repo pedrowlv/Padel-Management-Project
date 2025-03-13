@@ -5,11 +5,10 @@ import http.Email
 import http.User
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 
 class ClubTests {
-
     @Test
     fun `Club is created successfully`() {
         // Arrange
@@ -33,9 +32,10 @@ class ClubTests {
         val owner = User(1, "Pedro", Email("pedrols@gmail.com"))
 
         // Act & Assert
-        val exception = assertFailsWith<IllegalArgumentException> {
-            Club(11, "", owner)
-        }
+        val exception =
+            assertFailsWith<IllegalArgumentException> {
+                Club(11, "", owner)
+            }
 
         assertEquals("Club name cannot be empty", exception.message)
     }

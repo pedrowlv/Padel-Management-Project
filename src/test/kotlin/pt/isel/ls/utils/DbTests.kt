@@ -7,7 +7,7 @@ import kotlin.test.assertTrue
 
 class DbTests {
     @Test
-    fun readDb()  {
+    fun readDb() {
         val dataSource = PGSimpleDataSource()
         val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
         dataSource.setURL(jdbcDatabaseURL)

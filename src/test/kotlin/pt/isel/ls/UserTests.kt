@@ -4,11 +4,10 @@ import http.Email
 import http.User
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
 
 class UserTests {
-
     @Test
     fun `User is created successfully`() {
         // Arrange
@@ -34,9 +33,10 @@ class UserTests {
         val email = Email("pedrols@gmail.com")
 
         // Act & Assert
-        val exception = assertFailsWith<IllegalArgumentException> {
-            User(uid, invalidName, email)
-        }
+        val exception =
+            assertFailsWith<IllegalArgumentException> {
+                User(uid, invalidName, email)
+            }
 
         assertEquals("Username must contain only letters", exception.message)
     }
@@ -49,9 +49,10 @@ class UserTests {
         val email = Email("pedrols@gmail.com")
 
         // Act & Assert
-        val exception = assertFailsWith<IllegalArgumentException> {
-            User(uid, invalidName, email)
-        }
+        val exception =
+            assertFailsWith<IllegalArgumentException> {
+                User(uid, invalidName, email)
+            }
 
         assertEquals("User name cannot be empty", exception.message)
     }

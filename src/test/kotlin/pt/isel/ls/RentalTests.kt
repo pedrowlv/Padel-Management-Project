@@ -5,14 +5,13 @@ import http.Court
 import http.Email
 import http.Rental
 import http.User
+import java.util.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertFailsWith
-import java.util.*
+import kotlin.test.assertNotNull
 
 class RentalTests {
-
     @Test
     fun `Rental is created successfully`() {
         // Arrange
@@ -64,9 +63,10 @@ class RentalTests {
         val invalidDuration = -1 // Invalid duration (negative)
 
         // Act & Assert
-        val exception = assertFailsWith<IllegalArgumentException> {
-            Rental(200, rentalDate, invalidDuration, user, court)
-        }
+        val exception =
+            assertFailsWith<IllegalArgumentException> {
+                Rental(200, rentalDate, invalidDuration, user, court)
+            }
 
         assertEquals("Duration must be positive", exception.message)
     }
@@ -88,10 +88,10 @@ class RentalTests {
         val court = Court(crid, courtName, club)
 
         // Act & Assert
-        val exception = assertFailsWith<IllegalArgumentException> {
-            Rental(200, Date(0), 2, user, court) // Invalid date
-            
-        }
+        val exception =
+            assertFailsWith<IllegalArgumentException> {
+                Rental(200, Date(0), 2, user, court) // Invalid date
+            }
 
         assertEquals("Rental date must be in the future", exception.message)
     }
