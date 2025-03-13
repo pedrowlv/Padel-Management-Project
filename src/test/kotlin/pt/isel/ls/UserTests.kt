@@ -5,6 +5,7 @@ import http.User
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
+import kotlin.test.assertFailsWith
 
 class UserTests {
 
@@ -26,11 +27,32 @@ class UserTests {
     }
 
     @Test
-    fun `Username can only be written with letters`(){
+    fun `Username can only be written with letters`() {
+        // Arrange
         val uid = 1
-        val name = "pedro123"
+        val invalidName = "pedro123" // Invalid name with numbers
         val email = Email("pedrols@gmail.com")
 
-        assert
+        // Act & Assert
+        val exception = assertFailsWith<IllegalArgumentException> {
+            User(uid, invalidName, email)
+        }
+
+        assertEquals("Username must contain only letters", exception.message)
+    }
+
+    @Test
+    fun `Username cannot be empty`() {
+        // Arrange
+        val uid = 1
+        val invalidName = "" // Invalid empty name
+        val email = Email("pedrols@gmail.com")
+
+        // Act & Assert
+        val exception = assertFailsWith<IllegalArgumentException> {
+            User(uid, invalidName, email)
+        }
+
+        assertEquals("User name cannot be empty", exception.message)
     }
 }

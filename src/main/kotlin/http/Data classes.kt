@@ -3,13 +3,32 @@ package http
 import kotlinx.serialization.Serializable
 import java.util.*
 
-data class User(val uid: Int, val name: String, val email: Email)
+data class User(val uid: Int, val name: String, val email: Email){
+    init {
+        require(name.isNotBlank()) { "User name cannot be empty" }
+        require(name.matches("[a-zA-Z]+".toRegex())) { "Username must contain only letters" }
+    }
+}
 
-data class Club(val cid: Int, val name: String, val owner: User)
 
-data class Court(val crid: Int, val name: String, val club: Club)
+data class Club(val cid: Int, val name: String, val owner: User){
+    init {
+        require(name.isNotBlank()) { "Club name cannot be empty" }
+    }
+}
 
-data class Rental(val rid: Int, val date: Date, val user: User, val court: Court)
+data class Court(val crid: Int, val name: String, val club: Club){
+    init {
+        require(name.isNotBlank()) { "Court name cannot be empty" }
+    }
+}
+
+data class Rental(val rid: Int, val date: Date, val duration: Int, val user: User, val court: Court){
+    init {
+        require(duration > 0) { "Duration must be positive" }
+        require(date.after(Date())) { "Rental date must be in the future" }
+    }
+}
 
 data class Email(val email: String) {
     init {
