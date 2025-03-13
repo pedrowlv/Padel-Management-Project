@@ -1,7 +1,9 @@
-package http
+package http_server
 
-import kotlinx.serialization.json.Json
+
+import http_webApi.getUser
 import org.http4k.core.Method.GET
+import org.http4k.core.Method.POST
 import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status.Companion.OK
@@ -13,18 +15,6 @@ import org.http4k.server.asServer
 import org.slf4j.LoggerFactory
 
 private val logger = LoggerFactory.getLogger("PadleServer")
-
-val users =
-    mutableListOf(
-        User(1, "Alice", Email("alice04@gmail.com"))
-    )
-
-fun getUser(request: Request): Response {
-    logRequest(request)
-    return Response(OK)
-        .header("Content-Type", "application/json")
-        .body(Json.encodeToString(users.find { it.uid == request.path("number")?.toInt() }))
-}
 
 fun logRequest(request: Request) {
     logger.info(
