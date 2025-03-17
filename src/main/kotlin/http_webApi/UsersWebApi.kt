@@ -10,14 +10,14 @@ import org.http4k.core.Response
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.path
 
-fun getUser(request: Request): Response {
+fun sGetUser(request: Request): Response {
     logRequest(request)
     return Response(OK)
         .header("Content-Type", "application/json")
         .body(Json.encodeToString(sGetUsers(request.path("number")?.toInt())))
 }
 
-fun createUser(request: Request): Response {
+fun sCreateUser(request: Request): Response {
     logRequest(request)
     val body = request.bodyString()
     val userInput = Json.decodeFromString<UserInput>(body)

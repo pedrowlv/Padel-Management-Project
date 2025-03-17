@@ -7,10 +7,32 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "JohnDoe",
+  "name": "pedro",
   "email": "pedrotest@gmail.com"
 }
 
 ### Get Clubs
-GET http://localhost:8080/clubs/?limit=6&skip=0
+GET http://localhost:8080/clubs/?limit=3&skip=0
+accept: application/json
+
+### Get club
+GET http://localhost:8080/clubs/1
+accept: application/json
+
+### Create Club
+POST http://localhost:8080/clubs
+Authorization: 8a96586e-c389-4712-a854-8263fdd920f5
+Content-Type: application/json
+
+{
+  "name": "PadleUnited"
+}
+
+### Get Court By Id
+GET http://localhost:8080/courts?crid=1
+accept: application/json
+
+### Get Courts By Club
+GET http://localhost:8080/courts/clubs?cid=1&limit=3&skip=0
+accept: application/json
 

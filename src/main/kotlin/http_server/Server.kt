@@ -25,19 +25,29 @@ fun logRequest(request: Request) {
 fun main() {
     val userRoutes =
         routes(
-            "/{number}" bind GET to ::getUser,
-            "/" bind POST to ::createUser,
+            "/{number}" bind GET to ::sGetUser,
+            "/" bind POST to ::sCreateUser,
         )
 
     val clubRoutes =
         routes(
             "/" bind GET to ::getClubs,
+            "/{cid}" bind GET to ::getClubById,
+            "/" bind POST to ::createClubs
+        )
+
+    val courtRoutes =
+        routes(
+            "/" bind GET to ::getCourtsByClubId,
+            "/clubs/" bind GET to ::getCourtById,
+           // "/" bind POST to ::createCourt
         )
 
     val app =
         routes(
             "users" bind userRoutes,
             "clubs" bind clubRoutes,
+            "courts" bind courtRoutes
         )
 
     val jettyServer = app.asServer(Jetty(8080)).start()

@@ -1,5 +1,9 @@
 package pt.isel.ls
 
+import Domain.Club
+import Domain.Court
+import Domain.Email
+import Domain.User
 import http.Club
 import http.Court
 import http.Email
