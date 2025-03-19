@@ -1,6 +1,5 @@
 package Models
 
-import Domain.Club
 import kotlinx.serialization.Serializable
 
 @Serializable

@@ -2,7 +2,6 @@ package Models
 
 import kotlinx.serialization.Serializable
 import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
 
 @Serializable
 class UserOutput

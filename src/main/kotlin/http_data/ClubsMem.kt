@@ -18,17 +18,22 @@ fun getClubs(
     skip: Int,
 ): List<ClubOutput> {
     val returnClubs = clubs.drop(skip).take(limit)
-    return returnClubs.map{ ClubOutput(it.cid, it.name, it.owner) }
+    return returnClubs.map { ClubOutput(it.cid, it.name, it.owner) }
 }
 
-fun getCLubById(cid: Int): ClubOutput{
+fun getCLubById(cid: Int): ClubOutput?  {
     val output = clubs.find { it.cid == cid }
-    return ClubOutput(output!!.cid, output.name, output.owner)
+    if (output == null) return null
+    return ClubOutput(output.cid, output.name, output.owner)
 }
 
-fun createClubs(name: String, token: String): ClubOutput{
+fun createClubs(
+    name: String,
+    token: String,
+): ClubOutput?  {
     val nextCid = (clubs.maxOfOrNull { it.cid } ?: 0) + 1
     val user = users.find { it.token == token }
-    clubs.add(Club(nextCid, name, UserOutput(user!!.uid, user.name, user.token)))
+    if (user == null) return null
+    clubs.add(Club(nextCid, name, UserOutput(user.uid, user.name, user.token)))
     return ClubOutput(nextCid, name, UserOutput(user.uid, user.name, user.token))
 }

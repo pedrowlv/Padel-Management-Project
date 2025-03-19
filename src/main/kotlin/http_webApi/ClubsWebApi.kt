@@ -11,7 +11,6 @@ import org.http4k.core.Response
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.path
 
-
 fun getClubs(request: Request): Response {
     logRequest(request)
     val limit = request.query("limit")?.toInt() ?: 2
@@ -29,8 +28,7 @@ fun getClubById(request: Request): Response {
         .body(Json.encodeToString(sGetClubsById(cid)))
 }
 
-
-fun createClubs(request: Request): Response{
+fun createClubs(request: Request): Response  {
     logRequest(request)
     val body = request.bodyString()
     val clubName = Json.decodeFromString<ClubInput>(body)
@@ -39,4 +37,3 @@ fun createClubs(request: Request): Response{
         .header("Content-Type", "application/json")
         .body(Json.encodeToString(sCreateClubs(clubName.name, token)))
 }
-

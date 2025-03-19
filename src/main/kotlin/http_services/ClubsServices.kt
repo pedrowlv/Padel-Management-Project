@@ -10,16 +10,15 @@ fun sGetClubs(
     skip: Int,
 ) = getClubs(limit, skip)
 
-
-fun sGetClubsById(cid: Int): ClubOutput?{
-    if(cid <= 0 ) return null
+fun sGetClubsById(cid: Int): ClubOutput?  {
+    if (cid <= 0) return null
     return getCLubById(cid)
 }
 
 fun sCreateClubs(
     name: String,
     token: String,
-): ClubOutput?{
+): ClubOutput?  {
     if (name.isEmpty()) return null
     return createClubs(name, token)
 }

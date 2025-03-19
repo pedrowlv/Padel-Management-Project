@@ -33,21 +33,27 @@ fun main() {
         routes(
             "/" bind GET to ::getClubs,
             "/{cid}" bind GET to ::getClubById,
-            "/" bind POST to ::createClubs
+            "/" bind POST to ::createClubs,
         )
 
     val courtRoutes =
         routes(
-            "/" bind GET to ::getCourtsByClubId,
-            "/clubs/" bind GET to ::getCourtById,
-           // "/" bind POST to ::createCourt
+            "/clubs/" bind GET to ::getCourtsByClubId,
+            "/" bind GET to ::getCourtById,
+            "/" bind POST to ::createCourt,
+        )
+
+    val rentalRoutes =
+        routes(
+            "/{rid}" bind GET to ::getRentalDetails,
         )
 
     val app =
         routes(
             "users" bind userRoutes,
             "clubs" bind clubRoutes,
-            "courts" bind courtRoutes
+            "courts" bind courtRoutes,
+            "rentals" bind rentalRoutes,
         )
 
     val jettyServer = app.asServer(Jetty(8080)).start()

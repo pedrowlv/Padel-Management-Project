@@ -1,0 +1,6 @@
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\[0mRentalTests.kt[90m:[0m8[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\[0mRentalTests.kt[90m:[0m124[90m:1:[0m a block comment may not be preceded by a block comment [90m(standard:no-consecutive-comments)[0m
+
+Summary error count (descending) by rule:
+  standard:no-consecutive-comments: 1
+  standard:no-wildcard-imports: 1

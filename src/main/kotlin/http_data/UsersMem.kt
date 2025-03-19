@@ -5,16 +5,15 @@ import Models.*
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-@OptIn(ExperimentalUuidApi::class)
 val users =
     mutableListOf(
         User(1, "Alice", Email("aliceForTest@gmail.com"), "8a96586e-c389-4712-a854-8263fdd920f5"),
     )
 
-
-fun getUsers(id: Int): UserOutput?  {
-    val userFound = users.find { it.uid == id }
-    return userFound?.let { UserOutput(it.uid, it.name, it.token) }
+fun getUsers(id: Int): UserOutput? {
+    val user = users.find { it.uid == id }
+    if (user == null) return null
+    return UserOutput(user.uid, user.name, user.token)
 }
 
 @OptIn(ExperimentalUuidApi::class)
