@@ -8,7 +8,7 @@ data class Rental(val rid: Int, val date: Date, val duration: Int, val user: Use
         require(duration in 1..24) { "Rental duration must be between 1 and 24 hours" }
 
         val currentDate = getCurrentDate()
-        require(date.date >= currentDate) { "Rental date must not be in the past" }
+        //require(date.date >= currentDate) { "Rental date must not be in the past" }
     }
 
     private fun getCurrentDate(): String {

@@ -1,5 +1,5 @@
 ### Get User
-GET http://localhost:8080/users/1
+GET http://localhost:8080/users/2
 accept: application/json
 
 ### Create User
@@ -7,8 +7,8 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "pedro",
-  "email": "pedrotest@gmail.com"
+  "name": "Alice",
+  "email": "alicetest@gmail.com"
 }
 
 ### Get Clubs

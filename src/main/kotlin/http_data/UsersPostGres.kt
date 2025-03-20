@@ -4,45 +4,55 @@ import Domain.Email
 import Domain.User
 import Interfaces.UsersData
 import org.postgresql.ds.PGSimpleDataSource
+import java.sql.Connection
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 
 class UsersPostGres: UsersData {
 
-    fun connect(): PGSimpleDataSource {
+    fun connect(): Connection {
         val dataSource = PGSimpleDataSource()
-        val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
-        dataSource.setURL(jdbcDatabaseURL)
-        return dataSource
+       //val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
+        //dataSource.setURL(jdbcDatabaseURL)
+        dataSource.setURL("jdbc:postgresql://localhost/postgres?user=postgres&password=pedrowlv")
+        return dataSource.getConnection()
     }
 
     override fun getUsers(uid: Int): User? {
 
         val connection = connect()
+        connection.autoCommit = false
 
-        connection.getConnection().use {
+        connection.use {
             val stm = it.prepareStatement("SELECT * FROM users WHERE uid = ?")
             stm.setInt(1,uid)
             val rs = stm.executeQuery()
+            connection.commit()
+            it.close()
             if(rs.next()){
-                return User(rs.getInt("id"), rs.getString("name"), Email( rs.getString("email")), rs.getString("token"))
+                return User(rs.getInt("uid"), rs.getString("name"), Email( rs.getString("email")), rs.getString("token"))
             }
             else{
-                it.close()
                 return null
             }
+
         }
     }
 
     @OptIn(ExperimentalUuidApi::class)
     override fun createUser(name: String, email: Email): User {
+
         val connection = connect()
+
+        connection.autoCommit = false
+
         val nextUid = Uuid.random().toString()
-        connection.connection.use {
-            val stmForId = it.prepareStatement("SELECT id FROM users ORDER BY id DESC LIMIT 1")
+
+        connection.use {
+            val stmForId = it.prepareStatement("SELECT uid FROM users ORDER BY uid DESC LIMIT 1")
             val rsForId = stmForId.executeQuery()
-            val nextId = if (rsForId.next()) rsForId.getInt("id") + 1 else 1
+            val nextId = if (rsForId.next()) rsForId.getInt("uid") + 1 else 1
             val stm = it.prepareStatement("INSERT INTO users (uid, name, email, token) VALUES (?, ?, ?, ?)")
             stm.setInt(1, nextId)
             stm.setString(2, name)
@@ -52,8 +62,11 @@ class UsersPostGres: UsersData {
             val output = it.prepareStatement("SELECT * FROM users WHERE uid = ?")
             output.setInt(1, nextId)
             val rs = output.executeQuery()
+            connection.commit()
+            it.close()
             return if (rs.next()) {
-                User(rs.getInt("id"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"))
+                User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"))
+
             } else {
                 throw Exception("User creation failed")
             }

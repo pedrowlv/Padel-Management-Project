@@ -2,10 +2,11 @@ package http_services
 
 import Domain.Email
 import Domain.User
+import Interfaces.UsersData
 import Models.*
-import http_data.UsersMem
 
-class UsersServices(private val mem: UsersMem) {
+
+class UsersServices(private val mem: UsersData) {
     fun sGetUsers(uid: Int?): User? {
         if (uid == null) {
             throw IllegalArgumentException("uid is null")
