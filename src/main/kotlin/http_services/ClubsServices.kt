@@ -1,24 +1,26 @@
 package http_services
 
-import Models.ClubOutput
-import http_data.createClubs
-import http_data.getCLubById
-import http_data.getClubs
+import Domain.Club
+import http_data.ClubsMem
 
-fun sGetClubs(
-    limit: Int,
-    skip: Int,
-) = getClubs(limit, skip)
+class ClubsServices(private val mem: ClubsMem) {
+    private val clubsMem = mem
 
-fun sGetClubsById(cid: Int): ClubOutput?  {
-    if (cid <= 0) return null
-    return getCLubById(cid)
-}
+    fun sGetClubs(
+        limit: Int,
+        skip: Int,
+    ) = clubsMem.getClubs(limit, skip)
 
-fun sCreateClubs(
-    name: String,
-    token: String,
-): ClubOutput?  {
-    if (name.isEmpty()) return null
-    return createClubs(name, token)
+    fun sGetClubsById(cid: Int): Club? {
+        if (cid <= 0) return null
+        return clubsMem.getCLubById(cid)
+    }
+
+    fun sCreateClubs(
+        name: String,
+        token: String,
+    ): Club? {
+        if (name.isEmpty()) return null
+        return clubsMem.createClubs(name, token)
+    }
 }

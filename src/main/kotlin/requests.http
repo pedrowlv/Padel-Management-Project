@@ -25,24 +25,26 @@ Authorization: 8a96586e-c389-4712-a854-8263fdd920f5
 Content-Type: application/json
 
 {
-  "name": "PadleUnited"
+  "name": "pausaa"
 }
 
 ### Get Court By Id
-GET http://localhost:8080/courts?crid=1
+GET http://localhost:8080/courts/1
+Authorization: 8a96586e-c389-4712-a854-8263fdd920f5
 accept: application/json
 
 ### Get Courts By Club
-GET http://localhost:8080/courts/clubs/?cid=1&limit=3&skip=0
+GET http://localhost:8080/courts?cid=1&limit=3&skip=0
 accept: application/json
 
 ### Create Court
 POST http://localhost:8080/courts
+Authorization: 8a96586e-c389-4712-a854-8263fdd920f5
 Content-Type: application/json
 
 {
   "cid": 1,
-  "name": "PadleUnitedCourt1"
+  "name": "PadleUnitedCourt3"
 }
 
 ### Get Rental by id

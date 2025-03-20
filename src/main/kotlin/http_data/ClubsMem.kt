@@ -1,39 +1,44 @@
 package http_data
 
 import Domain.Club
-import Models.ClubOutput
-import Models.UserOutput
+import Domain.Email
+import Domain.User
+import Interfaces.ClubsData
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-@OptIn(ExperimentalUuidApi::class)
-val clubs =
-    mutableListOf(
-        Club(1, "PadleUnited", UserOutput(1, "Alice", Uuid.random().toString())),
-        Club(2, "bateBola", UserOutput(2, "Gonçalo", Uuid.random().toString())),
-    )
+class ClubsMem: ClubsData {
+    private val users = UsersMem().users
 
-fun getClubs(
-    limit: Int,
-    skip: Int,
-): List<ClubOutput> {
-    val returnClubs = clubs.drop(skip).take(limit)
-    return returnClubs.map { ClubOutput(it.cid, it.name, it.owner) }
-}
+    @OptIn(ExperimentalUuidApi::class)
+    val clubs =
+        mutableListOf(
+            Club(1, "PadleUnited", User(1, "Alice", Email("alicetest@gmail.com"), Uuid.random().toString())),
+            Club(2, "bateBola", User(2, "Gongas", Email("gongastest@gmail.com"), Uuid.random().toString())),
+        )
 
-fun getCLubById(cid: Int): ClubOutput?  {
-    val output = clubs.find { it.cid == cid }
-    if (output == null) return null
-    return ClubOutput(output.cid, output.name, output.owner)
-}
+    override fun getClubs(
+        limit: Int,
+        skip: Int
+    ): List<Club> {
+        val returnClubs = clubs.drop(skip).take(limit)
+        return returnClubs
+    }
 
-fun createClubs(
-    name: String,
-    token: String,
-): ClubOutput?  {
-    val nextCid = (clubs.maxOfOrNull { it.cid } ?: 0) + 1
-    val user = users.find { it.token == token }
-    if (user == null) return null
-    clubs.add(Club(nextCid, name, UserOutput(user.uid, user.name, user.token)))
-    return ClubOutput(nextCid, name, UserOutput(user.uid, user.name, user.token))
+    override fun getCLubById(cid: Int): Club? {
+        val output = clubs.find { it.cid == cid }
+        if (output == null) return null
+        return output
+    }
+
+    override fun createClubs(
+        name: String,
+        token: String,
+    ): Club? {
+        val nextCid = (clubs.maxOfOrNull { it.cid } ?: 0) + 1
+        val user = users.find { it.token == token }
+        if (user == null || clubs.any { it.name == name }) return null
+        clubs.add(Club(nextCid, name, user))
+        return Club(nextCid, name, user)
+    }
 }

@@ -1,5 +1,10 @@
 package http_server
 
+import http_data.*
+import http_services.ClubsServices
+import http_services.CourtsServices
+import http_services.RentalsServices
+import http_services.UsersServices
 import http_webApi.*
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
@@ -23,29 +28,34 @@ fun logRequest(request: Request) {
 }
 
 fun main() {
+    val users = UsersWebApi(UsersServices(UsersPostGres()))
+    val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
+    val courts = CourtsWebApi(CourtsServices(CourtsMem()))
+    val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
+
     val userRoutes =
         routes(
-            "/{number}" bind GET to ::sGetUser,
-            "/" bind POST to ::sCreateUser,
+            "/{number}" bind GET to users::getUser,
+            "/" bind POST to users::createUser,
         )
 
     val clubRoutes =
         routes(
-            "/" bind GET to ::getClubs,
-            "/{cid}" bind GET to ::getClubById,
-            "/" bind POST to ::createClubs,
+            "/" bind GET to clubs::getClubs,
+            "/{cid}" bind GET to clubs::getClubById,
+            "/" bind POST to clubs::createClubs,
         )
 
     val courtRoutes =
         routes(
-            "/clubs/" bind GET to ::getCourtsByClubId,
-            "/" bind GET to ::getCourtById,
-            "/" bind POST to ::createCourt,
+            "/" bind GET to courts::getCourtsByClubId,
+            "/{crid}" bind GET to courts::getCourtById,
+            "/" bind POST to courts::createCourt,
         )
 
     val rentalRoutes =
         routes(
-            "/{rid}" bind GET to ::getRentalDetails,
+            "/{rid}" bind GET to rentals::getRentalDetails,
         )
 
     val app =

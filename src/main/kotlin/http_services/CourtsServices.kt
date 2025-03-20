@@ -1,30 +1,33 @@
 package http_services
 
+import Domain.Court
 import Models.CourtInput
-import Models.CourtOutput
-import http_data.createCourt
-import http_data.getCourtById
-import http_data.getCourtsByClub
+import http_data.CourtsMem
 
-fun sGetCourtById(crid: Int?): CourtOutput {
-    if (crid == null || crid <= 0) {
-        throw IllegalArgumentException("Crid is wrong or doesn't exist")
+class CourtsServices(private val mem: CourtsMem) {
+    fun sGetCourtById(crid: Int?): Court? {
+        if (crid == null || crid <= 0) {
+            throw IllegalArgumentException("Crid is wrong or doesn't exist")
+        }
+        return mem.getCourtById(crid)
     }
-    return getCourtById(crid)
-}
 
-fun sGetCourtsByClub(
-    cid: Int?,
-    limit: Int,
-    skip: Int,
-): List<CourtOutput>  {
-    if (cid == null || cid <= 0) {
-        throw IllegalArgumentException("A Court associated to the cid provided doesn't exist")
+    fun sGetCourtsByClub(
+        cid: Int?,
+        limit: Int,
+        skip: Int,
+    ): List<Court> {
+        if (cid == null || cid <= 0) {
+            throw IllegalArgumentException("A Court associated to the cid provided doesn't exist")
+        }
+        return mem.getCourtsByClub(cid, limit, skip)
     }
-    return getCourtsByClub(cid, limit, skip)
-}
 
-fun sCreateCourt(input: CourtInput): CourtOutput? {
-    if (input.name.isEmpty() || input.cid <= 0) return null
-    return createCourt(input)
+    fun sCreateCourt(
+        input: CourtInput,
+        token: String?,
+    ): Court? {
+        if (input.name.isEmpty() || input.cid <= 0 || token.isNullOrEmpty()) return null
+        return mem.createCourt(input, token)
+    }
 }

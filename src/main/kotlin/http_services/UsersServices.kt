@@ -1,20 +1,22 @@
 package http_services
 
 import Domain.Email
+import Domain.User
 import Models.*
-import http_data.createUser
-import http_data.getUsers
+import http_data.UsersMem
 
-fun sGetUsers(uid: Int?): UserOutput? {
-    if (uid == null) {
-        throw IllegalArgumentException("uid is null")
+class UsersServices(private val mem: UsersMem) {
+    fun sGetUsers(uid: Int?): User? {
+        if (uid == null) {
+            throw IllegalArgumentException("uid is null")
+        }
+        return mem.getUsers(uid)
     }
-    return getUsers(uid)
-}
 
-fun sCreateUser(input: UserInput): UserOutput {
-    if (input.name.isNullOrEmpty() || input.email.isNullOrEmpty()) {
-        throw IllegalArgumentException("wrong name or email")
+    fun sCreateUser(input: UserInput): User {
+        if (input.name.isNullOrEmpty() || input.email.isNullOrEmpty()) {
+            throw IllegalArgumentException("wrong name or email")
+        }
+        return mem.createUser(input.name, Email(input.email))
     }
-    return createUser(input.name, Email(input.email))
 }

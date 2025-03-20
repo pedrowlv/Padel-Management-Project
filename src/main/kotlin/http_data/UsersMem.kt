@@ -1,28 +1,28 @@
 package http_data
 
 import Domain.*
-import Models.*
+import Interfaces.UsersData
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-val users =
-    mutableListOf(
-        User(1, "Alice", Email("aliceForTest@gmail.com"), "8a96586e-c389-4712-a854-8263fdd920f5"),
-    )
+class UsersMem: UsersData {
+    val users =
+        mutableListOf(
+            User(1, "Alice", Email("aliceForTest@gmail.com"), "8a96586e-c389-4712-a854-8263fdd920f5"),
+        )
 
-fun getUsers(id: Int): UserOutput? {
-    val user = users.find { it.uid == id }
-    if (user == null) return null
-    return UserOutput(user.uid, user.name, user.token)
-}
+    override fun getUsers(uid: Int): User? {
+        val user = users.find { it.uid == uid }
+        if (user == null) return null
+        return user
+    }
 
-@OptIn(ExperimentalUuidApi::class)
-fun createUser(
-    name: String,
-    email: Email,
-): UserOutput {
-    val nextUid = (users.maxOfOrNull { it.uid } ?: 0) + 1
-    val newUser = User(nextUid, name, email, Uuid.random().toString())
-    users.add(newUser)
-    return UserOutput(nextUid, name, newUser.token)
+    @OptIn(ExperimentalUuidApi::class)
+    override fun createUser(name: String, email: Email,
+    ): User {
+        val nextUid = (users.maxOfOrNull { it.uid } ?: 0) + 1
+        val newUser = User(nextUid, name, email, Uuid.random().toString())
+        users.add(newUser)
+        return newUser
+    }
 }

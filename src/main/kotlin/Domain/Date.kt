@@ -1,5 +1,6 @@
 package Domain
 
+
 data class Date(val date: String){
     init {
         require(date.isNotEmpty()){"date must not be empty"}
@@ -24,3 +25,4 @@ data class Date(val date: String){
         return year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
     }
 }
+
