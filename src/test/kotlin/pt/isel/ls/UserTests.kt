@@ -6,14 +6,18 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 
 class UserTests {
+    @OptIn(ExperimentalUuidApi::class)
     @Test
     fun `User is created successfully`() {
         // Arrange
         val uid = 1
         val name = "pedro"
         val email = Email("pedrols@gmail.com")
+        val token = Uuid.random().toString()
 
         // Act
         val user = User(uid, name, email)
