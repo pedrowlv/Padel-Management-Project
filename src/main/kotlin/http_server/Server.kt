@@ -56,6 +56,9 @@ fun main() {
     val rentalRoutes =
         routes(
             "/{rid}" bind GET to rentals::getRentalDetails,
+            "/" bind POST to rentals::createRental,
+            "/{date}/courts/{crid}/clubs/{cid}" bind GET to rentals::getRentalsList,
+            "/users/{uid}" bind GET to rentals::getUserRentals,
         )
 
     val app =

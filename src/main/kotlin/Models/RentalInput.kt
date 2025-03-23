@@ -1,5 +1,6 @@
 package Models
 
+import Domain.Date
 import kotlinx.serialization.Serializable
 
 @Serializable

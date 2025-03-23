@@ -51,3 +51,25 @@ Content-Type: application/json
 GET http://localhost:8080/rentals/1
 accept: application/json
 
+### Create Rental
+POST http://localhost:8080/rentals
+Authorization: 8a96586e-c389-4712-a854-8263fdd920f5
+Content-Type: application/json
+
+{
+  "cid": 1,
+  "crid": 1,
+  "date": "20-05-2025",
+  "duration": 5
+}
+
+### Get Rentals List
+GET http://localhost:8080/rentals/20-05-2025/courts/1/clubs/1?limit=3&skip=0
+accept: application/json
+
+### Get Rentals by user
+GET http://localhost:8080/rentals/users/1?limit=3&skip=0
+accept: application/json
+
+
+
