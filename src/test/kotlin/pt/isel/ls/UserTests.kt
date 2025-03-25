@@ -60,4 +60,21 @@ class UserTests {
 
         assertEquals("User name cannot be empty", exception.message)
     }
+
+    @Test
+    fun `Token must not be empty`() {
+        // Arrange
+        val uid = 1
+        val name = "pedro"
+        val email = Email("pedrols@gmail.com")
+        val emptyToken = "" // Empty token
+
+        // Act & Assert
+        val exception =
+            assertFailsWith<IllegalArgumentException> {
+                User(uid, name, email, emptyToken)
+            }
+
+        assertEquals("Token must not be empty", exception.message)
+    }
 }

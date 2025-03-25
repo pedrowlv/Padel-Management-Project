@@ -1,10 +1,11 @@
 package http_services
 
 import Domain.Rental
+import Interfaces.RentalsData
 import Models.RentalInput
 import http_data.RentalsMem
 
-class RentalsServices(private val mem: RentalsMem) {
+class RentalsServices(private val mem: RentalsData) {
 
     fun sGetRentalDetails(rid: Int?): Rental? {
         if (rid == null || rid <= 0) return null

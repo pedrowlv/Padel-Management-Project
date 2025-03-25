@@ -1,9 +1,10 @@
 package http_services
 
 import Domain.Club
+import Interfaces.ClubsData
 import http_data.ClubsMem
 
-class ClubsServices(private val mem: ClubsMem) {
+class ClubsServices(private val mem: ClubsData) {
     private val clubsMem = mem
 
     fun sGetClubs(
@@ -13,7 +14,7 @@ class ClubsServices(private val mem: ClubsMem) {
 
     fun sGetClubsById(cid: Int): Club? {
         if (cid <= 0) return null
-        return clubsMem.getCLubById(cid)
+        return clubsMem.getClubById(cid)
     }
 
     fun sCreateClubs(

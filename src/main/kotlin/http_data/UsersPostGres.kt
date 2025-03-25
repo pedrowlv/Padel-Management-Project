@@ -13,9 +13,10 @@ class UsersPostGres: UsersData {
 
     fun connect(): Connection {
         val dataSource = PGSimpleDataSource()
-       //val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
-        //dataSource.setURL(jdbcDatabaseURL)
-        dataSource.setURL("jdbc:postgresql://localhost/postgres?user=postgres&password=pedrowlv")
+        val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
+        //println("Using JDBC_DATABASE_URL: $jdbcDatabaseURL")
+        dataSource.setURL(jdbcDatabaseURL)
+        //dataSource.setURL("jdbc:postgresql://localhost/postgres?user=postgres&password=pedrowlv")
         return dataSource.getConnection()
     }
 
@@ -65,6 +66,9 @@ class UsersPostGres: UsersData {
             connection.commit()
             it.close()
             return if (rs.next()) {
+                print(rs.getString("uid"))
+                print(rs.getString("name"))
+                print(rs.getString("email"))
                 User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"))
 
             } else {

@@ -25,7 +25,7 @@ class ClubsMem: ClubsData {
         return returnClubs
     }
 
-    override fun getCLubById(cid: Int): Club? {
+    override fun getClubById(cid: Int): Club? {
         val output = clubs.find { it.cid == cid }
         if (output == null) return null
         return output

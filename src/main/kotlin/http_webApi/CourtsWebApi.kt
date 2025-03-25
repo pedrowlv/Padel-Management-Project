@@ -77,6 +77,9 @@ class CourtsWebApi(private val services: CourtsServices) {
                 ),
             )
         }
+        print(response!!.club)
+        print(response.name)
+        print(response.crid)
         return Response(OK)
             .header("Content-Type", "application/json")
             .body(Json.encodeToString(output))

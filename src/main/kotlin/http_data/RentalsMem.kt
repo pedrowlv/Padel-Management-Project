@@ -18,7 +18,7 @@ class RentalsMem: RentalsData {
         return rental
     }
 
-    fun createRental(input: RentalInput, token: String): Rental?{
+    override fun createRental(input: RentalInput, token: String): Rental?{
         val club = clubs.find { it.cid == input.cid }
         val court = courts.find { it.crid == input.crid }
         val user = users.find { it.token == token }
@@ -29,12 +29,12 @@ class RentalsMem: RentalsData {
         return newRental
     }
 
-    fun getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int): List<Rental> {
+    override fun getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int): List<Rental> {
         val returnRentals = rentals.filter { it.date.date == date }.filter { it.court.crid == crid }.filter { it.court.club.cid == cid }
         return returnRentals.drop(skip).take(limit)
     }
 
-    fun getUserRentals(uid: Int, limit: Int, skip: Int): List<Rental> {
+   override fun getUserRentals(uid: Int, limit: Int, skip: Int): List<Rental> {
         val returnRentals = rentals.filter { it.user.uid == uid }
         return returnRentals.drop(skip).take(limit)
     }
