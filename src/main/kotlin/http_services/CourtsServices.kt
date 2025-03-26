@@ -3,8 +3,7 @@ package http_services
 import Domain.Court
 import Interfaces.CourtsData
 import Models.CourtInput
-import http_data.CourtsMem
-import http_data.CourtsPostGres
+
 
 class CourtsServices(private val mem: CourtsData) {
     fun sGetCourtById(crid: Int?): Court? {

@@ -34,7 +34,7 @@ class RentalsMem: RentalsData {
         return returnRentals.drop(skip).take(limit)
     }
 
-   override fun getUserRentals(uid: Int, limit: Int, skip: Int): List<Rental> {
+    override fun getUserRentals(uid: Int, limit: Int, skip: Int): List<Rental> {
         val returnRentals = rentals.filter { it.user.uid == uid }
         return returnRentals.drop(skip).take(limit)
     }

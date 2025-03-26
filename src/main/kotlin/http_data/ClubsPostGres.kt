@@ -31,7 +31,7 @@ class ClubsPostGres: ClubsData {
             val stm = it.prepareStatement(
                 """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
                    FROM clubs c
-                   JOIN users u ON c."user" = u.uid
+                   JOIN users u ON c.owner = u.uid
                    WHERE c.cid = ?"""
             )
 
@@ -53,7 +53,7 @@ class ClubsPostGres: ClubsData {
         }
     }
 
-    //@OptIn(ExperimentalUuidApi::class)
+
     override fun createClubs(name: String, token: String): Club {
 
         val connection = connect()
@@ -87,7 +87,7 @@ class ClubsPostGres: ClubsData {
                 val nextCid = if (rsForId.next()) rsForId.getInt("cid") + 1 else 1
 
                 // Inserir clube
-                val stm = it.prepareStatement("INSERT INTO clubs (cid, name, user) VALUES (?, ?, ?)")
+                val stm = it.prepareStatement("INSERT INTO clubs (cid, name, owner) VALUES (?, ?, ?)")
                 stm.setInt(1, nextCid)
                 stm.setString(2, name)
                 stm.setInt(3, user.uid)
@@ -123,7 +123,7 @@ class ClubsPostGres: ClubsData {
             val stm = it.prepareStatement(
                 """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
                FROM clubs c
-               JOIN users u ON c."user" = u.uid
+               JOIN users u ON c.owner = u.uid
                LIMIT ? OFFSET ?"""
             )
             stm.setInt(1, limit)

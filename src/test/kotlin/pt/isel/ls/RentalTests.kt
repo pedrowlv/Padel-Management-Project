@@ -1,11 +1,13 @@
 package pt.isel.ls
 
+import Domain.*
 import http.Club
 import http.Court
 import http.Email
 import http.Rental
 import http.User
 import java.util.*
+import java.util.Date
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

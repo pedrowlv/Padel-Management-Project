@@ -6,6 +6,7 @@ import Domain.Email
 import Domain.Rental
 import Domain.User
 import Interfaces.RentalsData
+import Models.RentalInput
 import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
 import java.sql.Date
@@ -39,15 +40,12 @@ class RentalsPostGres: RentalsData {
                    FROM rentals r
                    JOIN users u ON r.user_id = u.uid
                    JOIN courts cr ON r.court_id = cr.crid
-                   JOIN clubs c ON cr.club_id = c.cid
+                   JOIN clubs c ON cr.crid = c.cid
                    WHERE r.rid = ?"""
             )
 
             stm.setInt(1,rid)
             val rs = stm.executeQuery()
-
-            //connection.commit()
-            //it.close()
 
             return if(rs.next()){
 
@@ -83,19 +81,17 @@ class RentalsPostGres: RentalsData {
         }
     }
 
-    // @OptIn(ExperimentalUuidApi::class)
-    override fun createRental(userToken: String, courtId: Int, date: Date, duration: Int): Rental {
+
+    override fun createRental(input: RentalInput, token: String): Rental? {
 
         val connection = connect()
         connection.autoCommit = false
-
-        // val nextUid = Uuid.random().toString()
 
         connection.use {
             try{
 
                 val userStm = it.prepareStatement("SELECT uid, name, email FROM users WHERE token = ?")
-                userStm.setString(1, userToken)
+                userStm.setString(1, token)
                 val userRs = userStm.executeQuery()
 
                 if (!userRs.next()) throw IllegalArgumentException("User not found")
@@ -104,7 +100,7 @@ class RentalsPostGres: RentalsData {
                     userRs.getInt("uid"),
                     userRs.getString("name"),
                     Email(userRs.getString("email")),
-                    userToken
+                    token
                 )
 
                 // Verificar se já existe um clube com o mesmo nome
@@ -172,7 +168,7 @@ class RentalsPostGres: RentalsData {
             }
         }
     }
-    override fun getRentalsList(date: String, crid: Int?, cid: Int?, limit: Int, skip: Int): List<Rental> {
+    override fun getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int): List<Rental> {
         val connection = connect()
 
         connection.use {

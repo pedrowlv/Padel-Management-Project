@@ -31,7 +31,7 @@ fun main() {
     val users = UsersWebApi(UsersServices(UsersPostGres()))
     // val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
     val clubs = ClubsWebApi(ClubsServices(ClubsPostGres()))
-    // val courts = CourtsWebApi(CourtsServices(CourtsMem()))
+    //val courts = CourtsWebApi(CourtsServices(CourtsMem()))
     val courts = CourtsWebApi(CourtsServices(CourtsPostGres()))
     val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
     // val rentals = RentalsWebApi(RentalsServices(RentalsPostgres()))

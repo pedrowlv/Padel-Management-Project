@@ -9,6 +9,7 @@ import Models.CourtInput
 import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
 
+
 class CourtsPostGres : CourtsData {
 
     fun connect(): Connection {
@@ -23,19 +24,19 @@ class CourtsPostGres : CourtsData {
 
     override fun getCourtById(crid: Int): Court? {
         val connection = connect()
-        // connection.autoCommit = false
+        connection.autoCommit = false
 
         connection.use {
             val stmt = it.prepareStatement(
                 "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token " +
                         "FROM courts cr " +
-                        "JOIN clubs c ON cr.club_id = c.cid " +
-                        "JOIN users u ON c.owner_uid = u.uid " +
+                        "JOIN clubs c ON cr.club = c.cid " +
+                        "JOIN users u ON c.owner = u.uid " +
                         "WHERE cr.crid = ?"
             )
             stmt.setInt(1, crid)
             val rs = stmt.executeQuery()
-            // connection.commit()
+            connection.commit()
 
             return if (rs.next()) {
                 val owner = User(
@@ -52,22 +53,21 @@ class CourtsPostGres : CourtsData {
 
     override fun getCourtsByClub(cid: Int, limit: Int, skip: Int): List<Court> {
         val connection = connect()
-        // connection.autoCommit = false
-        // val courts = mutableListOf<Court>()
+        connection.autoCommit = false
 
         connection.use {
             val stmt = it.prepareStatement(
                 "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token " +
                         "FROM courts cr " +
-                        "JOIN clubs c ON cr.club_id = c.cid " +
-                        "JOIN users u ON c.owner_uid = u.uid " +
+                        "JOIN clubs c ON cr.club = c.cid " +
+                        "JOIN users u ON c.owner = u.uid " +
                         "WHERE c.cid = ? LIMIT ? OFFSET ?"
             )
             stmt.setInt(1, cid)
             stmt.setInt(2, limit)
             stmt.setInt(3, skip)
             val rs = stmt.executeQuery()
-            // connection.commit()
+            connection.commit()
 
             val courts = mutableListOf<Court>()
             while (rs.next()) {
@@ -86,35 +86,40 @@ class CourtsPostGres : CourtsData {
 
     override fun createCourt(input: CourtInput, token: String): Court {
         val connection = connect()
-        // connection.autoCommit = false
 
         connection.use {
             it.autoCommit = false
 
             try {
                 // Verificar se o user existe
-                val userStmt = it.prepareStatement("SELECT uid FROM users WHERE token = ?")
+                val userStmt = it.prepareStatement("SELECT * FROM users WHERE token = ?")
                 userStmt.setString(1, token)
                 val userRs = userStmt.executeQuery()
                 if (!userRs.next()) throw IllegalArgumentException("User not found")
 
-                val userId = userRs.getInt("uid")
+                val userFound = User(userRs.getInt("uid"), userRs.getString("name"), Email(userRs.getString("email")), userRs.getString("token"))
 
                 // Verificar se o clube existe e se pertence ao user
-                val clubStmt = it.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner_uid = ?")
+                val clubStmt = it.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner = ?")
                 clubStmt.setInt(1, input.cid)
-                clubStmt.setInt(2, userId)
+                clubStmt.setInt(2, userFound.uid)
                 val clubRs = clubStmt.executeQuery()
                 if (!clubRs.next()) throw IllegalArgumentException("Club not found or does not belong to the user")
 
-                val club = Club(clubRs.getInt("cid"), clubRs.getString("name"), User(userId, "", Email(""), token))
+                val club = Club(clubRs.getInt("cid"), clubRs.getString("name"), userFound)
+
+                // Obter o próximo ID
+                val stmForId = it.prepareStatement("SELECT crid FROM courts ORDER BY crid DESC LIMIT 1")
+                val rsForId = stmForId.executeQuery()
+                val nextCid = if (rsForId.next()) rsForId.getInt("crid") + 1 else 1
 
                 //  Criar um novo Court
-                val insertStmt = it.prepareStatement("INSERT INTO courts (name, club_id) VALUES (?, ?) RETURNING crid")
-                insertStmt.setString(1, input.name)
-                insertStmt.setInt(2, club.cid)
+                val insertStmt = it.prepareStatement("INSERT INTO courts (crid, name, club) VALUES (?, ?, ?) RETURNING crid")
+                insertStmt.setInt(1, nextCid)
+                insertStmt.setString(2, input.name)
+                insertStmt.setInt(3, club.cid)
                 val insertRs = insertStmt.executeQuery()
-                //connection.commit()
+                connection.commit()
 
                 if (insertRs.next()) {
                     it.commit()
