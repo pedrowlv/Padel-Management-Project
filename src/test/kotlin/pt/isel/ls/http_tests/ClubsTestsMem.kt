@@ -1,0 +1,95 @@
+package pt.isel.ls.http_tests
+
+import Models.ClubOutput
+import http_data.ClubsMem
+import http_data.UsersMem
+import http_services.ClubsServices
+import http_webApi.ClubsWebApi
+import kotlinx.serialization.json.Json
+import org.http4k.core.Method.GET
+import org.http4k.core.Method.POST
+import org.http4k.core.Request
+import org.http4k.core.Status
+import org.http4k.routing.bind
+import org.http4k.routing.routes
+import kotlin.test.Test
+import kotlin.test.assertEquals
+
+class ClubsTestsMem {
+
+    private val clubsMem = ClubsWebApi(ClubsServices(ClubsMem()))
+    private val clubs = ClubsMem().clubs[0]
+
+    val userRoutes =
+        routes(
+            "/" bind GET to clubsMem::getClubs,
+            "/" bind POST to clubsMem::createClubs,
+            "/{cid}" bind GET to clubsMem::getClubById
+        )
+
+    @Test
+    fun `get a club by id`() {
+        val response = userRoutes(
+            Request(GET, "/1")
+        )
+        assertEquals(response.status, Status.OK)
+        val std = Json.decodeFromString<ClubOutput>(response.bodyString())
+        assertEquals(clubs.cid, std.cid)
+        assertEquals(clubs.name, std.name)
+        assertEquals(clubs.owner.uid, std.owner.uid)
+        assertEquals(clubs.owner.name, std.owner.name)
+    }
+
+    @Test
+    fun `cannot get club`() {
+        val response = userRoutes(
+            Request(GET, "/9")
+        )
+        assertEquals(Status.NOT_FOUND, response.status)
+        assertEquals("club not found", response.bodyString())
+    }
+
+    @Test
+    fun `get all clubs`(){
+        val response = userRoutes(
+            Request(GET, "/").query("limit", "2").query("skip", "0")
+        )
+        assertEquals(Status.OK, response.status)
+        val std = Json.decodeFromString<List<ClubOutput>>(response.bodyString())
+        assertEquals(2, std.size)
+        assertEquals(clubs.cid, std[0].cid)
+        assertEquals(clubs.name, std[0].name)
+        assertEquals(clubs.owner.uid, std[0].owner.uid)
+        assertEquals(clubs.owner.name, std[0].owner.name)
+    }
+
+    @Test
+    fun `Club created`() {
+        val response = userRoutes(
+            Request(POST, "/").body(
+                """
+            {
+                "name": "testeeeeee"
+            }
+            """.trimIndent()
+            ).header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5")
+        )
+        assertEquals(Status.OK, response.status)
+        print(response.bodyString())
+    }
+
+    @Test
+    fun `cannot create club`(){
+        val response = userRoutes(
+            Request(POST, "/").body(
+                """
+            {
+                "name": ""
+            }
+            """.trimIndent()
+            ).header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5")
+        )
+        assertEquals(Status.BAD_REQUEST, response.status)
+        assertEquals(response.bodyString(), "invalid input")
+    }
+}

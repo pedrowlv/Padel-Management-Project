@@ -29,7 +29,7 @@ class ClubsMem: ClubsData {
 
     override fun getClubById(cid: Int): Club {
         val output = clubs.find { it.cid == cid }
-        if (output == null) throw InvalidInput("invalid club id $cid")
+        if (output == null) throw NotFound("club not found")
         return output
     }
 

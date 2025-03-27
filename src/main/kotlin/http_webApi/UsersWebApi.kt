@@ -24,9 +24,9 @@ class UsersWebApi(private val services: UsersServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(response))
         } catch (ex: InvalidInput) {
-            Response(Status.BAD_REQUEST).body(ex.message ?: "Invalid input")
+            Response(Status.BAD_REQUEST).body(ex.message.toString())
         } catch (ex: NotFound) {
-            Response(Status.NOT_FOUND).body(ex.message ?: "User not found")
+            Response(Status.NOT_FOUND).body(ex.message.toString())
         } catch (ex: Exception) {
             Response(Status.INTERNAL_SERVER_ERROR).body("Internal server error")
         }
@@ -42,7 +42,7 @@ class UsersWebApi(private val services: UsersServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(UserOutput(output.uid, output.name, output.token)))
         } catch (ex: InvalidInput) {
-            Response(Status.BAD_REQUEST).body(ex.message ?: "Invalid input")
+            Response(Status.BAD_REQUEST).body(ex.message.toString())
         } catch (ex: Exception) {
             Response(Status.INTERNAL_SERVER_ERROR).body("Internal server error")
         }

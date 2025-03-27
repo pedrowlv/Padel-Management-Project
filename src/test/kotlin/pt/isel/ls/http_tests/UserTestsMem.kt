@@ -1,22 +1,86 @@
 package pt.isel.ls.http_tests
 
+import Domain.Email
+import Domain.User
+import Models.UserOutput
+import http_data.UsersMem
+import http_services.UsersServices
+import http_webApi.UsersWebApi
+import kotlinx.serialization.json.Json
+import org.http4k.core.Method.GET
+import org.http4k.core.Method.POST
+import org.http4k.core.Request
+import org.http4k.core.Status
+import org.http4k.routing.ResourceLoader
+import org.http4k.routing.bind
+import org.http4k.routing.routes
+import org.http4k.routing.singlePageApp
+import pt.isel.ls.utils.max
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class UserTestsMem {
 
-    val app = routes(
-        "students" bind GET to ::getStudents,
-        "students/{number}" bind GET to ::getStudent,
-        "students" bind POST to ::postStudent,
-    )
+    private val usersMem = UsersWebApi(UsersServices(UsersMem()))
+    private val users = UsersMem().users[0]
 
-        @Test
-        fun `get a user`() {
-            val response = app(
-                Request(GET, "/students/10")
+    val userRoutes =
+        routes(
+            "/{number}" bind GET to usersMem::getUser,
+            "/" bind POST to usersMem::createUser,
+        )
+
+    @Test
+    fun `get a user`() {
+        val response = userRoutes(
+            Request(GET, "/1")
+        )
+        assertEquals(response.status, Status.OK)
+        val std = Json.decodeFromString<UserOutput>(response.bodyString())
+        assertEquals(users.uid, std.uid)
+        assertEquals(users.name, std.name)
+        assertEquals(users.token, std.token)
+    }
+
+    @Test
+    fun `cannot get a user`() {
+        val response = userRoutes(
+            Request(GET, "/9")
+        )
+        assertEquals(response.status, Status.NOT_FOUND)
+        assertEquals(response.bodyString(), "User not found")
+    }
+
+    @Test
+    fun `User created`() {
+        val response = userRoutes(
+            Request(POST, "/").body(
+                """
+            {
+                "name": "final",
+                "email": "final@org.pt"
+            }
+            """.trimIndent()
             )
-            assertEquals(response.status, Status.OK)
-            val std = Json.decodeFromString<Student>(response.bodyString())
-            assertEquals(Student("Filipe", 10), std)
-        }
+        )
+        assertEquals(response.status, Status.OK)
+        print(response.bodyString())
+    }
+
+    @Test
+    fun `cannot create user`(){
+        val response = userRoutes(
+            Request(POST, "/").body(
+                """
+            {
+                "name": "",
+                "email": "final@org.pt"
+            }
+            """.trimIndent()
+            )
+        )
+        assertEquals(response.status, Status.BAD_REQUEST)
+        assertEquals(response.bodyString(), "wrong name or email")
+    }
 }

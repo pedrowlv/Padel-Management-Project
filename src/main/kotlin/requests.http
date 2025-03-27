@@ -43,7 +43,7 @@ Content-Type: application/json
 
 {
   "cid": 2,
-  "name": "final padl"
+  "name": ""
 }
 
 ### Get Rental by id

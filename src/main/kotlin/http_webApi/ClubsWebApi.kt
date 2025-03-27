@@ -24,9 +24,9 @@ class ClubsWebApi(private val clubsService: ClubsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(response.map { ClubOutput(it.cid, it.name, UserOutput(it.owner.uid, it.owner.name, it.owner.token)) }))
         } catch (ex: InvalidInput) {
-            Response(Status.BAD_REQUEST).body(ex.message ?: "Invalid input")
+            Response(Status.BAD_REQUEST).body(ex.message.toString())
         } catch (ex: NotFound) {
-            Response(Status.NOT_FOUND).body(ex.message ?: "Club not found")
+            Response(Status.NOT_FOUND).body(ex.message.toString())
         } catch (ex: Exception) {
             Response(Status.INTERNAL_SERVER_ERROR).body("Internal server error")
         }
@@ -37,16 +37,16 @@ class ClubsWebApi(private val clubsService: ClubsServices) {
         return try {
             val cid = request.path("cid")?.toInt() ?: 0
             val response = clubsService.sGetClubsById(cid)
-            val output = response?.let {
+            val output = response.let {
                 ClubOutput(it.cid, it.name, UserOutput(it.owner.uid, it.owner.name, it.owner.token))
             }
             Response(Status.OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
         } catch (ex: InvalidInput) {
-            Response(Status.BAD_REQUEST).body(ex.message ?: "Invalid input")
+            Response(Status.BAD_REQUEST).body(ex.message.toString())
         } catch (ex: NotFound) {
-            Response(Status.NOT_FOUND).body(ex.message ?: "Club not found")
+            Response(Status.NOT_FOUND).body(ex.message.toString())
         } catch (ex: Exception) {
             Response(Status.INTERNAL_SERVER_ERROR).body("Internal server error")
         }
@@ -64,9 +64,9 @@ class ClubsWebApi(private val clubsService: ClubsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(response))
         } catch (ex: InvalidInput) {
-            Response(Status.BAD_REQUEST).body(ex.message ?: "Invalid input")
+            Response(Status.BAD_REQUEST).body(ex.message.toString())
         } catch (ex: NotFound) {
-            Response(Status.NOT_FOUND).body(ex.message ?: "Club not found")
+            Response(Status.NOT_FOUND).body(ex.message.toString())
         } catch (ex: Exception) {
             Response(Status.INTERNAL_SERVER_ERROR).body("Internal server error")
         }

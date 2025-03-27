@@ -28,14 +28,14 @@ fun logRequest(request: Request) {
 }
 
 fun main() {
-    //val users = UsersWebApi(UsersServices(UsersMem()))
-    val users = UsersWebApi(UsersServices(UsersPostGres()))
-    //val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
-    val clubs = ClubsWebApi(ClubsServices(ClubsPostGres()))
-    //val courts = CourtsWebApi(CourtsServices(CourtsMem()))
-    val courts = CourtsWebApi(CourtsServices(CourtsPostGres()))
-    //val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
-    val rentals = RentalsWebApi(RentalsServices(RentalsPostGres()))
+    val users = UsersWebApi(UsersServices(UsersMem()))
+    //val users = UsersWebApi(UsersServices(UsersPostGres()))
+    val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
+    //val clubs = ClubsWebApi(ClubsServices(ClubsPostGres()))
+    val courts = CourtsWebApi(CourtsServices(CourtsMem()))
+    //val courts = CourtsWebApi(CourtsServices(CourtsPostGres()))
+    val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
+    //val rentals = RentalsWebApi(RentalsServices(RentalsPostGres()))
 
     val userRoutes =
         routes(
