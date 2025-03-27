@@ -4,22 +4,20 @@ import Domain.Club
 import Domain.Court
 import Domain.Email
 import Domain.User
-import http.Club
-import http.Court
-import http.Email
-import http.User
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 
 class CourtTests {
+
+    private val users = UserTests().usersForTest
     @Test
     fun `Court is created successfully`() {
         // Arrange
         val cid = 10
         val clubName = "Clube de Tenis de Lisboa"
-        val owner = User(1, "Pedro", Email("pedrols@gmail.com"))
+        val owner = users[0]
         val club = Club(cid, clubName, owner)
         val crid = 100
         val courtName = "Court 1"
@@ -39,7 +37,7 @@ class CourtTests {
         // Arrange
         val cid = 10
         val clubName = "Clube de Tenis de Lisboa"
-        val owner = User(1, "Pedro", Email("pedrols@gmail.com"))
+        val owner = users[0]
         val club = Club(cid, clubName, owner)
 
         // Act & Assert
@@ -48,17 +46,15 @@ class CourtTests {
                 Court(100, "", club)
             }
 
-        assertEquals("Court name cannot be empty", exception.message)
+        assertEquals("Court name must not be blank", exception.message)
     }
-}
-/*    @Test
-    fun `Court must have an associated club`() {
-        // Act & Assert
-        val exception = assertFailsWith<IllegalArgumentException> {
-            Court(100, "Court 1", null!!)
-        }
 
-        assertEquals("Court must have an associated club", exception.message)
+
+    @Test
+    fun `Court must have a valid club`() {
+        // Act & Assert
+         assertFailsWith<IllegalArgumentException> {
+            Court(10, "Court 1", Club(0, "", User(0, "", Email(""), "")))
+        }
     }
 }
-*/

@@ -1,6 +1,7 @@
 package http_data
 
 import Domain.Court
+import Exceptions.NotFound
 import Interfaces.CourtsData
 import Models.CourtInput
 
@@ -14,9 +15,9 @@ class CourtsMem: CourtsData {
             Court(2, "Badminton", clubs[0]),
         )
 
-    override fun getCourtById(crid: Int): Court? {
+    override fun getCourtById(crid: Int): Court {
         val court = courts.find { it.crid == crid }
-        if (court == null) return null
+        if (court == null) throw NotFound("Court not found")
         return court
     }
 
@@ -32,10 +33,10 @@ class CourtsMem: CourtsData {
     override fun createCourt(
         input: CourtInput,
         token: String,
-    ): Court? {
+    ): Court {
         val club = clubs.find { it.cid == input.cid }
         val user = users.find { it.token == token }
-        if (club == null || user == null) return null
+        if (club == null || user == null) throw NotFound("Club or User not found")
         val nextCid = (courts.maxOfOrNull { it.crid } ?: 0) + 1
         val newCourt = Court(nextCid, input.name, club)
         courts.add(newCourt)

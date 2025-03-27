@@ -3,7 +3,10 @@ package http_data
 import Domain.Club
 import Domain.Email
 import Domain.User
+import Exceptions.InvalidInput
+import Exceptions.NotFound
 import Interfaces.ClubsData
+import org.http4k.lens.Invalid
 import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
 //import kotlin.uuid.ExperimentalUuidApi
@@ -16,16 +19,13 @@ class ClubsPostGres: ClubsData {
         val dataSource = PGSimpleDataSource()
         val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
             ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
-        //println("Using JDBC_DATABASE_URL: $jdbcDatabaseURL")
         dataSource.setURL(jdbcDatabaseURL)
-        //dataSource.setURL("jdbc:postgresql://localhost/postgres?user=postgres&password=pedrowlv")
         return dataSource.getConnection()
     }
 
-    override fun getClubById(cid: Int): Club? {
+    override fun getClubById(cid: Int): Club {
 
         val connection = connect()
-        //connection.autoCommit = false
 
         connection.use {
             val stm = it.prepareStatement(
@@ -37,7 +37,6 @@ class ClubsPostGres: ClubsData {
 
             stm.setInt(1, cid)
             val rs = stm.executeQuery()
-            //connection.commit()
 
             return if (rs.next()) {
 
@@ -49,7 +48,7 @@ class ClubsPostGres: ClubsData {
                 )
                 Club(rs.getInt("cid"), rs.getString("name"), user)
 
-            } else null
+            } else throw NotFound("Invalid club")
         }
     }
 
@@ -57,10 +56,8 @@ class ClubsPostGres: ClubsData {
     override fun createClubs(name: String, token: String): Club {
 
         val connection = connect()
-        connection.autoCommit = false
 
         connection.use {
-            try {
                 // User pelo token
                 val userStm = it.prepareStatement("SELECT uid, name, email, token FROM users WHERE token = ?")
                 userStm.setString(1, token)
@@ -79,42 +76,22 @@ class ClubsPostGres: ClubsData {
                 val clubCheckStm = it.prepareStatement("SELECT cid FROM clubs WHERE name = ?")
                 clubCheckStm.setString(1, name)
                 val clubCheckRs = clubCheckStm.executeQuery()
-                if (clubCheckRs.next()) throw IllegalStateException("Club name '$name' is already taken")
-
-                // Obter o próximo ID
-                val stmForId = it.prepareStatement("SELECT cid FROM clubs ORDER BY cid DESC LIMIT 1")
-                val rsForId = stmForId.executeQuery()
-                val nextCid = if (rsForId.next()) rsForId.getInt("cid") + 1 else 1
+                if (clubCheckRs.next()) throw InvalidInput("Club name '$name' is already taken")
 
                 // Inserir clube
-                val stm = it.prepareStatement("INSERT INTO clubs (cid, name, owner) VALUES (?, ?, ?)")
-                stm.setInt(1, nextCid)
-                stm.setString(2, name)
-                stm.setInt(3, user.uid)
+                val stm = it.prepareStatement("INSERT INTO clubs (name, owner) VALUES (?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS)
+                stm.setString(1, name)
+                stm.setInt(2, user.uid)
                 stm.executeUpdate()
-
-                connection.commit()
-
-                val output = it.prepareStatement("SELECT * FROM clubs WHERE cid = ?")
-                output.setInt(1, nextCid)
-                val rs = output.executeQuery()
-                // connection.commit()
+                val rs = stm.generatedKeys
 
                 return if (rs.next()) {
-                        print(rs.getString("cid"))
-                        print(rs.getString("name"))
-                        // print(rs.getString("email"))
                     Club(rs.getInt("cid"), rs.getString("name"), user)
 
                 } else {
-                    throw Exception("Club creation failed")
+                    throw InvalidInput("Club creation failed")
                 }
-            } catch (e: Exception) {
-                connection.rollback()
-                throw e
-            }
         }
-
     }
 
     override fun getClubs(limit: Int, skip: Int): List<Club> {

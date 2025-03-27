@@ -1,14 +1,15 @@
 package http_services
 
 import Domain.Court
+import Exceptions.InvalidInput
 import Interfaces.CourtsData
 import Models.CourtInput
 
 
 class CourtsServices(private val mem: CourtsData) {
-    fun sGetCourtById(crid: Int?): Court? {
+    fun sGetCourtById(crid: Int?): Court {
         if (crid == null || crid <= 0) {
-            throw IllegalArgumentException("Crid is wrong or doesn't exist")
+            throw InvalidInput("Crid is wrong or doesn't exist")
         }
         return mem.getCourtById(crid)
     }
@@ -19,7 +20,7 @@ class CourtsServices(private val mem: CourtsData) {
         skip: Int,
     ): List<Court> {
         if (cid == null || cid <= 0) {
-            throw IllegalArgumentException("A Court associated to the cid provided doesn't exist")
+            throw InvalidInput("Invalid Input")
         }
         return mem.getCourtsByClub(cid, limit, skip)
     }
@@ -27,8 +28,8 @@ class CourtsServices(private val mem: CourtsData) {
     fun sCreateCourt(
         input: CourtInput,
         token: String?,
-    ): Court? {
-        if (input.name.isEmpty() || input.cid <= 0 || token.isNullOrEmpty()) return null
+    ): Court {
+        if (input.name.isEmpty() || input.cid <= 0 || token.isNullOrEmpty()) throw InvalidInput("Invalid cid")
         return mem.createCourt(input, token)
     }
 }

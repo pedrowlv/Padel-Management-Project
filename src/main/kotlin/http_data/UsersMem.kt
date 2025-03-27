@@ -1,6 +1,7 @@
 package http_data
 
 import Domain.*
+import Exceptions.NotFound
 import Interfaces.UsersData
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -11,9 +12,9 @@ class UsersMem: UsersData {
             User(1, "Alice", Email("aliceForTest@gmail.com"), "8a96586e-c389-4712-a854-8263fdd920f5"),
         )
 
-    override fun getUsers(uid: Int): User? {
+    override fun getUsers(uid: Int): User {
         val user = users.find { it.uid == uid }
-        if (user == null) return null
+        if (user == null) throw NotFound("User not found")
         return user
     }
 

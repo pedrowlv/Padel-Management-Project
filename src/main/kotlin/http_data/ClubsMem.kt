@@ -3,6 +3,8 @@ package http_data
 import Domain.Club
 import Domain.Email
 import Domain.User
+import Exceptions.InvalidInput
+import Exceptions.NotFound
 import Interfaces.ClubsData
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -25,19 +27,19 @@ class ClubsMem: ClubsData {
         return returnClubs
     }
 
-    override fun getClubById(cid: Int): Club? {
+    override fun getClubById(cid: Int): Club {
         val output = clubs.find { it.cid == cid }
-        if (output == null) return null
+        if (output == null) throw InvalidInput("invalid club id $cid")
         return output
     }
 
     override fun createClubs(
         name: String,
         token: String,
-    ): Club? {
+    ): Club {
         val nextCid = (clubs.maxOfOrNull { it.cid } ?: 0) + 1
         val user = users.find { it.token == token }
-        if (user == null || clubs.any { it.name == name }) return null
+        if (user == null || clubs.any { it.name == name }) throw NotFound("Invalid input")
         clubs.add(Club(nextCid, name, user))
         return Club(nextCid, name, user)
     }

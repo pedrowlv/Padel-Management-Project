@@ -1,37 +1,30 @@
 package pt.isel.ls
 
 import Domain.*
-import http.Club
-import http.Court
-import http.Email
-import http.Rental
-import http.User
-import java.util.*
-import java.util.Date
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 
 class RentalTests {
+
+    private val usersForTest = UserTests().usersForTest
+
     @Test
     fun `Rental is created successfully`() {
         // Arrange
-        val uid = 1
-        val userName = "Pedro"
-        val email = Email("pedrols@gmail.com")
-        val user = User(uid, userName, email)
+        val user = usersForTest[0]
 
         val cid = 10
         val clubName = "Clube de Tenis de Lisboa"
         val club = Club(cid, clubName, user)
 
-        val crid = 100
+        val crid = 50
         val courtName = "Court 1"
         val court = Court(crid, courtName, club)
 
-        val rentalDate = Date() // Current date for the rental
-        val duration = 2 // Duration in hours
+        val rentalDate = Date("14-03-2026") // Rental date
+        val duration = Duration(Pair(15,20)) // Duration in hours
 
         // Act
         val rental = Rental(200, rentalDate, duration, user, court)
@@ -47,11 +40,9 @@ class RentalTests {
 
     @Test
     fun `Rental must have a valid duration`() {
+
         // Arrange
-        val uid = 1
-        val userName = "Pedro"
-        val email = Email("pedrols@gmail.com")
-        val user = User(uid, userName, email)
+        val user = usersForTest[0]
 
         val cid = 10
         val clubName = "Clube de Tenis de Lisboa"
@@ -61,25 +52,21 @@ class RentalTests {
         val courtName = "Court 1"
         val court = Court(crid, courtName, club)
 
-        val rentalDate = Date() // Current date for the rental
-        val invalidDuration = -1 // Invalid duration (negative)
+        val rentalDate = Date("20-05-2025") // Current date for the rental
 
         // Act & Assert
         val exception =
             assertFailsWith<IllegalArgumentException> {
-                Rental(200, rentalDate, invalidDuration, user, court)
+                Duration(Pair(17, 15))
             }
 
-        assertEquals("Duration must be positive", exception.message)
+        assertEquals("Start time must be before end time", exception.message)
     }
 
     @Test
     fun `Rental must have a valid date`() {
         // Arrange
-        val uid = 1
-        val userName = "Pedro"
-        val email = Email("pedrols@gmail.com")
-        val user = User(uid, userName, email)
+        val user = usersForTest[0]
 
         val cid = 10
         val clubName = "Clube de Tenis de Lisboa"
@@ -92,10 +79,10 @@ class RentalTests {
         // Act & Assert
         val exception =
             assertFailsWith<IllegalArgumentException> {
-                Rental(200, Date(0), 2, user, court) // Invalid date
+                Rental(200, Date("30-02-2000"), Duration(Pair(12,14)), user, court) // Invalid date
             }
 
-        assertEquals("Rental date must be in the future", exception.message)
+        assertEquals("Invalid day for month 2", exception.message)
     }
 }
 

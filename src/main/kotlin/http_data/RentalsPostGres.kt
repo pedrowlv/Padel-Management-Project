@@ -1,6 +1,9 @@
 package http_data
 
 import Domain.*
+import Exceptions.InvalidDate
+import Exceptions.InvalidInput
+import Exceptions.NotFound
 import Interfaces.RentalsData
 import Models.RentalInput
 import org.postgresql.ds.PGSimpleDataSource
@@ -14,9 +17,7 @@ class RentalsPostGres: RentalsData {
         val dataSource = PGSimpleDataSource()
         val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
             ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
-        //println("Using JDBC_DATABASE_URL: $jdbcDatabaseURL")
         dataSource.setURL(jdbcDatabaseURL)
-        //dataSource.setURL("jdbc:postgresql://localhost/postgres?user=postgres&password=pedrowlv")
         return dataSource.getConnection()
     }
 
@@ -30,10 +31,9 @@ class RentalsPostGres: RentalsData {
         return user
     }
 
-    override fun getRentalDetails(rid: Int): Rental? {
+    override fun getRentalDetails(rid: Int): Rental {
 
         val connection = connect()
-        //connection.autoCommit = false
 
         connection.use {
             val stm = it.prepareStatement(
@@ -77,17 +77,15 @@ class RentalsPostGres: RentalsData {
                     user,
                     court
                 )
-            } else null
+            } else throw NotFound("Rental not found")
         }
     }
 
 
     override fun createRental(input: RentalInput, token: String): Rental {
         val connection = connect()
-        connection.autoCommit = false
 
         connection.use {
-            try {
                 // Retrieve user by token
                 val userStm = it.prepareStatement("SELECT uid, name, email FROM users WHERE token = ?")
                 userStm.setString(1, token)
@@ -146,18 +144,19 @@ class RentalsPostGres: RentalsData {
                 checkStm.setInt(4, input.startTime)
                 val checkRs = checkStm.executeQuery()
 
-                if (checkRs.next()) throw IllegalStateException("The selected hours are not available")
+                if (checkRs.next()) throw InvalidDate("The selected hours are not available")
 
                 // Insert new rental
                 val insertStm = it.prepareStatement(
-                    "INSERT INTO rentals (date, starttime, endtime, user_id, court_id) VALUES (?, ?, ?, ?, ?) RETURNING rid, date"
+                    "INSERT INTO rentals (date, starttime, endtime, user_id, court_id) VALUES (?, ?, ?, ?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS
                 )
                 insertStm.setString(1, input.date)
                 insertStm.setInt(2, input.startTime)
                 insertStm.setInt(3, input.endTime)
                 insertStm.setInt(4, user.uid)
                 insertStm.setInt(5, court.crid)
-                val insertRs = insertStm.executeQuery()
+                insertStm.executeUpdate()
+                val insertRs = insertStm.generatedKeys
 
                 if (insertRs.next()) {
                     it.commit()
@@ -169,12 +168,8 @@ class RentalsPostGres: RentalsData {
                         court
                     )
                 } else {
-                    throw Exception("Rental creation failed")
+                    throw InvalidInput("Rental creation failed")
                 }
-            } catch (e: Exception) {
-                connection.rollback()
-                throw e
-            }
         }
     }
 
@@ -236,7 +231,8 @@ class RentalsPostGres: RentalsData {
                     )
                 )
             }
-            return rentals
+            return if(rentals.isNotEmpty()) rentals
+            else throw NotFound("No rentals found")
         }
     }
 

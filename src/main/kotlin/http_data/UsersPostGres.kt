@@ -2,6 +2,8 @@ package http_data
 
 import Domain.Email
 import Domain.User
+import Exceptions.InvalidInput
+import Exceptions.NotFound
 import Interfaces.UsersData
 import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
@@ -14,28 +16,24 @@ class UsersPostGres: UsersData {
     fun connect(): Connection {
         val dataSource = PGSimpleDataSource()
         val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
-        //println("Using JDBC_DATABASE_URL: $jdbcDatabaseURL")
         dataSource.setURL(jdbcDatabaseURL)
-        //dataSource.setURL("jdbc:postgresql://localhost/postgres?user=postgres&password=pedrowlv")
         return dataSource.getConnection()
     }
 
-    override fun getUsers(uid: Int): User? {
+    override fun getUsers(uid: Int): User {
 
         val connection = connect()
-        connection.autoCommit = false
 
         connection.use {
             val stm = it.prepareStatement("SELECT * FROM users WHERE uid = ?")
             stm.setInt(1,uid)
             val rs = stm.executeQuery()
-            connection.commit()
             it.close()
             if(rs.next()){
                 return User(rs.getInt("uid"), rs.getString("name"), Email( rs.getString("email")), rs.getString("token"))
             }
             else{
-                return null
+                throw NotFound("Users not found")
             }
 
         }
@@ -43,37 +41,25 @@ class UsersPostGres: UsersData {
 
     @OptIn(ExperimentalUuidApi::class)
     override fun createUser(name: String, email: Email): User {
-
         val connection = connect()
-
-        connection.autoCommit = false
 
         val nextUid = Uuid.random().toString()
 
         connection.use {
-            val stmForId = it.prepareStatement("SELECT uid FROM users ORDER BY uid DESC LIMIT 1")
-            val rsForId = stmForId.executeQuery()
-            val nextId = if (rsForId.next()) rsForId.getInt("uid") + 1 else 1
-            val stm = it.prepareStatement("INSERT INTO users (uid, name, email, token) VALUES (?, ?, ?, ?)")
-            stm.setInt(1, nextId)
-            stm.setString(2, name)
-            stm.setString(3, email.email)
-            stm.setString(4, nextUid)
+            val stm = it.prepareStatement("INSERT INTO users (name, email, token) VALUES (?, ?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS)
+            stm.setString(1, name)
+            stm.setString(2, email.email)
+            stm.setString(3, nextUid)
             stm.executeUpdate()
-            val output = it.prepareStatement("SELECT * FROM users WHERE uid = ?")
-            output.setInt(1, nextId)
-            val rs = output.executeQuery()
-            connection.commit()
-            it.close()
+            val rs = stm.generatedKeys
+
             return if (rs.next()) {
                 User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"))
-
             } else {
-                throw Exception("User creation failed")
+                throw InvalidInput("User creation failed")
             }
         }
     }
-
 }
 
 

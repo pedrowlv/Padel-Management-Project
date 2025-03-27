@@ -3,21 +3,22 @@ package pt.isel.ls
 import Domain.Club
 import Domain.Email
 import Domain.User
-import http.Club
-import http.Email
-import http.User
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 
 class ClubTests {
+
+    @OptIn(ExperimentalUuidApi::class)
     @Test
     fun `Club is created successfully`() {
         // Arrange
         val cid = 10
         val clubName = "Clube de Tenis de Liboa"
-        val owner = User(1, "Pedro", Email("pedrols@gmail.com"))
+        val owner = User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString())
 
         // Act
         val club = Club(cid, clubName, owner)
@@ -29,10 +30,11 @@ class ClubTests {
         assertEquals(owner, club.owner)
     }
 
+    @OptIn(ExperimentalUuidApi::class)
     @Test
     fun `Club name cannot be empty`() {
         // Arrange
-        val owner = User(1, "Pedro", Email("pedrols@gmail.com"))
+        val owner = User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString())
 
         // Act & Assert
         val exception =
@@ -40,7 +42,7 @@ class ClubTests {
                 Club(11, "", owner)
             }
 
-        assertEquals("Club name cannot be empty", exception.message)
+        assertEquals("Club name must not be blank", exception.message)
     }
 }
 /*    @Test

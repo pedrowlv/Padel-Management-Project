@@ -4,11 +4,13 @@ import Domain.Club
 import Domain.Court
 import Domain.Email
 import Domain.User
+import Exceptions.InvalidInput
+import Exceptions.NotFound
 import Interfaces.CourtsData
 import Models.CourtInput
+import org.http4k.lens.Invalid
 import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
-
 
 class CourtsPostGres : CourtsData {
 
@@ -16,15 +18,12 @@ class CourtsPostGres : CourtsData {
         val dataSource = PGSimpleDataSource()
         val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
             ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
-        //println("Using JDBC_DATABASE_URL: $jdbcDatabaseURL")
         dataSource.setURL(jdbcDatabaseURL)
-        //dataSource.setURL("jdbc:postgresql://localhost/postgres?user=postgres&password=pedrowlv")
         return dataSource.getConnection()
     }
 
-    override fun getCourtById(crid: Int): Court? {
+    override fun getCourtById(crid: Int): Court {
         val connection = connect()
-        connection.autoCommit = false
 
         connection.use {
             val stmt = it.prepareStatement(
@@ -36,7 +35,6 @@ class CourtsPostGres : CourtsData {
             )
             stmt.setInt(1, crid)
             val rs = stmt.executeQuery()
-            connection.commit()
 
             return if (rs.next()) {
                 val owner = User(
@@ -47,13 +45,12 @@ class CourtsPostGres : CourtsData {
                 )
                 val club = Club(rs.getInt("cid"), rs.getString("club_name"), owner)
                 Court(rs.getInt("crid"), rs.getString("name"), club)
-            } else null
+            } else throw NotFound("Court not found")
         }
     }
 
     override fun getCourtsByClub(cid: Int, limit: Int, skip: Int): List<Court> {
         val connection = connect()
-        connection.autoCommit = false
 
         connection.use {
             val stmt = it.prepareStatement(
@@ -67,7 +64,6 @@ class CourtsPostGres : CourtsData {
             stmt.setInt(2, limit)
             stmt.setInt(3, skip)
             val rs = stmt.executeQuery()
-            connection.commit()
 
             val courts = mutableListOf<Court>()
             while (rs.next()) {
@@ -88,48 +84,44 @@ class CourtsPostGres : CourtsData {
         val connection = connect()
 
         connection.use {
-            it.autoCommit = false
 
-            try {
-                // Verificar se o user existe
-                val userStmt = it.prepareStatement("SELECT * FROM users WHERE token = ?")
-                userStmt.setString(1, token)
-                val userRs = userStmt.executeQuery()
-                if (!userRs.next()) throw IllegalArgumentException("User not found")
+            // Verificar se o user existe
+            val userStmt = it.prepareStatement("SELECT * FROM users WHERE token = ?")
+            userStmt.setString(1, token)
+            val userRs = userStmt.executeQuery()
+            if (!userRs.next()) throw NotFound("User not found")
 
-                val userFound = User(userRs.getInt("uid"), userRs.getString("name"), Email(userRs.getString("email")), userRs.getString("token"))
+            val userFound = User(
+                userRs.getInt("uid"),
+                userRs.getString("name"),
+                Email(userRs.getString("email")),
+                userRs.getString("token")
+            )
 
-                // Verificar se o clube existe e se pertence ao user
-                val clubStmt = it.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner = ?")
-                clubStmt.setInt(1, input.cid)
-                clubStmt.setInt(2, userFound.uid)
-                val clubRs = clubStmt.executeQuery()
-                if (!clubRs.next()) throw IllegalArgumentException("Club not found or does not belong to the user")
+            // Verificar se o clube existe e se pertence ao user
+            val clubStmt = it.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner = ?")
+            clubStmt.setInt(1, input.cid)
+            clubStmt.setInt(2, userFound.uid)
+            val clubRs = clubStmt.executeQuery()
+            if (!clubRs.next()) throw NotFound("Club not found or does not belong to the user")
 
-                val club = Club(clubRs.getInt("cid"), clubRs.getString("name"), userFound)
+            val club = Club(clubRs.getInt("cid"), clubRs.getString("name"), userFound)
 
-                // Obter o próximo ID
-                val stmForId = it.prepareStatement("SELECT crid FROM courts ORDER BY crid DESC LIMIT 1")
-                val rsForId = stmForId.executeQuery()
-                val nextCrid = if (rsForId.next()) rsForId.getInt("crid") + 1 else 1
+            //  Criar um novo Court
+            val insertStmt = it.prepareStatement(
+                "INSERT INTO courts (name, club) VALUES (?, ?)",
+                java.sql.Statement.RETURN_GENERATED_KEYS
+            )
+            insertStmt.setString(1, input.name)
+            insertStmt.setInt(2, club.cid)
+            insertStmt.executeUpdate()
+            val rs = insertStmt.generatedKeys
 
-                //  Criar um novo Court
-                val insertStmt = it.prepareStatement("INSERT INTO courts (crid, name, club) VALUES (?, ?, ?) RETURNING crid")
-                insertStmt.setInt(1, nextCrid)
-                insertStmt.setString(2, input.name)
-                insertStmt.setInt(3, club.cid)
-                val insertRs = insertStmt.executeQuery()
-                connection.commit()
-
-                if (insertRs.next()) {
-                    it.commit()
-                    return Court(insertRs.getInt("crid"), input.name, club)
-                } else {
-                    throw Exception("Court creation failed")
-                }
-            } catch (e: Exception) {
-                it.rollback()
-                throw e
+            if (rs.next()) {
+                return Court(rs.getInt("crid"), input.name, club)
+            } else {
+                connection.rollback()
+                throw InvalidInput("Court creation failed")
             }
         }
     }
