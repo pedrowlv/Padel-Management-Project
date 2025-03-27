@@ -27,7 +27,8 @@ CREATE TABLE courts (
 CREATE TABLE rentals (
     rid SERIAL PRIMARY KEY,
     date varchar(10) NOT NULL,
-    duration INT NOT NULL,
+    startTime INT NOT NULL,
+    endTime INT NOT NULL,
     user_id INT NOT NULL,
     court_id INT NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(uid),

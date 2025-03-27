@@ -7,7 +7,7 @@ import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
 import java.sql.ResultSet
 
-/*
+
 class RentalsPostGres: RentalsData {
 
     private fun connect(): Connection {
@@ -37,7 +37,7 @@ class RentalsPostGres: RentalsData {
 
         connection.use {
             val stm = it.prepareStatement(
-                """SELECT r.rid, r.date, r.duration,
+                """SELECT r.rid, r.date, r.starttime, r.endtime,
                            u.uid, u.name AS user_name, u.email, u.token,
                            cr.crid, cr.name AS court_name,
                            c.cid, c.name AS club_name
@@ -65,15 +65,15 @@ class RentalsPostGres: RentalsData {
                     rs.getString("court_name"),
                     club
                 )
-
-
-                // Converter de java.sql.Date para Domain.Date
-                val rentalDate = Date(rs.getString("date"))
+                val duration = Duration(
+                    Pair(rs.getInt("starttime"), rs.getInt("endtime"))
+                )
+                
 
                 Rental(
                     rs.getInt("rid"),
-                    rentalDate,
-                    rs.getInt("duration"),
+                    Date(rs.getString("date")),
+                    duration,
                     user,
                     court
                 )
@@ -134,14 +134,29 @@ class RentalsPostGres: RentalsData {
                     club
                 )
 
+                // Check if the hours are available
+                val checkStm = it.prepareStatement(
+                    """SELECT 1 FROM rentals
+                   WHERE court_id = ? AND date = ? AND
+                   (starttime < ? AND endtime > ?)"""
+                )
+                checkStm.setInt(1, input.crid)
+                checkStm.setString(2, input.date)
+                checkStm.setInt(3, input.endTime)
+                checkStm.setInt(4, input.startTime)
+                val checkRs = checkStm.executeQuery()
+
+                if (checkRs.next()) throw IllegalStateException("The selected hours are not available")
+
                 // Insert new rental
                 val insertStm = it.prepareStatement(
-                    "INSERT INTO rentals (date, duration, user_id, court_id) VALUES (?, ?, ?, ?) RETURNING rid, date"
+                    "INSERT INTO rentals (date, starttime, endtime, user_id, court_id) VALUES (?, ?, ?, ?, ?) RETURNING rid, date"
                 )
                 insertStm.setString(1, input.date)
-                insertStm.setInt(2, input.duration)
-                insertStm.setInt(3, user.uid)
-                insertStm.setInt(4, court.crid)
+                insertStm.setInt(2, input.startTime)
+                insertStm.setInt(3, input.endTime)
+                insertStm.setInt(4, user.uid)
+                insertStm.setInt(5, court.crid)
                 val insertRs = insertStm.executeQuery()
 
                 if (insertRs.next()) {
@@ -149,7 +164,7 @@ class RentalsPostGres: RentalsData {
                     return Rental(
                         insertRs.getInt("rid"),
                         Date(insertRs.getString("date")),
-                        input.duration,
+                        Duration(Pair(input.startTime, input.endTime)),
                         user,
                         court
                     )
@@ -168,7 +183,7 @@ class RentalsPostGres: RentalsData {
 
         connection.use {
             val query = """
-        SELECT r.rid, r.date, r.duration,
+        SELECT r.rid, r.date, r.starttime, r.endtime,
                u.uid, u.name AS user_name, u.email, u.token,
                cr.crid, cr.name AS court_name,
                c.cid, c.name AS club_name
@@ -215,7 +230,7 @@ class RentalsPostGres: RentalsData {
                     Rental(
                         rs.getInt("rid"),
                         Date(rs.getString("date")),
-                        rs.getInt("duration"),
+                        Duration(Pair(rs.getInt("starttime"), rs.getInt("endtime"))),
                         user,
                         court
                     )
@@ -230,7 +245,7 @@ class RentalsPostGres: RentalsData {
 
         connection.use {
             val query = """
-            SELECT r.rid, r.date, r.duration,
+            SELECT r.rid, r.date, r.starttime, r.endtime,
                    u.uid, u.name AS user_name, u.email, u.token,
                    cr.crid, cr.name AS court_name,
                    c.cid, c.name AS club_name
@@ -271,7 +286,7 @@ class RentalsPostGres: RentalsData {
                     Rental(
                         rs.getInt("rid"),
                         Date(rs.getString("date")),  // Retrieve date as string
-                        rs.getInt("duration"),
+                        Duration(Pair(rs.getInt("starttime"), rs.getInt("endtime"))),
                         user,
                         court
                     )
@@ -281,7 +296,34 @@ class RentalsPostGres: RentalsData {
         }
     }
 
+    override fun getAvailableHours(cid: Int, crid: Int, date: String): List<Int>{
+        val connection = connect()
 
+        connection.use {
+            val query = """
+            SELECT r.starttime, r.endtime
+            FROM rentals r
+            JOIN courts cr ON r.court_id = cr.crid
+            JOIN clubs c ON cr.club = c.cid
+            WHERE c.cid = ? AND cr.crid = ? AND r.date = ?
+        """.trimIndent()
+
+            val stm = it.prepareStatement(query)
+            stm.setInt(1, cid)
+            stm.setInt(2, crid)
+            stm.setString(3, date)
+
+            val rs = stm.executeQuery()
+            val bookedHours = mutableSetOf<Int>()
+
+            while (rs.next()) {
+                for (hour in rs.getInt("starttime") until rs.getInt("endtime")) {
+                    bookedHours.add(hour)
+                }
+            }
+
+            return (0 until 24).filter { it !in bookedHours }
+        }
+    }
 
 }
-*/

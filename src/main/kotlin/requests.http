@@ -47,7 +47,7 @@ Content-Type: application/json
 }
 
 ### Get Rental by id
-GET http://localhost:8080/rentals/2
+GET http://localhost:8080/rentals/1
 accept: application/json
 
 ### Create Rental
@@ -59,8 +59,8 @@ Content-Type: application/json
   "cid": 1,
   "crid": 1,
   "date": "20-05-2025",
-  "startTime": 10,
-  "endTime": 13
+  "startTime": 8,
+  "endTime": 9
 }
 
 ### Get Rentals List
