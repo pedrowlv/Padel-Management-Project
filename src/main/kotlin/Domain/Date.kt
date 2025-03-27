@@ -4,7 +4,7 @@ package Domain
 data class Date(val date: String){
     init {
         require(date.isNotEmpty()){"date must not be empty"}
-        require(date.matches(Regex("""^\d{2}-\d{2}-\d{4}$"""))) { "Date must be in DD-MM-YYYY format" }
+        //require(date.matches(Regex("""^\d{2}-\d{2}-\d{4}$"""))) { "Date must be in DD-MM-YYYY format" }
 
         val (day, month, year) = date.split("-").map { it.toInt() }
 

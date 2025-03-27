@@ -111,11 +111,11 @@ class CourtsPostGres : CourtsData {
                 // Obter o próximo ID
                 val stmForId = it.prepareStatement("SELECT crid FROM courts ORDER BY crid DESC LIMIT 1")
                 val rsForId = stmForId.executeQuery()
-                val nextCid = if (rsForId.next()) rsForId.getInt("crid") + 1 else 1
+                val nextCrid = if (rsForId.next()) rsForId.getInt("crid") + 1 else 1
 
                 //  Criar um novo Court
                 val insertStmt = it.prepareStatement("INSERT INTO courts (crid, name, club) VALUES (?, ?, ?) RETURNING crid")
-                insertStmt.setInt(1, nextCid)
+                insertStmt.setInt(1, nextCrid)
                 insertStmt.setString(2, input.name)
                 insertStmt.setInt(3, club.cid)
                 val insertRs = insertStmt.executeQuery()

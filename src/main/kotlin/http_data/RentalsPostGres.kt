@@ -1,22 +1,16 @@
 package http_data
 
-import Domain.Court
-import Domain.Club
-import Domain.Email
-import Domain.Rental
-import Domain.User
+import Domain.*
 import Interfaces.RentalsData
 import Models.RentalInput
 import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
-import java.sql.Date
-// import kotlin.uuid.ExperimentalUuidApi
-// import kotlin.uuid.Uuid
+import java.sql.ResultSet
 
-
+/*
 class RentalsPostGres: RentalsData {
 
-    fun connect(): Connection {
+    private fun connect(): Connection {
         val dataSource = PGSimpleDataSource()
         val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
             ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
@@ -24,6 +18,16 @@ class RentalsPostGres: RentalsData {
         dataSource.setURL(jdbcDatabaseURL)
         //dataSource.setURL("jdbc:postgresql://localhost/postgres?user=postgres&password=pedrowlv")
         return dataSource.getConnection()
+    }
+
+    private fun user(rs: ResultSet): User {
+        val user = User(
+            rs.getInt("uid"),
+            rs.getString("user_name"),
+            Email(rs.getString("email")),
+            rs.getString("token")
+        )
+        return user
     }
 
     override fun getRentalDetails(rid: Int): Rental? {
@@ -49,12 +53,8 @@ class RentalsPostGres: RentalsData {
 
             return if(rs.next()){
 
-                val user = User(
-                    rs.getInt("uid"),
-                    rs.getString("user_name"),
-                    Email(rs.getString("email")),
-                    rs.getString("token")
-                )
+                val user = user(rs)
+
                 val club = Club(
                     rs.getInt("cid"),
                     rs.getString("club_name"),
@@ -68,11 +68,11 @@ class RentalsPostGres: RentalsData {
 
 
                 // Converter de java.sql.Date para Domain.Date
-                val rentalDate = Domain.Date(rs.getDate("date").toLocalDate().toString())
+                val rentalDate = Date(rs.getString("date"))
 
                 Rental(
                     rs.getInt("rid"),
-                    rentalDate, // Domain.Date
+                    rentalDate,
                     rs.getInt("duration"),
                     user,
                     court
@@ -82,14 +82,13 @@ class RentalsPostGres: RentalsData {
     }
 
 
-    override fun createRental(input: RentalInput, token: String): Rental? {
-
+    override fun createRental(input: RentalInput, token: String): Rental {
         val connection = connect()
         connection.autoCommit = false
 
         connection.use {
-            try{
-
+            try {
+                // Retrieve user by token
                 val userStm = it.prepareStatement("SELECT uid, name, email FROM users WHERE token = ?")
                 userStm.setString(1, token)
                 val userRs = userStm.executeQuery()
@@ -103,16 +102,16 @@ class RentalsPostGres: RentalsData {
                     token
                 )
 
-                // Verificar se já existe um clube com o mesmo nome
+                // Retrieve court by crid
                 val courtStm = it.prepareStatement(
-                    """SELECT cr.crid, cr.name, c.cid, c.name AS club_name, 
-                               u.uid AS owner_uid, u.name AS owner_name, u.email AS owner_email 
-                           FROM courts cr 
-                           JOIN clubs c ON cr.club_id = c.cid 
-                           JOIN users u ON c.owner_uid = u.uid 
-                           WHERE cr.crid = ?"""
+                    """SELECT cr.crid, cr.name, c.cid, c.name AS club_name,
+                   u.uid AS owner_uid, u.name AS owner_name, u.email AS owner_email, u.token
+                   FROM courts cr
+                   JOIN clubs c ON cr.club = c.cid
+                   JOIN users u ON c.owner = u.uid
+                   WHERE cr.crid = ?"""
                 )
-                courtStm.setInt(1, courtId)
+                courtStm.setInt(1, input.crid)
                 val courtRs = courtStm.executeQuery()
                 if (!courtRs.next()) throw IllegalStateException("Court not found")
 
@@ -120,7 +119,7 @@ class RentalsPostGres: RentalsData {
                     courtRs.getInt("owner_uid"),
                     courtRs.getString("owner_name"),
                     Email(courtRs.getString("owner_email")),
-                    ""
+                    courtRs.getString("token")
                 )
 
                 val club = Club(
@@ -135,27 +134,22 @@ class RentalsPostGres: RentalsData {
                     club
                 )
 
-                // Converter de Domain.Date para java.sql.Date
-                val sqlDate = java.sql.Date.valueOf(date.date)  // Converter o valor da data para java.sql.Date
-
-
+                // Insert new rental
                 val insertStm = it.prepareStatement(
-                    "INSERT INTO rentals (date, duration, user_id, court_id) VALUES (?, ?, ?, ?) RETURNING rid"
+                    "INSERT INTO rentals (date, duration, user_id, court_id) VALUES (?, ?, ?, ?) RETURNING rid, date"
                 )
-                insertStm.setDate(1, sqlDate) // Passar o sqlDate
-                insertStm.setInt(2, duration)
+                insertStm.setString(1, input.date)
+                insertStm.setInt(2, input.duration)
                 insertStm.setInt(3, user.uid)
                 insertStm.setInt(4, court.crid)
                 val insertRs = insertStm.executeQuery()
 
                 if (insertRs.next()) {
                     it.commit()
-                    // Converte o java.sql.Date para Domain.Date
-                    val domainDate = Domain.Date(date.toLocalDate().toString())  // Aqui convertemos para o formato que Domain.Date exige
                     return Rental(
                         insertRs.getInt("rid"),
-                        domainDate,
-                        duration,
+                        Date(insertRs.getString("date")),
+                        input.duration,
                         user,
                         court
                     )
@@ -168,42 +162,44 @@ class RentalsPostGres: RentalsData {
             }
         }
     }
+
     override fun getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int): List<Rental> {
         val connection = connect()
 
         connection.use {
             val query = """
-            SELECT r.rid, r.date, r.duration,
-                   u.uid, u.name AS user_name, u.email, u.token,
-                   cr.crid, cr.name AS court_name,
-                   c.cid, c.name AS club_name
-            FROM rentals r
-            JOIN users u ON r.user_id = u.uid
-            JOIN courts cr ON r.court_id = cr.crid
-            JOIN clubs c ON cr.club_id = c.cid
-            WHERE c.cid = ? AND cr.crid = ?
-            ${if (date.isNotEmpty()) "AND r.date = ?" else ""}
-            LIMIT ? OFFSET ?
-        """.trimIndent()
+        SELECT r.rid, r.date, r.duration,
+               u.uid, u.name AS user_name, u.email, u.token,
+               cr.crid, cr.name AS court_name,
+               c.cid, c.name AS club_name
+        FROM rentals r
+        JOIN users u ON r.user_id = u.uid
+        JOIN courts cr ON r.court_id = cr.crid
+        JOIN clubs c ON cr.club = c.cid
+        WHERE c.cid = ? AND cr.crid = ?
+        ${if (date.isNotEmpty()) "AND r.date = ?" else ""}
+        LIMIT ? OFFSET ?
+    """.trimIndent()
 
             val stm = it.prepareStatement(query)
-            var index = 1
-            stm.setInt(index++, cid!!)
-            stm.setInt(index++, crid!!)
-            if (date.isNotEmpty()) stm.setDate(index++, Date.valueOf(date))
-            stm.setInt(index++, limit)
-            stm.setInt(index, skip)
+            stm.setInt(1, cid)
+            stm.setInt(2, crid)
+
+            if (date.isNotEmpty()) {
+                stm.setString(3, date)
+                stm.setInt(4, limit)
+                stm.setInt(5, skip)
+            } else {
+                stm.setInt(3, limit)
+                stm.setInt(4, skip)
+            }
 
             val rs = stm.executeQuery()
             val rentals = mutableListOf<Rental>()
 
             while (rs.next()) {
-                val user = User(
-                    rs.getInt("uid"),
-                    rs.getString("user_name"),
-                    Email(rs.getString("email")),
-                    rs.getString("token")
-                )
+                val user = user(rs)
+
                 val club = Club(
                     rs.getInt("cid"),
                     rs.getString("club_name"),
@@ -215,13 +211,10 @@ class RentalsPostGres: RentalsData {
                     club
                 )
 
-                // Convertendo de java.sql.Date para Domain.Date
-                val rentalDate = Domain.Date(rs.getDate("date").toLocalDate().toString())
-
                 rentals.add(
                     Rental(
                         rs.getInt("rid"),
-                        Domain.Date(rs.getDate("date").toLocalDate().toString()), // Aqui é a conversão de java.sql.Date para Domain.Date
+                        Date(rs.getString("date")),
                         rs.getInt("duration"),
                         user,
                         court
@@ -231,8 +224,8 @@ class RentalsPostGres: RentalsData {
             return rentals
         }
     }
-    override fun getUserRentals(uid: Int?, limit: Int, skip: Int): List<Rental> {
-        if (uid == null || uid <= 0) throw IllegalArgumentException("Invalid user ID")
+
+    override fun getUserRentals(uid: Int, limit: Int, skip: Int): List<Rental> {
         val connection = connect()
 
         connection.use {
@@ -244,7 +237,7 @@ class RentalsPostGres: RentalsData {
             FROM rentals r
             JOIN users u ON r.user_id = u.uid
             JOIN courts cr ON r.court_id = cr.crid
-            JOIN clubs c ON cr.club_id = c.cid
+            JOIN clubs c ON cr.club = c.cid
             WHERE u.uid = ?
             LIMIT ? OFFSET ?
         """.trimIndent()
@@ -277,7 +270,7 @@ class RentalsPostGres: RentalsData {
                 rentals.add(
                     Rental(
                         rs.getInt("rid"),
-                        Domain.Date(rs.getDate("date").toLocalDate().toString()),  // Converte para Domain.Date
+                        Date(rs.getString("date")),  // Retrieve date as string
                         rs.getInt("duration"),
                         user,
                         court
@@ -288,4 +281,7 @@ class RentalsPostGres: RentalsData {
         }
     }
 
+
+
 }
+*/

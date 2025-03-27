@@ -66,9 +66,6 @@ class UsersPostGres: UsersData {
             connection.commit()
             it.close()
             return if (rs.next()) {
-                print(rs.getString("uid"))
-                print(rs.getString("name"))
-                print(rs.getString("email"))
                 User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"))
 
             } else {

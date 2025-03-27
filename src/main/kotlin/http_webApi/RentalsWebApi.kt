@@ -56,8 +56,19 @@ class RentalsWebApi(private val services: RentalsServices) {
             .body(Json.encodeToString(response.map { rentalOutput(it) }))
     }
 
+    fun getAvailableHours(request: Request): Response {
+        logRequest(request)
+        val cid = request.query("cid")?.toInt()
+        val crid = request.query("crid")?.toInt()
+        val date = request.query("date").toString()
+        val response = services.sGetAvailableHours(cid, crid, date)
+        return Response(OK)
+            .header("Content-Type", "application/json")
+            .body(Json.encodeToString(response))
+    }
+
     private fun rentalOutput(input: Rental) = RentalOutput(
-        input.rid, input.date.date, input.duration,
+        input.rid, input.date.date, Pair(input.duration.startTime, input.duration.endTime),
         UserOutput(
             input.user.uid,
             input.user.name,
