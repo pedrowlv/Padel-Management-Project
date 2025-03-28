@@ -8,7 +8,7 @@ This document contains the relevant design and implementation aspects of LS proj
 ### Conceptual Model
 The following diagram holds the Entity-Relationship model for the information managed by the system.
 
-![Conceptual Model Diagram](link-to-image.png)
+![Conceptual Model Diagram](https://github.com/isel-leic-ls/2425-2-LEIC41D-G14/blob/main/docs/Fase%201%20-%20Desenho%20(Arquitectura%20de%20Alto%20N%C3%ADvel).png)
 
 We highlight the following aspects:
 - Aspect 1: (detalhes do modelo)
@@ -19,7 +19,7 @@ The conceptual model has the following restrictions:
 - Restriction 2: (detalhes da restrição)
 
 ### Physical Model
-The physical model of the database is available in [this SQL script](link-to-sql-file.sql).
+The physical model of the database is available in [this SQL script](https://github.com/isel-leic-ls/2425-2-LEIC41D-G14/blob/main/src/main/sql/createSchema.sql).
 
 We highlight the following aspects of this model:
 - Aspect 1: (detalhes do modelo físico)
@@ -28,7 +28,7 @@ We highlight the following aspects of this model:
 ## Software Organization
 
 ### Open-API Specification
-The Open-API specification for the project can be found [here](link-to-openapi.yaml).
+The Open-API specification for the project can be found [here](https://github.com/isel-leic-ls/2425-2-LEIC41D-G14/blob/main/docs/openapi.yaml).
 
 In our Open-API specification, we highlight the following aspects:
 - Aspect 1: (detalhes do Open-API)
