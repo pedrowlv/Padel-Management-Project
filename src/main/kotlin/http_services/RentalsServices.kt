@@ -33,7 +33,7 @@ class RentalsServices(private val mem: RentalsData) {
 
 
     fun sGetRentalsList(date: String, crid: Int?, cid: Int?, limit: Int, skip: Int): List<Rental> {
-        if(date.isEmpty() || limit <= 0 || skip < 0 || crid == null ||crid <= 0 || cid == null ||cid <= 0) throw InvalidInput("Invalid input, please try again")
+        if(limit <= 0 || skip < 0 || crid == null ||crid <= 0 || cid == null ||cid <= 0) throw InvalidInput("Invalid input, please try again")
         return mem.getRentalsList(date, crid, cid, limit, skip)
     }
 

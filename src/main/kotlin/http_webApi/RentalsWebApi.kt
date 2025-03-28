@@ -12,6 +12,7 @@ import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status
 import org.http4k.core.Status.Companion.BAD_REQUEST
+import org.http4k.core.Status.Companion.NOT_FOUND
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.path
 
@@ -26,11 +27,11 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(BAD_REQUEST).body(ex.message.toString())
         } catch(ex: NotFound) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
+            Response(NOT_FOUND).body(ex.message.toString())
         } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
         }
     }
 
@@ -45,13 +46,13 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(BAD_REQUEST).body(ex.message.toString())
         } catch (ex: NotFound){
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(NOT_FOUND).body(ex.message.toString())
         } catch (ex: InvalidDate){
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(BAD_REQUEST).body(ex.message.toString())
         } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
         }
     }
 
@@ -60,7 +61,7 @@ class RentalsWebApi(private val services: RentalsServices) {
         return try {
             val limit = request.query("limit")?.toInt() ?: 2
             val skip = request.query("skip")?.toInt() ?: 0
-            val date = request.path("date").toString()
+            val date = request.query("date")?: ""
             val crid = request.path("crid")?.toInt()
             val cid = request.path("cid")?.toInt()
             val response = services.sGetRentalsList(date, crid, cid, limit, skip)
@@ -68,14 +69,14 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(response.map { rentalOutput(it) }))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(BAD_REQUEST).body(ex.message.toString())
         } catch (ex: InvalidDate) {
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(BAD_REQUEST).body(ex.message.toString())
         }  catch (ex: NotFound) {
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(NOT_FOUND).body(ex.message.toString())
         }
         catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
         }
     }
 
@@ -90,12 +91,12 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(response.map { rentalOutput(it) }))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(BAD_REQUEST).body(ex.message.toString())
         } catch(ex:NotFound){
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(NOT_FOUND).body(ex.message.toString())
         }
         catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
         }
     }
 
@@ -110,14 +111,14 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(response))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(BAD_REQUEST).body(ex.message.toString())
         } catch(ex:NotFound){
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(NOT_FOUND).body(ex.message.toString())
         }
         catch (ex: InvalidDate) {
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(BAD_REQUEST).body(ex.message.toString())
         } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
         }
     }
 

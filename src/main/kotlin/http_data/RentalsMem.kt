@@ -13,7 +13,7 @@ class RentalsMem: RentalsData {
     private val clubs = ClubsMem().clubs
     private val courts = CourtsMem().courts
 
-    private val rentals = mutableListOf(Rental(1, Date("2025-11-11"), Duration(Pair(15, 20)), users[0], courts[0]))
+    val rentals = mutableListOf(Rental(1, Date("2025-11-11"), Duration(Pair(15, 20)), users[0], courts[0]))
 
     private fun isCourtAvailable(crid: Int, date: String, startTime: Int, endTime: Int): Boolean {
         val rentalsOnDate = rentals.filter { it.court.crid == crid && it.date.date == date }
@@ -50,8 +50,9 @@ class RentalsMem: RentalsData {
     }
 
     override fun getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int): List<Rental> {
-        val returnRentals = rentals.filter { it.date.date == date }.filter { it.court.crid == crid }.filter { it.court.club.cid == cid }
-        return returnRentals.drop(skip).take(limit)
+        val returnRentals = rentals.filter { it.court.crid == crid }.filter { it.court.club.cid == cid }
+        return if(date.isNotEmpty()) returnRentals.filter { it.date.date == date }.drop(skip).take(limit)
+        else returnRentals.drop(skip).take(limit)
     }
 
     override fun getUserRentals(uid: Int, limit: Int, skip: Int): List<Rental> {

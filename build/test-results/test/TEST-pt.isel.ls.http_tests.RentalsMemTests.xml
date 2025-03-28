@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.isel.ls.http_tests.RentalsMemTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-03-28T11:54:09" hostname="DESKTOP-MNODHVQ" time="0.116">
+  <properties/>
+  <testcase name="get available hours" classname="pt.isel.ls.http_tests.RentalsMemTests" time="0.116"/>
+  <system-out><![CDATA[[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 20, 21, 22, 23]]]></system-out>
+  <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=GET, uri=/?cid=1&crid=1&date=2025-11-11, content-type=null accept=null
+]]></system-err>
+</testsuite>
