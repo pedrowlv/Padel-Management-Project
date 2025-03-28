@@ -1,0 +1,446 @@
+openapi: 3.0.4
+info:
+  title: Padel Rental API
+  description: |-
+    Esta API gera alugueres de campos de padel
+  version: 1.0.12
+servers:
+  - description: Localhost server for testing API
+    url: http://localhost:8080
+
+security:
+  - bearerAuth: []
+paths:
+  /users:
+    get:
+      tags:
+        - Users
+      summary: Obtém todos os utilizadores.
+      description: Obter user com token
+      operationId: getUsers
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de utilizadores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Server error
+    post:
+      tags:
+        - Users
+      summary: Cria um novo utilizador.
+      description: Cria um novo user com token
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/User'
+      responses:
+        '201':
+          description: User criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'    
+        '400':
+          description: Bad Request
+        '500':
+          description: Server error
+  /clubs:
+    get:
+      tags:
+        - Clubs
+      summary: Obtém todos os clubes.
+      description: Lista de todos os clubes
+      operationId: getClubs
+      responses:
+        '200':
+          description: Lista de clubes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Club'
+        '400':
+          description: Bad Request
+        '404':
+          description: Club not found
+        '500':
+          description: Server error
+    post:
+      tags:
+        - Clubs
+      summary: Cria um novo clube.
+      operationId: createClub
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Club'
+      responses:
+        '201':
+          description: Club created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Club'
+        '400':
+          description: Bad Request
+        '404':
+          description: Club not found
+        '500':
+          description: Server error
+  /clubs/{cid}:
+    get:
+      tags:
+        - Clubs
+      summary: Obtém um clube pelo Id.
+      operationId: getClubById
+      parameters:
+        - name: cid
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Clube encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Club'
+        '400':
+          description: Bad Request
+        '404':
+          description: Club not found
+        '500':
+          description: Server error
+  /courts/{crid}:
+    get:
+      tags:
+        - Courts
+      summary: Obtém um court pelo Id
+      operationId: getCourtById
+      parameters:
+        - name: crid
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Court found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Court'
+        '400':
+          description: Bad Request
+        '404':
+          description: Court not found
+        '500':
+          description: Server error
+  /courts/{cid}/courts:
+    get:
+      tags:
+        - Courts
+      summary: Obtém todos os courts de um clube.
+      description: Obtém os campos associados a um clube
+      operationId: getCourtsByClub
+      parameters:
+        - name: cid
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: skip
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of courts by club
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Court'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Server error
+  /courts:
+    post:
+      tags:
+        - Courts
+      summary: Cria um novo court
+      operationId: createCourt
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Court'
+      responses:
+        '201':
+          description: Court created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Court'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Server error
+          
+  /rentals/{rentalId}:
+    get:
+      tags:
+        - Rentals
+      summary: Obtém os detalhes de um aluguer
+      operationId: getRentalDetails
+      parameters:
+        - name: rentalId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Detalhes do aluguer
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/Rental'
+        '404':
+          description: Aluguer não encontrado
+  /rentals:
+    post:
+      tags:
+        - Rentals
+      summary: Cria um novo aluguer
+      operationId: createRental
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rental'
+      responses:
+        '201':
+          description: Rental created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Server error
+    get:
+      tags:
+        - Rentals
+      summary: Obtém todos os alugueres
+      operationId: getRentalsList
+      parameters:
+        - name: date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: cid
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: skip
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista de alugueres
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rental'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Server error                  
+                  
+  /user/rentals:
+    get:
+      tags: 
+        - Rentals
+      summary: Obtém os alugueres de um utilizador
+      operationId: getUserRentals
+      parameters:
+        - name: uid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: skip
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of rentals by user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rental'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Server error
+
+  /available-hours:
+    get:
+      tags:
+        - Rentals
+      summary: Obtém as horas disponíveis para um aluguer
+      operationId: getAvailableHours
+      parameters:
+        - name: cid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: crid
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Lista de horas disponíveis
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: integer
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Server error
+components:
+  schemas:
+    Court:
+      type: object
+      properties:
+        crid:
+          type: integer
+        name:
+          type: string
+        club:
+          type: integer
+          
+    Club:
+      type: object
+      properties:
+        cid:
+          type: integer
+        name:
+          type: string
+        owner:
+          $ref: '#/components/schemas/User'
+          
+    User:
+      type: object
+      properties:
+        uid:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        token:
+          type: string
+          
+    Rental:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        date:
+          type: string
+          format: date-time
+          example: "2025-03-30T10:00:00Z"
+        duration:
+          type: integer
+          example: 60
+        uid:
+          type: integer
+          example: 42
+        crid:
+          type: integer
+          example: 3
+          
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
