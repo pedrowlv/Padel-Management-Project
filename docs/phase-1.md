@@ -58,23 +58,153 @@ In our Open-API specification, we highlight the following aspects:
 
 ### Connection Management
 Connections are created using:
-- Method 1: (detalhes do método de criação)
+- Leitura da variável de ambiente: A função connect() lê a variável de ambiente JDBC_DATABASE_URL, que contém a string de conexão do banco de dados.
 
 Connections are disposed of in:
-- Method 2: (detalhes do método de descarte)
+- O bloco use { } garante que a conexão fecha corretamente após o uso.
 
-Transaction scopes are used as follows:
-- Scope 1: (detalhes do escopo)
+Transaction scopes are used as follows: (for example)
+- Scope 1: Verificação do User
+  - Recupera o user associado ao token de autenticação fornecido. - Se nenhum user for encontrado, a transação falha.
+- Scope 2: Verificação da Disponibilidade do Court
+  - Obtém os detalhes do court
+  - Verifica se o horário solicitado está disponível.
+  - Se o court já estiver reservado, a transação falha.
+- Scope 3: Criação do aluguer
+  - Insere a nova reserva na tabela `rentals`.
+  - Se a inserção falhar, a transação é revertida.
 
 ### Data Access
 The following classes were created to help with data access:
-- Class 1: (detalhes da classe)
-- Function 1: (detalhes da função)
+
+- **Classe 1: ClubsMem**  
+  Esta classe fornece um armazenamento em memória para a gestão de clubes. Implementa a interface `ClubsData`, que recupera e cria clubes. Os clubes são armazenados numa lista mutável e são identificados por um `cid` único. A classe é útil para testes ou cenários onde o armazenamento persistente de dados não é necessário.  
+  **Métodos**:  
+  - `getClubs(limit: Int, skip: Int)`: Recupera uma lista de clubes com paginação baseada nos parâmetros `limit` e `skip`.  
+  - `getClubById(cid: Int)`: Recupera um clube pelo seu identificador único (`cid`). Se o clube não for encontrado, é lançada uma exceção `NotFound`.  
+  - `createClubs(name: String, token: String)`: Cria um novo clube com o nome fornecido e o token de autenticação, gerando um `cid` único. O clube é adicionado à lista em memória e retornado.
+
+- **Classe 2: ClubsPostGres**  
+  Esta classe fornece um armazenamento baseado em PostgreSQL para a gestão de clubes. Implementa a interface `ClubsData`, com métodos para recuperar e criar clubes a partir de um banco de dados PostgreSQL. A classe conecta ao banco de dados usando JDBC e executa consultas SQL para interagir com a tabela `clubs`.  
+  **Métodos**:  
+  - `getClubs(limit: Int, skip: Int)`: Recupera uma lista de clubes do banco de dados PostgreSQL com paginação baseada nos parâmetros `limit` e `skip`.  
+  - `getClubById(cid: Int)`: Recupera um clube do banco de dados PostgreSQL pelo seu `cid`. Se o clube for encontrado, os detalhes são retornados como um objeto `Club`. Se nenhum clube for encontrado, é lançada uma exceção `NotFound`.  
+  - `createClubs(name: String, token: String)`: Insere um novo clube na tabela `clubs` com o nome fornecido e um token de autenticação. Após a inserção, o clube recém-criado é retornado. Se a criação falhar, uma exceção `InvalidInput` é lançada.
+
+- **Classe 3: CourtsMem**  
+  Esta classe fornece um armazenamento em memória para a gestão de campos (courts). Implementa a interface `CourtsData`, com métodos para recuperar e criar campos. Os campos são armazenados numa lista mutável e são identificados por um `crid` único.  
+  **Métodos**:  
+  - `getCourtById(crid: Int)`: Recupera um campo pelo seu identificador único (`crid`). Se o campo não for encontrado, é lançada uma exceção `NotFound`.  
+  - `getCourtsByClub(cid: Int, limit: Int, skip: Int)`: Recupera uma lista de campos pertencentes a um clube específico, aplicando paginação.  
+  - `createCourt(input: CourtInput, token: String)`: Cria um novo campo com base nos dados fornecidos pelo `CourtInput` e um token de autenticação.
+
+- **Classe 4: CourtsPostGres**  
+  Esta classe fornece um armazenamento baseado em PostgreSQL para a gestão de campos (courts). Implementa a interface `CourtsData`, com métodos para recuperar e criar campos a partir de um banco de dados PostgreSQL.  
+  **Métodos**:  
+  - `getCourtById(crid: Int)`: Recupera um campo do banco de dados PostgreSQL pelo seu `crid`. Se o campo for encontrado, os detalhes são retornados como um objeto `Court`. Se nenhum campo for encontrado, é lançada uma exceção `NotFound`.  
+  - `getCourtsByClub(cid: Int, limit: Int, skip: Int)`: Recupera uma lista de campos pertencentes a um clube específico no banco de dados PostgreSQL, aplicando paginação.  
+  - `createCourt(input: CourtInput, token: String)`: Insere um novo campo na tabela `courts` com os dados fornecidos pelo `CourtInput` e um token de autenticação. Após a inserção, o campo recém-criado é retornado.
+
+- **Classe 5: RentalsMem**  
+  Esta classe fornece um armazenamento em memória para a gestão de alugueres. Implementa a interface `RentalsData`, com métodos para recuperar e criar alugueres.  
+  **Métodos**:  
+  - `getRentalDetails(rid: Int)`: Recupera os detalhes de um aluguer pelo seu identificador único (`rid`).  
+  - `createRental(input: RentalInput, token: String)`: Cria um novo aluguer com base nos dados fornecidos pelo `RentalInput` e um token de autenticação.  
+  - `getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int)`: Recupera uma lista de alugueres para um campo (`crid`) num clube (`cid`) numa data específica, aplicando paginação.  
+  - `getUserRentals(uid: Int, limit: Int, skip: Int)`: Recupera a lista de alugueres de um user específico (`uid`), aplicando paginação.  
+  - `getAvailableHours(cid: Int, crid: Int, date: String)`: Obtém a lista de horários disponíveis para aluguer de um campo (`crid`) num clube (`cid`) numa data específica.
+
+- **Classe 6: RentalsPostGres**  
+  Esta classe fornece um armazenamento baseado em PostgreSQL para a gestão de alugueres.  
+  **Métodos**:  
+  - `getRentalDetails(rid: Int)`: Recupera os detalhes de um aluguer do banco de dados PostgreSQL pelo seu `rid`.  
+  - `createRental(input: RentalInput, token: String)`: Insere um novo aluguel na tabela `rentals` com os dados fornecidos pelo `RentalInput` e um token de autenticação. Após a inserção, o aluguer recém-criado é retornado.
+  - `getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int)`: Recupera uma lista de alugueres de um campo (`crid`) num clube (`cid`) numa data específica, aplicando paginação.  
+  - `getUserRentals(uid: Int, limit: Int, skip: Int)`: Recupera a lista de alugueres de um user específico (`uid`), aplicando paginação.  
+  - `getAvailableHours(cid: Int, crid: Int, date: String)`: Obtém a lista de horários disponíveis para aluguer de um campo (`crid`) num clube (`cid`) numa data específica.
+
+- **Classe 7: UsersMem**  
+  Esta classe fornece um armazenamento em memória para a gestão de users.  
+  **Métodos**:  
+  - `getUsers(uid: Int)`: Recupera um user pelo seu identificador único (`uid`).  
+  - `createUser(name: String, email: Email)`: Cria um novo user com o nome e o e-mail fornecidos.
+
+- **Classe 8: UsersPostGres**  
+  Esta classe fornece um armazenamento baseado em PostgreSQL para a gestão de users.  
+  **Métodos**:  
+  - `getUsers(uid: Int)`: Recupera um user do banco de dados PostgreSQL pelo seu `uid`.  
+  - `createUser(name: String, email: Email)`: Insere um novo user na tabela `users` com o nome e e-mail fornecidos. Após a inserção, o user recém-criado é retornado.
+
 
 Some non-trivial SQL statements include:
-- SQL Query 1: (detalhes da consulta)
-- SQL Query 2: (detalhes da consulta)
 
+- SQL Query 1: Obter detalhes de um aluguel por ID
+  
+  Esta consulta junta várias tabelas (`rentals`, `users`, `courts` e `clubs`) para recuperar os detalhes completos de um aluguer específico.  
+  ```sql
+  SELECT r.rid, r.date, r.starttime, r.endtime,
+         u.uid, u.name AS user_name, u.email, u.token,
+         cr.crid, cr.name AS court_name,
+         c.cid, c.name AS club_name
+  FROM rentals r
+  JOIN users u ON r.user_id = u.uid
+  JOIN courts cr ON r.court_id = cr.crid
+  JOIN clubs c ON cr.club = c.cid
+  WHERE r.rid = ?;
+  ```
+  
+  Explicação:
+
+  Retorna informações sobre um alugueR (rental), incluindo o nome do usuário, detalhes do campo e do clube.
+  Faz JOIN entre rentals, users, courts e clubs para consolidar os dados.
+  O WHERE r.rid = ? filtra o resultado para um alugueR específico.
+  
+- SQL Query 2: Criar um novo aluguel garantindo que o horário está disponível.
+  
+  Antes de inserir um novo aluguel, esta query verifica se já existe um aluguel sobrepondo o mesmo horário no mesmo campo.
+  ```sql
+  SELECT 1 FROM rentals
+  WHERE court_id = ? 
+  AND date = ? 
+  AND (starttime < ? AND endtime > ?);
+  ```
+  
+  Explicação:
+
+  Verifica se há conflitos de horário para um campo (court_id) numa data específica.
+  Garante que o starttime e endtime do novo aluguer não se sobrepõem a um já existente.
+  Se a consulta retornar algum resultado, significa que há conflito e a reserva deve ser rejeitada.
+  
+- SQL Query 3: Obter horários disponíveis para aluguer de um campo
+
+  Retorna os horários livres de um campo (court_id) num clube (cid) para um dia específico.
+  ```sql
+  SELECT r.starttime, r.endtime
+  FROM rentals r
+  JOIN courts cr ON r.court_id = cr.crid
+  JOIN clubs c ON cr.club = c.cid
+  WHERE c.cid = ? AND cr.crid = ? AND r.date = ?;
+  ```
+  
+  Explicação:
+
+  Retorna todos os horários já reservados num campo para um determinado dia.
+  Os horários disponíveis podem ser calculados subtraindo os horários já ocupados do intervalo de funcionamento do campo.
+
+- SQL Query 4: Obter todos os clubes com paginação
+
+  Retorna uma lista de clubes aplicando um limite e um deslocamento (offset).
+  ```sql
+  SELECT c.cid, c.name, u.uid, u.name AS owner_name, u.email
+  FROM clubs c
+  JOIN users u ON c.owner = u.uid
+  LIMIT ? OFFSET ?;
+  ```
+  
+  Explicação:
+
+  Retorna informações sobre os clubes e seus donos (owner).
+  Aplica paginação usando LIMIT e OFFSET.
 
 ### Error Handling/Processing
 Errors are handled in the following way:
