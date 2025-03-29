@@ -23,14 +23,14 @@ The physical model of the database is available in [this SQL script](https://git
 
 We highlight the following aspects of this model:
 
-Aspect 1: Relacionamentos bem definidos com chaves estrangeiras
+- Aspect 1: Relacionamentos bem definidos com chaves estrangeiras
 
   O modelo define relações entre as tabelas através de foreign keys, garantindo integridade referencial.
   A tabela clubs referencia users através da coluna owner, associando cada clube a um user.
   A tabela courts referencia clubs para associar cada campo a um clube específico.
   A tabela rentals contém referências a users e courts, garantindo que cada reserva seja associada a um user e a um campo de ténis válido.
 
-Aspect 2: Restrições para garantir integridade dos dados
+- Aspect 2: Restrições para garantir integridade dos dados
 
   Atributos como name, email e token na tabela users são NOT NULL, evitando registos incompletos.
   O campo email na tabela users tem a restrição UNIQUE, o que garante que não existem emails duplicados.
