@@ -51,10 +51,10 @@ In our Open-API specification, we highlight the following aspects:
 - ClubsServices.sCreateClubs(name: String, token: String) – Cria um novo clube.
 
 -> Request parameters are validated in the following places: (for example)
-Query parameters (limit, skip) são validados no ClubsWebApi.getClubs() – Valores inválidos lançam InvalidInput.
-Path parameter (cid) é validado no ClubsWebApi.getClubById() – Caso o cid não exista, lança NotFound.
-Request body (ClubInput) é validado no ClubsWebApi.createClubs() – Se o JSON estiver incorreto, é lançado InvalidInput.
-Token de autenticação (Authorization header) é validado no ClubsServices.sCreateClubs() – Se for inválido, a criação do clube falha.
+- Query parameters (limit, skip) são validados no ClubsWebApi.getClubs() – Valores inválidos lançam InvalidInput.
+- Path parameter (cid) é validado no ClubsWebApi.getClubById() – Caso o cid não exista, lança NotFound.
+- Request body (ClubInput) é validado no ClubsWebApi.createClubs() – Se o JSON estiver incorreto, é lançado InvalidInput.
+- Token de autenticação (Authorization header) é validado no ClubsServices.sCreateClubs() – Se for inválido, a criação do clube falha.
 
 ### Connection Management
 Connections are created using:
