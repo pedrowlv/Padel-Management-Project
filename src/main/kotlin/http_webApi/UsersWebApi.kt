@@ -14,7 +14,6 @@ import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.path
 
 class UsersWebApi(private val services: UsersServices) {
-
     fun getUser(request: Request): Response {
         logRequest(request)
         return try {

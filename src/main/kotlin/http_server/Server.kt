@@ -9,8 +9,10 @@ import http_webApi.*
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
 import org.http4k.core.Request
+import org.http4k.routing.ResourceLoader
 import org.http4k.routing.bind
 import org.http4k.routing.routes
+import org.http4k.routing.singlePageApp
 import org.http4k.server.Jetty
 import org.http4k.server.asServer
 import org.slf4j.LoggerFactory
@@ -29,13 +31,13 @@ fun logRequest(request: Request) {
 
 fun main() {
     val users = UsersWebApi(UsersServices(UsersMem()))
-    //val users = UsersWebApi(UsersServices(UsersPostGres()))
+    // val users = UsersWebApi(UsersServices(UsersPostGres()))
     val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
-    //val clubs = ClubsWebApi(ClubsServices(ClubsPostGres()))
+    // val clubs = ClubsWebApi(ClubsServices(ClubsPostGres()))
     val courts = CourtsWebApi(CourtsServices(CourtsMem()))
-    //val courts = CourtsWebApi(CourtsServices(CourtsPostGres()))
+    // val courts = CourtsWebApi(CourtsServices(CourtsPostGres()))
     val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
-    //val rentals = RentalsWebApi(RentalsServices(RentalsPostGres()))
+    // val rentals = RentalsWebApi(RentalsServices(RentalsPostGres()))
 
     val userRoutes =
         routes(
@@ -72,6 +74,7 @@ fun main() {
             "clubs" bind clubRoutes,
             "courts" bind courtRoutes,
             "rentals" bind rentalRoutes,
+            singlePageApp(ResourceLoader.Directory("StaticContent")),
         )
 
     val jettyServer = app.asServer(Jetty(8080)).start()

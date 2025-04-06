@@ -1,5 +1,7 @@
 package http_webApi
 
+import Exceptions.InvalidInput
+import Exceptions.NotFound
 import Models.ClubInput
 import Models.ClubOutput
 import Models.UserOutput
@@ -10,8 +12,6 @@ import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status
 import org.http4k.routing.path
-import Exceptions.InvalidInput
-import Exceptions.NotFound
 
 class ClubsWebApi(private val clubsService: ClubsServices) {
     fun getClubs(request: Request): Response {
@@ -22,7 +22,11 @@ class ClubsWebApi(private val clubsService: ClubsServices) {
             val response = clubsService.sGetClubs(limit, skip)
             Response(Status.OK)
                 .header("Content-Type", "application/json")
-                .body(Json.encodeToString(response.map { ClubOutput(it.cid, it.name, UserOutput(it.owner.uid, it.owner.name, it.owner.token)) }))
+                .body(
+                    Json.encodeToString(
+                        response.map { ClubOutput(it.cid, it.name, UserOutput(it.owner.uid, it.owner.name, it.owner.token)) },
+                    ),
+                )
         } catch (ex: InvalidInput) {
             Response(Status.BAD_REQUEST).body(ex.message.toString())
         } catch (ex: NotFound) {
@@ -37,9 +41,10 @@ class ClubsWebApi(private val clubsService: ClubsServices) {
         return try {
             val cid = request.path("cid")?.toInt() ?: 0
             val response = clubsService.sGetClubsById(cid)
-            val output = response.let {
-                ClubOutput(it.cid, it.name, UserOutput(it.owner.uid, it.owner.name, it.owner.token))
-            }
+            val output =
+                response.let {
+                    ClubOutput(it.cid, it.name, UserOutput(it.owner.uid, it.owner.name, it.owner.token))
+                }
             Response(Status.OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))

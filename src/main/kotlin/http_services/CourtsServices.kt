@@ -5,7 +5,6 @@ import Exceptions.InvalidInput
 import Interfaces.CourtsData
 import Models.CourtInput
 
-
 class CourtsServices(private val mem: CourtsData) {
     fun sGetCourtById(crid: Int?): Court {
         if (crid == null || crid <= 0) {

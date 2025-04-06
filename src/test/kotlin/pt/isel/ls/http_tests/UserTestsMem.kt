@@ -1,7 +1,5 @@
 package pt.isel.ls.http_tests
 
-import Domain.Email
-import Domain.User
 import Models.UserOutput
 import http_data.UsersMem
 import http_services.UsersServices
@@ -11,17 +9,12 @@ import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
 import org.http4k.core.Request
 import org.http4k.core.Status
-import org.http4k.routing.ResourceLoader
 import org.http4k.routing.bind
 import org.http4k.routing.routes
-import org.http4k.routing.singlePageApp
-import pt.isel.ls.utils.max
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 
 class UserTestsMem {
-
     private val usersMem = UsersWebApi(UsersServices(UsersMem()))
     private val users = UsersMem().users[0]
 
@@ -33,9 +26,10 @@ class UserTestsMem {
 
     @Test
     fun `get a user`() {
-        val response = userRoutes(
-            Request(GET, "/1")
-        )
+        val response =
+            userRoutes(
+                Request(GET, "/1"),
+            )
         assertEquals(response.status, Status.OK)
         val std = Json.decodeFromString<UserOutput>(response.bodyString())
         assertEquals(users.uid, std.uid)
@@ -45,41 +39,44 @@ class UserTestsMem {
 
     @Test
     fun `cannot get a user`() {
-        val response = userRoutes(
-            Request(GET, "/9")
-        )
+        val response =
+            userRoutes(
+                Request(GET, "/9"),
+            )
         assertEquals(response.status, Status.NOT_FOUND)
         assertEquals(response.bodyString(), "User not found")
     }
 
     @Test
     fun `User created`() {
-        val response = userRoutes(
-            Request(POST, "/").body(
-                """
-            {
-                "name": "final",
-                "email": "final@org.pt"
-            }
-            """.trimIndent()
+        val response =
+            userRoutes(
+                Request(POST, "/").body(
+                    """
+                    {
+                        "name": "final",
+                        "email": "final@org.pt"
+                    }
+                    """.trimIndent(),
+                ),
             )
-        )
         assertEquals(response.status, Status.OK)
         print(response.bodyString())
     }
 
     @Test
-    fun `cannot create user`(){
-        val response = userRoutes(
-            Request(POST, "/").body(
-                """
-            {
-                "name": "",
-                "email": "final@org.pt"
-            }
-            """.trimIndent()
+    fun `cannot create user`()  {
+        val response =
+            userRoutes(
+                Request(POST, "/").body(
+                    """
+                    {
+                        "name": "",
+                        "email": "final@org.pt"
+                    }
+                    """.trimIndent(),
+                ),
             )
-        )
         assertEquals(response.status, Status.BAD_REQUEST)
         assertEquals(response.bodyString(), "wrong name or email")
     }

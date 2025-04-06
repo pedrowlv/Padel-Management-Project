@@ -6,124 +6,123 @@ import Domain.User
 import Exceptions.InvalidInput
 import Exceptions.NotFound
 import Interfaces.ClubsData
-import org.http4k.lens.Invalid
 import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
-//import kotlin.uuid.ExperimentalUuidApi
-//import kotlin.uuid.Uuid
+// import kotlin.uuid.ExperimentalUuidApi
+// import kotlin.uuid.Uuid
 
-
-class ClubsPostGres: ClubsData {
-
+class ClubsPostGres : ClubsData {
     fun connect(): Connection {
         val dataSource = PGSimpleDataSource()
-        val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
-            ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
+        val jdbcDatabaseURL =
+            System.getenv("JDBC_DATABASE_URL")
+                ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
         dataSource.setURL(jdbcDatabaseURL)
         return dataSource.getConnection()
     }
 
     override fun getClubById(cid: Int): Club {
-
         val connection = connect()
 
         connection.use {
-            val stm = it.prepareStatement(
-                """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
+            val stm =
+                it.prepareStatement(
+                    """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
                    FROM clubs c
                    JOIN users u ON c.owner = u.uid
-                   WHERE c.cid = ?"""
-            )
+                   WHERE c.cid = ?""",
+                )
 
             stm.setInt(1, cid)
             val rs = stm.executeQuery()
 
             return if (rs.next()) {
-
-                val user = User(
-                    rs.getInt("uid"),
-                    rs.getString("user_name"),
-                    Email(rs.getString("email")),
-                    rs.getString("token")
-                )
+                val user =
+                    User(
+                        rs.getInt("uid"),
+                        rs.getString("user_name"),
+                        Email(rs.getString("email")),
+                        rs.getString("token"),
+                    )
                 Club(rs.getInt("cid"), rs.getString("name"), user)
-
-            } else throw NotFound("Invalid club")
+            } else {
+                throw NotFound("Invalid club")
+            }
         }
     }
 
-
-    override fun createClubs(name: String, token: String): Club {
-
+    override fun createClubs(
+        name: String,
+        token: String,
+    ): Club {
         val connection = connect()
 
         connection.use {
-                // User pelo token
-                val userStm = it.prepareStatement("SELECT uid, name, email, token FROM users WHERE token = ?")
-                userStm.setString(1, token)
-                val userRs = userStm.executeQuery()
+            // User pelo token
+            val userStm = it.prepareStatement("SELECT uid, name, email, token FROM users WHERE token = ?")
+            userStm.setString(1, token)
+            val userRs = userStm.executeQuery()
 
-                if (!userRs.next()) throw IllegalArgumentException("User with token $token not found")
+            if (!userRs.next()) throw IllegalArgumentException("User with token $token not found")
 
-                val user = User(
+            val user =
+                User(
                     userRs.getInt("uid"),
                     userRs.getString("name"),
                     Email(userRs.getString("email")),
-                    userRs.getString("token")
+                    userRs.getString("token"),
                 )
 
-                // Verificar se já existe um clube com o mesmo nome
-                val clubCheckStm = it.prepareStatement("SELECT cid FROM clubs WHERE name = ?")
-                clubCheckStm.setString(1, name)
-                val clubCheckRs = clubCheckStm.executeQuery()
-                if (clubCheckRs.next()) throw InvalidInput("Club name '$name' is already taken")
+            // Verificar se já existe um clube com o mesmo nome
+            val clubCheckStm = it.prepareStatement("SELECT cid FROM clubs WHERE name = ?")
+            clubCheckStm.setString(1, name)
+            val clubCheckRs = clubCheckStm.executeQuery()
+            if (clubCheckRs.next()) throw InvalidInput("Club name '$name' is already taken")
 
-                // Inserir clube
-                val stm = it.prepareStatement("INSERT INTO clubs (name, owner) VALUES (?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS)
-                stm.setString(1, name)
-                stm.setInt(2, user.uid)
-                stm.executeUpdate()
-                val rs = stm.generatedKeys
+            // Inserir clube
+            val stm = it.prepareStatement("INSERT INTO clubs (name, owner) VALUES (?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS)
+            stm.setString(1, name)
+            stm.setInt(2, user.uid)
+            stm.executeUpdate()
+            val rs = stm.generatedKeys
 
-                return if (rs.next()) {
-                    Club(rs.getInt("cid"), rs.getString("name"), user)
-
-                } else {
-                    throw InvalidInput("Club creation failed")
-                }
+            return if (rs.next()) {
+                Club(rs.getInt("cid"), rs.getString("name"), user)
+            } else {
+                throw InvalidInput("Club creation failed")
+            }
         }
     }
 
-    override fun getClubs(limit: Int, skip: Int): List<Club> {
+    override fun getClubs(
+        limit: Int,
+        skip: Int,
+    ): List<Club> {
         val connection = connect()
         connection.use {
-            val stm = it.prepareStatement(
-                """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
+            val stm =
+                it.prepareStatement(
+                    """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
                FROM clubs c
                JOIN users u ON c.owner = u.uid
-               LIMIT ? OFFSET ?"""
-            )
+               LIMIT ? OFFSET ?""",
+                )
             stm.setInt(1, limit)
             stm.setInt(2, skip)
             val rs = stm.executeQuery()
 
             val clubs = mutableListOf<Club>()
             while (rs.next()) {
-                val user = User(
-                    rs.getInt("uid"),
-                    rs.getString("user_name"),
-                    Email(rs.getString("email")),
-                    rs.getString("token")
-                )
+                val user =
+                    User(
+                        rs.getInt("uid"),
+                        rs.getString("user_name"),
+                        Email(rs.getString("email")),
+                        rs.getString("token"),
+                    )
                 clubs.add(Club(rs.getInt("cid"), rs.getString("name"), user))
             }
             return clubs
         }
     }
 }
-
-
-
-
-
-

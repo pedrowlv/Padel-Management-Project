@@ -22,14 +22,15 @@ class CourtsTestsMem {
         routes(
             "/{crid}" bind GET to courtMem::getCourtById,
             "/" bind GET to courtMem::getCourtsByClubId,
-            "/" bind POST to courtMem::createCourt
+            "/" bind POST to courtMem::createCourt,
         )
 
     @Test
     fun `get a court by id`() {
-        val response = userRoutes(
-            Request(GET, "/1")
-        )
+        val response =
+            userRoutes(
+                Request(GET, "/1"),
+            )
         assertEquals(response.status, Status.OK)
         val std = Json.decodeFromString<CourtOutput>(response.bodyString())
         assertEquals(court.crid, std.crid)
@@ -40,18 +41,20 @@ class CourtsTestsMem {
 
     @Test
     fun `cannot get court`() {
-        val response = userRoutes(
-            Request(GET, "/9")
-        )
+        val response =
+            userRoutes(
+                Request(GET, "/9"),
+            )
         assertEquals(Status.NOT_FOUND, response.status)
         assertEquals("Court not found", response.bodyString())
     }
 
     @Test
-    fun `get courts by club id`(){
-        val response = userRoutes(
-            Request(GET, "/").query("cid", "1").query("limit", "2").query("skip", "0")
-        )
+    fun `get courts by club id`()  {
+        val response =
+            userRoutes(
+                Request(GET, "/").query("cid", "1").query("limit", "2").query("skip", "0"),
+            )
         assertEquals(Status.OK, response.status)
         val std = Json.decodeFromString<List<CourtOutput>>(response.bodyString())
         assertEquals(2, std.size)
@@ -63,33 +66,35 @@ class CourtsTestsMem {
 
     @Test
     fun `Court created`() {
-        val response = userRoutes(
-            Request(POST, "/").body(
-                """
-            {
-                "name": "testeeeeee"
-                "cid": 1
-            }
-            """.trimIndent()
-            ).header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5")
-        )
+        val response =
+            userRoutes(
+                Request(POST, "/").body(
+                    """
+                    {
+                        "name": "testeeeeee"
+                        "cid": 1
+                    }
+                    """.trimIndent(),
+                ).header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5"),
+            )
         assertEquals(Status.OK, response.status)
         print(response.bodyString())
     }
 
     @Test
-    fun `cannot create court`(){
-        val response = userRoutes(
-            Request(POST, "/").body(
-                """
-            {
-                "cid": 1,
-                "name": ""
-                
-            }
-            """.trimIndent()
-            ).header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5")
-        )
+    fun `cannot create court`()  {
+        val response =
+            userRoutes(
+                Request(POST, "/").body(
+                    """
+                    {
+                        "name": "",
+                        "cid": 1,
+                        
+                    }
+                    """.trimIndent(),
+                ).header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5"),
+            )
         assertEquals(Status.BAD_REQUEST, response.status)
         assertEquals(response.bodyString(), "invalid input")
     }

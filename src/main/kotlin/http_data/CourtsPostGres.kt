@@ -8,16 +8,15 @@ import Exceptions.InvalidInput
 import Exceptions.NotFound
 import Interfaces.CourtsData
 import Models.CourtInput
-import org.http4k.lens.Invalid
 import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
 
 class CourtsPostGres : CourtsData {
-
     fun connect(): Connection {
         val dataSource = PGSimpleDataSource()
-        val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
-            ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
+        val jdbcDatabaseURL =
+            System.getenv("JDBC_DATABASE_URL")
+                ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
         dataSource.setURL(jdbcDatabaseURL)
         return dataSource.getConnection()
     }
@@ -26,40 +25,49 @@ class CourtsPostGres : CourtsData {
         val connection = connect()
 
         connection.use {
-            val stmt = it.prepareStatement(
-                "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token " +
+            val stmt =
+                it.prepareStatement(
+                    "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token " +
                         "FROM courts cr " +
                         "JOIN clubs c ON cr.club = c.cid " +
                         "JOIN users u ON c.owner = u.uid " +
-                        "WHERE cr.crid = ?"
-            )
+                        "WHERE cr.crid = ?",
+                )
             stmt.setInt(1, crid)
             val rs = stmt.executeQuery()
 
             return if (rs.next()) {
-                val owner = User(
-                    rs.getInt("uid"),
-                    rs.getString("user_name"),
-                    Email(rs.getString("email")),
-                    rs.getString("token")
-                )
+                val owner =
+                    User(
+                        rs.getInt("uid"),
+                        rs.getString("user_name"),
+                        Email(rs.getString("email")),
+                        rs.getString("token"),
+                    )
                 val club = Club(rs.getInt("cid"), rs.getString("club_name"), owner)
                 Court(rs.getInt("crid"), rs.getString("name"), club)
-            } else throw NotFound("Court not found")
+            } else {
+                throw NotFound("Court not found")
+            }
         }
     }
 
-    override fun getCourtsByClub(cid: Int, limit: Int, skip: Int): List<Court> {
+    override fun getCourtsByClub(
+        cid: Int,
+        limit: Int,
+        skip: Int,
+    ): List<Court> {
         val connection = connect()
 
         connection.use {
-            val stmt = it.prepareStatement(
-                "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token " +
+            val stmt =
+                it.prepareStatement(
+                    "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token " +
                         "FROM courts cr " +
                         "JOIN clubs c ON cr.club = c.cid " +
                         "JOIN users u ON c.owner = u.uid " +
-                        "WHERE c.cid = ? LIMIT ? OFFSET ?"
-            )
+                        "WHERE c.cid = ? LIMIT ? OFFSET ?",
+                )
             stmt.setInt(1, cid)
             stmt.setInt(2, limit)
             stmt.setInt(3, skip)
@@ -67,12 +75,13 @@ class CourtsPostGres : CourtsData {
 
             val courts = mutableListOf<Court>()
             while (rs.next()) {
-                val owner = User(
-                    rs.getInt("uid"),
-                    rs.getString("user_name"),
-                    Email(rs.getString("email")),
-                    rs.getString("token")
-                )
+                val owner =
+                    User(
+                        rs.getInt("uid"),
+                        rs.getString("user_name"),
+                        Email(rs.getString("email")),
+                        rs.getString("token"),
+                    )
                 val club = Club(rs.getInt("cid"), rs.getString("club_name"), owner)
                 courts.add(Court(rs.getInt("crid"), rs.getString("name"), club))
             }
@@ -80,23 +89,26 @@ class CourtsPostGres : CourtsData {
         }
     }
 
-    override fun createCourt(input: CourtInput, token: String): Court {
+    override fun createCourt(
+        input: CourtInput,
+        token: String,
+    ): Court {
         val connection = connect()
 
         connection.use {
-
             // Verificar se o user existe
             val userStmt = it.prepareStatement("SELECT * FROM users WHERE token = ?")
             userStmt.setString(1, token)
             val userRs = userStmt.executeQuery()
             if (!userRs.next()) throw NotFound("User not found")
 
-            val userFound = User(
-                userRs.getInt("uid"),
-                userRs.getString("name"),
-                Email(userRs.getString("email")),
-                userRs.getString("token")
-            )
+            val userFound =
+                User(
+                    userRs.getInt("uid"),
+                    userRs.getString("name"),
+                    Email(userRs.getString("email")),
+                    userRs.getString("token"),
+                )
 
             // Verificar se o clube existe e se pertence ao user
             val clubStmt = it.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner = ?")
@@ -108,10 +120,11 @@ class CourtsPostGres : CourtsData {
             val club = Club(clubRs.getInt("cid"), clubRs.getString("name"), userFound)
 
             //  Criar um novo Court
-            val insertStmt = it.prepareStatement(
-                "INSERT INTO courts (name, club) VALUES (?, ?)",
-                java.sql.Statement.RETURN_GENERATED_KEYS
-            )
+            val insertStmt =
+                it.prepareStatement(
+                    "INSERT INTO courts (name, club) VALUES (?, ?)",
+                    java.sql.Statement.RETURN_GENERATED_KEYS,
+                )
             insertStmt.setString(1, input.name)
             insertStmt.setInt(2, club.cid)
             insertStmt.executeUpdate()

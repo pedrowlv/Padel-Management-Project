@@ -5,7 +5,7 @@ import Exceptions.NotFound
 import Interfaces.CourtsData
 import Models.CourtInput
 
-class CourtsMem: CourtsData {
+class CourtsMem : CourtsData {
     private val clubs = ClubsMem().clubs
     private val users = UsersMem().users
 

@@ -3,13 +3,12 @@ package http_data
 import Domain.Club
 import Domain.Email
 import Domain.User
-import Exceptions.InvalidInput
 import Exceptions.NotFound
 import Interfaces.ClubsData
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-class ClubsMem: ClubsData {
+class ClubsMem : ClubsData {
     private val users = UsersMem().users
 
     @OptIn(ExperimentalUuidApi::class)
@@ -21,7 +20,7 @@ class ClubsMem: ClubsData {
 
     override fun getClubs(
         limit: Int,
-        skip: Int
+        skip: Int,
     ): List<Club> {
         val returnClubs = clubs.drop(skip).take(limit)
         return returnClubs

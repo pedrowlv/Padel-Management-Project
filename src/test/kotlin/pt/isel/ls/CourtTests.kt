@@ -10,8 +10,8 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 
 class CourtTests {
-
     private val users = UserTests().usersForTest
+
     @Test
     fun `Court is created successfully`() {
         // Arrange
@@ -49,11 +49,10 @@ class CourtTests {
         assertEquals("Court name must not be blank", exception.message)
     }
 
-
     @Test
     fun `Court must have a valid club`() {
         // Act & Assert
-         assertFailsWith<IllegalArgumentException> {
+        assertFailsWith<IllegalArgumentException> {
             Court(10, "Court 1", Club(0, "", User(0, "", Email(""), "")))
         }
     }

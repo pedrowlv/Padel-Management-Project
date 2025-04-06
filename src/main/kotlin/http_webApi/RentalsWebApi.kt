@@ -12,12 +12,10 @@ import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status
 import org.http4k.core.Status.Companion.BAD_REQUEST
-import org.http4k.core.Status.Companion.NOT_FOUND
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.path
 
 class RentalsWebApi(private val services: RentalsServices) {
-
     fun getRentalDetails(request: Request): Response {
         logRequest(request)
         return try {
@@ -27,11 +25,11 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.message.toString())
-        } catch(ex: NotFound) {
-            Response(NOT_FOUND).body(ex.message.toString())
+            Response(BAD_REQUEST).body(ex.toString())
+        } catch (ex: NotFound) {
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
         } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
         }
     }
 
@@ -46,13 +44,13 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.message.toString())
-        } catch (ex: NotFound){
-            Response(NOT_FOUND).body(ex.message.toString())
-        } catch (ex: InvalidDate){
-            Response(BAD_REQUEST).body(ex.message.toString())
+            Response(BAD_REQUEST).body(ex.toString())
+        } catch (ex: NotFound) {
+            Response(BAD_REQUEST).body(ex.toString())
+        } catch (ex: InvalidDate) {
+            Response(BAD_REQUEST).body(ex.toString())
         } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
         }
     }
 
@@ -61,7 +59,7 @@ class RentalsWebApi(private val services: RentalsServices) {
         return try {
             val limit = request.query("limit")?.toInt() ?: 2
             val skip = request.query("skip")?.toInt() ?: 0
-            val date = request.query("date")?: ""
+            val date = request.path("date").toString()
             val crid = request.path("crid")?.toInt()
             val cid = request.path("cid")?.toInt()
             val response = services.sGetRentalsList(date, crid, cid, limit, skip)
@@ -69,14 +67,13 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(response.map { rentalOutput(it) }))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.message.toString())
+            Response(BAD_REQUEST).body(ex.toString())
         } catch (ex: InvalidDate) {
-            Response(BAD_REQUEST).body(ex.message.toString())
-        }  catch (ex: NotFound) {
-            Response(NOT_FOUND).body(ex.message.toString())
-        }
-        catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
+            Response(BAD_REQUEST).body(ex.toString())
+        } catch (ex: NotFound) {
+            Response(BAD_REQUEST).body(ex.toString())
+        } catch (ex: Exception) {
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
         }
     }
 
@@ -91,12 +88,11 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(response.map { rentalOutput(it) }))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.message.toString())
-        } catch(ex:NotFound){
-            Response(NOT_FOUND).body(ex.message.toString())
-        }
-        catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
+            Response(BAD_REQUEST).body(ex.toString())
+        } catch (ex: NotFound) {
+            Response(BAD_REQUEST).body(ex.toString())
+        } catch (ex: Exception) {
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
         }
     }
 
@@ -111,30 +107,34 @@ class RentalsWebApi(private val services: RentalsServices) {
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(response))
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.message.toString())
-        } catch(ex:NotFound){
-            Response(NOT_FOUND).body(ex.message.toString())
-        }
-        catch (ex: InvalidDate) {
-            Response(BAD_REQUEST).body(ex.message.toString())
+            Response(BAD_REQUEST).body(ex.toString())
+        } catch (ex: NotFound) {
+            Response(BAD_REQUEST).body(ex.toString())
+        } catch (ex: InvalidDate) {
+            Response(BAD_REQUEST).body(ex.toString())
         } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.message.toString())
+            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
         }
     }
 
-    private fun rentalOutput(input: Rental) = RentalOutput(
-        input.rid, input.date.date, Pair(input.duration.startTime, input.duration.endTime),
-        UserOutput(
-            input.user.uid,
-            input.user.name,
-            input.user.token
-        ),
-        input.court.let {
-            CourtOutput(
-                it.crid, it.name, it.club.let {
-                    ClubOutput(it.cid, it.name, UserOutput(it.owner.uid, it.owner.name, it.owner.token))
-                }
-            )
-        }
-    )
+    private fun rentalOutput(input: Rental) =
+        RentalOutput(
+            input.rid,
+            input.date.date,
+            Pair(input.duration.startTime, input.duration.endTime),
+            UserOutput(
+                input.user.uid,
+                input.user.name,
+                input.user.token,
+            ),
+            input.court.let {
+                CourtOutput(
+                    it.crid,
+                    it.name,
+                    it.club.let {
+                        ClubOutput(it.cid, it.name, UserOutput(it.owner.uid, it.owner.name, it.owner.token))
+                    },
+                )
+            },
+        )
 }

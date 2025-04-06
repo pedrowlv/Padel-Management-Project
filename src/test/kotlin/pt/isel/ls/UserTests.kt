@@ -10,7 +10,6 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class UserTests {
-
     @OptIn(ExperimentalUuidApi::class)
     val usersForTest = mutableListOf(User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString()))
 

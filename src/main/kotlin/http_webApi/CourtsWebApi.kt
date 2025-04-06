@@ -1,6 +1,8 @@
 package http_webApi
 
 import Domain.Court
+import Exceptions.InvalidInput
+import Exceptions.NotFound
 import Models.ClubOutput
 import Models.CourtInput
 import Models.CourtOutput
@@ -12,8 +14,6 @@ import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status
 import org.http4k.routing.path
-import Exceptions.InvalidInput
-import Exceptions.NotFound
 
 class CourtsWebApi(private val services: CourtsServices) {
     fun getCourtById(request: Request): Response {
@@ -39,13 +39,14 @@ class CourtsWebApi(private val services: CourtsServices) {
             val limit = request.query("limit")?.toInt() ?: 2
             val skip = request.query("skip")?.toInt() ?: 0
             val response = services.sGetCourtsByClub(cid, limit, skip)
-            val output = response.map {
-                CourtOutput(
-                    it.crid,
-                    it.name,
-                    ClubOutput(it.club.cid, it.club.name, it.club.owner.let { UserOutput(it.uid, it.name, it.token) })
-                )
-            }
+            val output =
+                response.map {
+                    CourtOutput(
+                        it.crid,
+                        it.name,
+                        ClubOutput(it.club.cid, it.club.name, it.club.owner.let { UserOutput(it.uid, it.name, it.token) }),
+                    )
+                }
             Response(Status.OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
@@ -61,7 +62,8 @@ class CourtsWebApi(private val services: CourtsServices) {
     fun createCourt(request: Request): Response {
         logRequest(request)
         return try {
-            val input = Json.decodeFromString<CourtInput>(request.bodyString())
+            val body = request.bodyString()
+            val input = Json.decodeFromString<CourtInput>(body)
             val token = request.header("Authorization").toString()
             val response = services.sCreateCourt(input, token)
             val output = getOutput(response)
@@ -78,17 +80,18 @@ class CourtsWebApi(private val services: CourtsServices) {
     }
 
     private fun getOutput(response: Court): CourtOutput {
-        val output = response.let {
-            CourtOutput(
-                it.crid,
-                it.name,
-                ClubOutput(
-                    it.club.cid,
-                    it.club.name,
-                    it.club.owner.let { UserOutput(it.uid, it.name, it.token) }
+        val output =
+            response.let {
+                CourtOutput(
+                    it.crid,
+                    it.name,
+                    ClubOutput(
+                        it.club.cid,
+                        it.club.name,
+                        it.club.owner.let { UserOutput(it.uid, it.name, it.token) },
+                    ),
                 )
-            )
-        }
+            }
         return output
     }
 }

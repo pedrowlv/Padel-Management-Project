@@ -6,7 +6,7 @@ import Interfaces.UsersData
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-class UsersMem: UsersData {
+class UsersMem : UsersData {
     val users =
         mutableListOf(
             User(1, "Alice", Email("aliceForTest@gmail.com"), "8a96586e-c389-4712-a854-8263fdd920f5"),
@@ -19,7 +19,9 @@ class UsersMem: UsersData {
     }
 
     @OptIn(ExperimentalUuidApi::class)
-    override fun createUser(name: String, email: Email,
+    override fun createUser(
+        name: String,
+        email: Email,
     ): User {
         val nextUid = (users.maxOfOrNull { it.uid } ?: 0) + 1
         val newUser = User(nextUid, name, email, Uuid.random().toString())

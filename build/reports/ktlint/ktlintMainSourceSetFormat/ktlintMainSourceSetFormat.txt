@@ -1,101 +1,701 @@
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mClubsMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m4[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m5[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m6[90m:10:[0m Missing spacing before "=" [90m(standard:op-spacing)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m8[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m9[90m:20:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m16[90m:34:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mUsersMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mUsersMem.kt[90m:[0m3[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mUsersMem.kt[90m:[0m4[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_data\[0mUsersMem.kt[90m:[0m9[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m7[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m30[90m:1:[0m First line in a method block should not be empty [90m(standard:no-empty-first-line-in-method-block)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_services\[0mClubsServices.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_services\[0mClubsServices.kt[90m:[0m7[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_services\[0mCourtsServices.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_services\[0mCourtsServices.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_services\[0mCourtsServices.kt[90m:[0m8[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_services\[0mUsersServices.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_services\[0mUsersServices.kt[90m:[0m5[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m15[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Missing newline after "(" [90m(standard:wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (12) (should be 24) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (8) (should be 20) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m18[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m21[90m:78:[0m Exceeded max line length (140) [90m(standard:max-line-length)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m22[90m:21:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m22[90m:55:[0m Missing { ... } [90m(standard:multiline-if-else)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m22[90m:97:[0m Missing { ... } [90m(standard:multiline-if-else)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m22[90m:107:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m22[90m:127:[0m Missing newline after "(" [90m(standard:wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m22[90m:160:[0m Missing newline after "{" [90m(standard:wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m22[90m:163:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m22[90m:163:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m22[90m:198:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m23[90m:2:[0m Missing newline after "(" [90m(standard:wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m23[90m:7:[0m Missing newline before "}" [90m(standard:wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m23[90m:27:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m24[90m:29:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m24[90m:37:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m25[90m:20:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m28[90m:16:[0m Unexpected indentation (12) (should be 28) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m29[90m:3:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m29[90m:26:[0m Unexpected indentation (8) (should be 24) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m30[90m:1:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m30[90m:25:[0m Unexpected indentation (24) (should be 20) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m30[90m:48:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m34[90m:55:[0m Missing newline after "{" [90m(standard:wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m34[90m:80:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m34[90m:106:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m34[90m:131:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m34[90m:135:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m36[90m:1:[0m Missing newline before "}" [90m(standard:wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m36[90m:49:[0m Missing newline before ")" [90m(standard:argument-list-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m36[90m:49:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m40[90m:44:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m41[90m:23:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m42[90m:24:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m42[90m:53:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m44[90m:34:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m44[90m:52:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m45[90m:11:[0m Missing spacing after "if" [90m(standard:keyword-spacing)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m45[90m:103:[0m Exceeded max line length (140) [90m(standard:max-line-length)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m45[90m:197:[0m Missing newline after "{" [90m(standard:wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m47[90m:20:[0m Missing newline before "}" [90m(standard:wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m48[90m:8:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m48[90m:20:[0m Missing { ... } [90m(standard:multiline-if-else)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m49[90m:5:[0m Missing { ... } [90m(standard:multiline-if-else)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mUsersWebApi.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
-[90mC:\Users\pedro\OneDrive\Ambiente de Trabalho\LS\src\main\kotlin\http_webApi\[0mUsersWebApi.kt[90m:[0m14[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mClub.kt[90m:[0m1[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mClub.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mClub.kt[90m:[0m8[90m:115:[0m Missing spacing before "}" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mCourt.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mCourt.kt[90m:[0m3[90m:66:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mCourt.kt[90m:[0m10[90m:1:[0m Unexpected blank line(s) before "}" [90m(standard:no-blank-line-before-rbrace)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m1[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m3[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m4[90m:34:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m6[90m:36:[0m Missing spacing around "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m7[90m:2:[0m Missing spacing before "}" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m11[90m:34:[0m Unexpected spacing after ".." [90m(standard:range-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m12[90m:20:[0m Unexpected spacing after "(" [90m(standard:paren-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m14[90m:31:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m15[90m:14:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m16[90m:18:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m17[90m:22:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m18[90m:26:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m21[90m:19:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDate.kt[90m:[0m22[90m:3:[0m Missing spacing before "}" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDuration.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mDuration.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mEmail.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mEmail.kt[90m:[0m6[90m:35:[0m Unexpected spacing around ".." [90m(standard:range-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mRental.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mRental.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mRental.kt[90m:[0m3[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mRental.kt[90m:[0m10[90m:9:[0m Missing space after // [90m(standard:comment-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mRental.kt[90m:[0m16[90m:51:[0m Missing spacing around "+" [90m(standard:op-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mUser.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Domain\[0mUser.kt[90m:[0m6[90m:54:[0m Unexpected spacing before ")" [90m(standard:paren-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Exceptions\[0mInvalidInput.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Exceptions\[0mInvalidInput.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Exceptions\[0mInvalidInput.kt[90m:[0m3[90m:58:[0m Unnecessary block ("{}") [90m(standard:no-empty-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Exceptions\[0mInvalidInput.kt[90m:[0m6[90m:50:[0m Unnecessary block ("{}") [90m(standard:no-empty-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Exceptions\[0mInvalidInput.kt[90m:[0m9[90m:49:[0m Unnecessary block ("{}") [90m(standard:no-empty-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsMem.kt[90m:[0m6[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsMem.kt[90m:[0m12[90m:15:[0m Missing spacing before ":" [90m(standard:colon-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsMem.kt[90m:[0m23[90m:8:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m1[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m9[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m12[90m:1:[0m Missing space after // [90m(standard:comment-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m13[90m:2:[0m Missing space after // [90m(standard:comment-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m16[90m:2:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m16[90m:20:[0m Missing spacing before ":" [90m(standard:colon-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m18[90m:2:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m20[90m:34:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m20[90m:48:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m28[90m:13:[0m First line in a method block should not be empty [90m(standard:no-empty-first-line-in-method-block)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m31[90m:38:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m32[90m:2:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m35[90m:35:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m36[90m:7:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m43[90m:28:[0m First line in a method block should not be empty [90m(standard:no-empty-first-line-in-method-block)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m44[90m:26:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m44[90m:30:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m45[90m:34:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m46[90m:38:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m47[90m:42:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m48[90m:17:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m49[90m:29:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m51[90m:23:[0m All branches of the if statement should be wrapped between braces if at least one branch is wrapped between braces [90m(standard:if-else-bracing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m52[90m:1:[0m Unexpected blank line(s) before "}" [90m(standard:no-blank-line-before-rbrace)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m58[90m:9:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m58[90m:14:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m58[90m:32:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m60[90m:17:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m60[90m:19:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m61[90m:16:[0m First line in a method block should not be empty [90m(standard:no-empty-first-line-in-method-block)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m62[90m:68:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m62[90m:99:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m64[90m:51:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m66[90m:38:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m66[90m:87:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m70[90m:8:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m70[90m:31:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m70[90m:36:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m76[90m:2:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m76[90m:28:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m76[90m:92:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m78[90m:40:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m79[90m:22:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m79[90m:80:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m82[90m:43:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m82[90m:72:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m84[90m:29:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m85[90m:24:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m86[90m:24:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m88[90m:12:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m89[90m:12:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m89[90m:48:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m92[90m:18:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m92[90m:39:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m93[90m:14:[0m Unexpected blank line(s) before "}" [90m(standard:no-blank-line-before-rbrace)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m96[90m:1:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m99[90m:15:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m100[90m:11:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m100[90m:28:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m100[90m:32:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m101[90m:70:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m101[90m:83:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m107[90m:28:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m110[90m:7:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m115[90m:14:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m115[90m:29:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m116[90m:6:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m117[90m:15:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m118[90m:51:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m120[90m:6:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mClubsPostGres.kt[90m:[0m122[90m:3:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsMem.kt[90m:[0m8[90m:16:[0m Missing spacing before ":" [90m(standard:colon-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m11[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m16[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m19[90m:31:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m19[90m:46:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m29[90m:36:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m30[90m:1:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m34[90m:40:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m35[90m:6:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m41[90m:23:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m41[90m:30:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m42[90m:34:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m43[90m:38:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m44[90m:42:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m45[90m:17:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m46[90m:29:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m48[90m:20:[0m All branches of the if statement should be wrapped between braces if at least one branch is wrapped between braces [90m(standard:if-else-bracing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m53[90m:1:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m53[90m:20:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m55[90m:4:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m55[90m:21:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m55[90m:23:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m57[90m:60:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m58[90m:11:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m65[90m:16:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m66[90m:22:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m73[90m:6:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m74[90m:24:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m76[90m:6:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m76[90m:57:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m77[90m:15:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m77[90m:27:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m77[90m:74:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m88[90m:10:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m88[90m:38:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m89[90m:17:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m89[90m:22:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m89[90m:73:[0m First line in a method block should not be empty [90m(standard:no-empty-first-line-in-method-block)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m97[90m:31:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m101[90m:31:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m102[90m:8:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m102[90m:54:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m102[90m:75:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m103[90m:2:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m104[90m:7:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m113[90m:47:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m117[90m:28:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m118[90m:28:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m120[90m:11:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mCourtsPostGres.kt[90m:[0m121[90m:44:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m1[90m:1:[0m Unexpected blank line(s) before "}" [90m(standard:no-blank-line-before-rbrace)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m11[90m:17:[0m Missing spacing before ":" [90m(standard:colon-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m18[90m:35:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m18[90m:55:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m18[90m:77:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m19[90m:2:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m19[90m:22:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m19[90m:22:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m36[90m:70:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m37[90m:24:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m37[90m:45:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m37[90m:46:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m52[90m:94:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m53[90m:11:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m53[90m:30:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m53[90m:48:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m53[90m:68:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m53[90m:85:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m53[90m:87:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m58[90m:59:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m59[90m:12:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m59[90m:32:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m59[90m:49:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m59[90m:52:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m64[90m:42:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m65[90m:9:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m65[90m:28:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m65[90m:48:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m65[90m:52:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m70[90m:28:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m76[90m:20:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsMem.kt[90m:[0m80[90m:29:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m1[90m:1:[0m Unexpected blank line(s) before "}" [90m(standard:no-blank-line-before-rbrace)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m1[90m:1:[0m Unexpected indent of multiline string closing quotes [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m1[90m:1:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m3[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m13[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m14[90m:22:[0m Missing spacing before ":" [90m(standard:colon-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m15[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m18[90m:32:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m19[90m:12:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m26[90m:8:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m26[90m:28:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m27[90m:32:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m28[90m:36:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m30[90m:6:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m31[90m:13:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m34[90m:8:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m36[90m:23:[0m First line in a method block should not be empty [90m(standard:no-empty-first-line-in-method-block)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m40[90m:5:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m40[90m:64:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m51[90m:24:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m51[90m:27:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m52[90m:24:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m54[90m:24:[0m Missing spacing after "if" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m55[90m:1:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m58[90m:1:[0m Expected a newline [90m(standard:if-else-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m58[90m:4:[0m First line in a method block should not be empty [90m(standard:no-empty-first-line-in-method-block)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m59[90m:2:[0m Expected a newline [90m(standard:if-else-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m59[90m:19:[0m Unexpected newline before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m59[90m:21:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m60[90m:1:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m60[90m:24:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m61[90m:8:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m62[90m:13:[0m Unexpected indentation (20) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m64[90m:6:[0m Unexpected indentation (20) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m64[90m:25:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m65[90m:19:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m65[90m:22:[0m Unexpected indentation (20) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m66[90m:8:[0m Unexpected indentation (16) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m67[90m:9:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m68[90m:23:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m69[90m:13:[0m Unexpected indentation (20) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m69[90m:40:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m69[90m:60:[0m Unexpected indentation (20) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m70[90m:4:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m73[90m:9:[0m Unexpected indentation (20) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m74[90m:19:[0m Unexpected indentation (16) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m75[90m:7:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m75[90m:22:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m75[90m:41:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m75[90m:42:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m76[90m:28:[0m Unexpected indentation (20) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m80[90m:8:[0m Unexpected indentation (16) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m80[90m:23:[0m All branches of the if statement should be wrapped between braces if at least one branch is wrapped between braces [90m(standard:if-else-bracing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m80[90m:35:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m81[90m:9:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m85[90m:14:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m85[90m:33:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m86[90m:10:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m88[90m:7:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m88[90m:8:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m89[90m:13:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m89[90m:25:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m90[90m:2:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m90[90m:12:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m90[90m:24:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m90[90m:33:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m90[90m:39:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m96[90m:3:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m97[90m:8:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m99[90m:20:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m99[90m:43:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m100[90m:6:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m103[90m:10:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m104[90m:50:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m105[90m:21:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m105[90m:65:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m106[90m:60:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m108[90m:28:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m109[90m:15:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m109[90m:42:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m114[90m:80:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m119[90m:12:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m119[90m:55:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m120[90m:8:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m120[90m:44:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m124[90m:26:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m125[90m:7:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m129[90m:28:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m130[90m:16:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m133[90m:11:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m135[90m:15:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m135[90m:52:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m136[90m:23:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m138[90m:29:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m138[90m:53:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m139[90m:39:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m141[90m:44:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m142[90m:38:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m143[90m:36:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m144[90m:13:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m147[90m:11:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m149[90m:21:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m150[90m:27:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m151[90m:20:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m151[90m:66:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m151[90m:114:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m152[90m:12:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m154[90m:14:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m154[90m:34:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m155[90m:14:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m155[90m:42:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m157[90m:11:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m159[90m:4:[0m Unexpected indentation (24) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m159[90m:19:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m161[90m:28:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m163[90m:4:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m164[90m:18:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m165[90m:17:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m166[90m:1:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m166[90m:45:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m167[90m:11:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m169[90m:3:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m170[90m:16:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m171[90m:19:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m171[90m:50:[0m Unexpected indentation (24) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m174[90m:1:[0m Unexpected indentation (24) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m176[90m:48:[0m Unexpected indentation (24) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m177[90m:10:[0m Unexpected indentation (24) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m178[90m:1:[0m Unexpected indentation (24) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m180[90m:2:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m180[90m:15:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m180[90m:20:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m181[90m:13:[0m Unexpected indentation (20) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m182[90m:20:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m183[90m:39:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m184[90m:15:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m184[90m:34:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m185[90m:10:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m186[90m:7:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m186[90m:24:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m186[90m:39:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m187[90m:4:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m189[90m:15:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m190[90m:37:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m193[90m:1:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m195[90m:6:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m196[90m:25:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m198[90m:23:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m199[90m:36:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m201[90m:15:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m203[90m:6:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m204[90m:17:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m204[90m:21:[0m Unexpected indent of multiline string closing quotes [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m207[90m:33:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m222[90m:12:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m227[90m:2:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m227[90m:44:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m228[90m:24:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m228[90m:43:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m228[90m:73:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m228[90m:77:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m231[90m:4:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m233[90m:7:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m234[90m:45:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m235[90m:6:[0m Missing spacing after "if" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m235[90m:11:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m235[90m:23:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m245[90m:29:[0m Missing { ... } [90m(standard:multiline-if-else)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m245[90m:31:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m245[90m:53:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m246[90m:9:[0m Missing { ... } [90m(standard:multiline-if-else)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m250[90m:37:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m250[90m:41:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m251[90m:9:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m251[90m:29:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m252[90m:2:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m252[90m:22:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m261[90m:34:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m264[90m:5:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m266[90m:9:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m267[90m:26:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m268[90m:29:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m269[90m:10:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m270[90m:18:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m271[90m:28:[0m Unexpected indent of multiline string closing quotes [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m272[90m:22:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m273[90m:32:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m274[90m:17:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m275[90m:6:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m283[90m:1:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m283[90m:14:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m284[90m:1:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m284[90m:52:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m284[90m:57:[0m A comment in a 'value_argument_list' is only allowed when placed on a separate line [90m(standard:discouraged-comment-location)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m285[90m:26:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m285[90m:32:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m285[90m:73:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m285[90m:74:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m288[90m:2:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m290[90m:4:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m291[90m:14:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m293[90m:4:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m295[90m:27:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m296[90m:2:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m296[90m:2:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m296[90m:22:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m299[90m:4:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m299[90m:13:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m299[90m:25:[0m Unnecessary long whitespace [90m(standard:no-multi-spaces)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m300[90m:28:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m301[90m:16:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m308[90m:30:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m309[90m:14:[0m A comment in a 'value_argument_list' is only allowed when placed on a separate line [90m(standard:discouraged-comment-location)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m309[90m:21:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m312[90m:10:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m313[90m:4:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m313[90m:23:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m313[90m:42:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m315[90m:11:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m315[90m:28:[0m Expected a single space before body block [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mRentalsPostGres.kt[90m:[0m316[90m:5:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersMem.kt[90m:[0m3[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersMem.kt[90m:[0m9[90m:15:[0m Missing spacing before ":" [90m(standard:colon-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersMem.kt[90m:[0m22[90m:30:[0m Parameter should start on a newline [90m(standard:parameter-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersMem.kt[90m:[0m22[90m:53:[0m Parameter should start on a newline [90m(standard:parameter-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m13[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m14[90m:20:[0m Missing spacing before ":" [90m(standard:colon-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m15[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m23[90m:44:[0m First line in a method block should not be empty [90m(standard:no-empty-first-line-in-method-block)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m29[90m:27:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m32[90m:17:[0m Missing spacing after "if" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m32[90m:26:[0m Expected a newline [90m(standard:if-else-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m33[90m:1:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m33[90m:16:[0m Unexpected newline before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m33[90m:18:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m33[90m:76:[0m Unexpected spacing after "(" [90m(standard:paren-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m35[90m:7:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m35[90m:17:[0m Unexpected newline before "else" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m36[90m:2:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m36[90m:3:[0m Expected a newline [90m(standard:if-else-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m36[90m:11:[0m Expected a newline [90m(standard:if-else-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m36[90m:12:[0m Unexpected newline before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m36[90m:30:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m37[90m:8:[0m Unexpected blank line(s) before "}" [90m(standard:no-blank-line-before-rbrace)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m42[90m:2:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m43[90m:49:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m44[90m:8:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m44[90m:28:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m44[90m:28:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m49[90m:50:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m49[90m:63:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m49[90m:119:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m49[90m:139:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m51[90m:17:[0m Missing newline before ")" [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m51[90m:20:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m51[90m:39:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m53[90m:2:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_data\[0mUsersPostGres.kt[90m:[0m62[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m3[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m8[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m32[90m:5:[0m Missing space after // [90m(standard:comment-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m34[90m:6:[0m Missing space after // [90m(standard:comment-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m36[90m:7:[0m Missing space after // [90m(standard:comment-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_server\[0mServer.kt[90m:[0m38[90m:8:[0m Missing space after // [90m(standard:comment-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mClubsServices.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mClubsServices.kt[90m:[0m6[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mCourtsServices.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mCourtsServices.kt[90m:[0m8[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m3[90m:1:[0m Imports must be ordered in lexicographic order without any empty lines in-between with "java", "javax", "kotlin" and aliases in the end [90m(standard:import-ordering)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m4[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m6[90m:27:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m12[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m13[90m:54:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m17[90m:39:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m20[90m:20:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m20[90m:41:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m20[90m:41:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m21[90m:78:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m21[90m:82:[0m Missing { ... } [90m(standard:multiline-if-else)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m21[90m:102:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m21[90m:116:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m21[90m:128:[0m Missing newline before ")" [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m22[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m24[90m:3:[0m Unexpected indentation (12) (should be 8) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m24[90m:4:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m24[90m:21:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m32[90m:6:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m35[90m:43:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m35[90m:66:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m35[90m:86:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m36[90m:5:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m36[90m:11:[0m Missing spacing after "if" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m36[90m:25:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m36[90m:37:[0m Missing spacing after "||" [90m(standard:op-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m36[90m:42:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m36[90m:44:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m36[90m:65:[0m Missing spacing after "||" [90m(standard:op-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m36[90m:126:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m37[90m:15:[0m Missing newline before ")" [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m37[90m:29:[0m Unexpected indentation (16) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m37[90m:33:[0m Missing { ... } [90m(standard:multiline-if-else)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m40[90m:4:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m40[90m:5:[0m Unexpected indentation (12) (should be 8) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m40[90m:13:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m40[90m:55:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m41[90m:12:[0m Missing spacing after "if" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m41[90m:48:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m41[90m:68:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m41[90m:88:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m41[90m:105:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m41[90m:109:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m46[90m:13:[0m Missing spacing after "if" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m46[90m:79:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m46[90m:99:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m46[90m:119:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m47[90m:2:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mRentalsServices.kt[90m:[0m47[90m:7:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mUsersServices.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mUsersServices.kt[90m:[0m7[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_services\[0mUsersServices.kt[90m:[0m9[90m:1:[0m Needless blank line(s) [90m(standard:no-consecutive-blank-lines)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m3[90m:1:[0m Imports must be ordered in lexicographic order without any empty lines in-between with "java", "javax", "kotlin" and aliases in the end [90m(standard:import-ordering)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m25[90m:23:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m25[90m:64:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m26[90m:20:[0m Missing newline before ")" [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m27[90m:7:[0m Missing newline before ")" [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m27[90m:7:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m27[90m:29:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m40[90m:26:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m42[90m:2:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mClubsWebApi.kt[90m:[0m45[90m:1:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m3[90m:1:[0m Imports must be ordered in lexicographic order without any empty lines in-between with "java", "javax", "kotlin" and aliases in the end [90m(standard:import-ordering)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m42[90m:26:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m43[90m:17:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m44[90m:21:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m45[90m:25:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m46[90m:29:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m47[90m:16:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m49[90m:2:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m49[90m:24:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m83[90m:2:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m85[90m:4:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m86[90m:8:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m87[90m:9:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m88[90m:5:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m89[90m:3:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m89[90m:40:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m89[90m:78:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m91[90m:11:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mCourtsWebApi.kt[90m:[0m93[90m:5:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m1[90m:1:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m1[90m:1:[0m Unexpected indentation (4) (should be 8) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m7[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m19[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m30[90m:16:[0m Missing spacing after "catch" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m49[90m:31:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m51[90m:35:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m74[90m:13:[0m Unnecessary long whitespace [90m(standard:no-multi-spaces)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m77[90m:12:[0m Unexpected newline before "catch" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m94[90m:11:[0m Missing spacing after "catch" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m94[90m:20:[0m Missing spacing after ":" [90m(standard:colon-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m95[90m:2:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m97[90m:7:[0m Unexpected newline before "catch" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m114[90m:6:[0m Missing spacing after "catch" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m114[90m:21:[0m Missing spacing after ":" [90m(standard:colon-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m115[90m:4:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m117[90m:2:[0m Unexpected newline before "catch" [90m(standard:keyword-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m124[90m:32:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m124[90m:52:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m125[90m:11:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m125[90m:40:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m126[90m:20:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m127[90m:24:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m128[90m:28:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m130[90m:3:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m131[90m:4:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m131[90m:26:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m132[90m:15:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m133[90m:20:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m133[90m:28:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m133[90m:41:[0m Argument should be on a separate line (unless all arguments can fit a single line) [90m(standard:argument-list-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m134[90m:1:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m134[90m:30:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mRentalsWebApi.kt[90m:[0m134[90m:93:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mUsersWebApi.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\http_webApi\[0mUsersWebApi.kt[90m:[0m17[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m1[90m:1:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m1[90m:1:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m1[90m:1:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m6[90m:18:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m6[90m:39:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m7[90m:4:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m7[90m:4:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m7[90m:5:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m8[90m:6:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mClubsData.kt[90m:[0m8[90m:45:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m1[90m:1:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m1[90m:1:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m1[90m:1:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m8[90m:5:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m8[90m:26:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m8[90m:45:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m8[90m:65:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m9[90m:6:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m9[90m:12:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m9[90m:12:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mCourtsData.kt[90m:[0m9[90m:53:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m1[90m:1:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m1[90m:1:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m1[90m:1:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m1[90m:1:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m8[90m:5:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m8[90m:23:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m8[90m:52:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m9[90m:6:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m9[90m:9:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m9[90m:9:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m9[90m:48:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m9[90m:71:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m9[90m:90:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m10[90m:7:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m10[90m:13:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m10[90m:33:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m10[90m:50:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m10[90m:51:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m11[90m:8:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m11[90m:25:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m11[90m:44:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mRentalsData.kt[90m:[0m11[90m:64:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mUsersData.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mUsersData.kt[90m:[0m1[90m:1:[0m Newline expected before closing parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mUsersData.kt[90m:[0m1[90m:1:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-declaration-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mUsersData.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mUsersData.kt[90m:[0m8[90m:5:[0m Expected a blank line for this declaration [90m(standard:blank-line-before-declaration)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mUsersData.kt[90m:[0m8[90m:21:[0m Newline expected after opening parenthesis [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Interfaces\[0mUsersData.kt[90m:[0m8[90m:44:[0m Parameter should start on a newline [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mClubInput.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mClubOutput.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mCourtInput.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mCourtOutput.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mRentalInput.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mRentalOutput.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mRentalOutput.kt[90m:[0m6[90m:75:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mUserInput.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mUserOutput.kt[90m:[0m1[90m:9:[0m Package name contains a disallowed character [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\Models\[0mUserOutput.kt[90m:[0m4[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
 
 Summary error count (descending) by rule:
-  standard:indent: 20
-  standard:package-name: 10
-  standard:wrapping: 9
-  standard:argument-list-wrapping: 7
+  standard:indent: 224
+  standard:function-signature: 104
+  standard:trailing-comma-on-call-site: 44
+  standard:multiline-expression-wrapping: 42
+  standard:package-name: 37
+  standard:trailing-comma-on-declaration-site: 27
+  standard:string-template-indent: 22
+  standard:curly-spacing: 17
+  standard:no-consecutive-blank-lines: 16
+  standard:argument-list-wrapping: 15
+  standard:keyword-spacing: 13
+  standard:final-newline: 10
+  standard:blank-line-before-declaration: 9
+  standard:colon-spacing: 9
+  standard:no-wildcard-imports: 8
+  standard:comment-spacing: 7
   standard:no-empty-first-line-in-class-body: 7
-  standard:multiline-expression-wrapping: 6
+  standard:no-empty-first-line-in-method-block: 7
+  standard:no-blank-line-before-rbrace: 6
+  standard:no-unused-imports: 6
+  standard:if-else-wrapping: 5
   standard:multiline-if-else: 4
-  standard:no-wildcard-imports: 4
-  standard:trailing-comma-on-call-site: 4
-  standard:final-newline: 2
-  standard:max-line-length: 2
-  standard:no-unused-imports: 2
-  standard:comma-spacing: 1
-  standard:keyword-spacing: 1
-  standard:no-consecutive-blank-lines: 1
-  standard:no-empty-first-line-in-method-block: 1
-  standard:op-spacing: 1
+  standard:comma-spacing: 3
+  standard:if-else-bracing: 3
+  standard:import-ordering: 3
+  standard:no-empty-class-body: 3
+  standard:op-spacing: 3
+  standard:paren-spacing: 3
+  standard:discouraged-comment-location: 2
+  standard:no-multi-spaces: 2
+  standard:parameter-list-wrapping: 2
+  standard:range-spacing: 2
+  standard:function-start-of-body-spacing: 1

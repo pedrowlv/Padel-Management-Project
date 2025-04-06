@@ -3,7 +3,6 @@ package http_services
 import Domain.Club
 import Exceptions.InvalidInput
 import Interfaces.ClubsData
-import http_data.ClubsMem
 
 class ClubsServices(private val mem: ClubsData) {
     private val clubsMem = mem

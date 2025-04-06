@@ -8,14 +8,19 @@ import Exceptions.NotFound
 import Interfaces.RentalsData
 import Models.RentalInput
 
-class RentalsMem: RentalsData {
+class RentalsMem : RentalsData {
     private val users = UsersMem().users
     private val clubs = ClubsMem().clubs
     private val courts = CourtsMem().courts
 
-    val rentals = mutableListOf(Rental(1, Date("2025-11-11"), Duration(Pair(15, 20)), users[0], courts[0]))
+    private val rentals = mutableListOf(Rental(1, Date("2025-11-11"), Duration(Pair(15, 20)), users[0], courts[0]))
 
-    private fun isCourtAvailable(crid: Int, date: String, startTime: Int, endTime: Int): Boolean {
+    private fun isCourtAvailable(
+        crid: Int,
+        date: String,
+        startTime: Int,
+        endTime: Int,
+    ): Boolean {
         val rentalsOnDate = rentals.filter { it.court.crid == crid && it.date.date == date }
         for (rental in rentalsOnDate) {
             val rentalStart = rental.duration.startTime
@@ -33,7 +38,10 @@ class RentalsMem: RentalsData {
         return rental
     }
 
-    override fun createRental(input: RentalInput, token: String): Rental {
+    override fun createRental(
+        input: RentalInput,
+        token: String,
+    ): Rental {
         val club = clubs.find { it.cid == input.cid }
         val court = courts.find { it.crid == input.crid }
         val user = users.find { it.token == token }
@@ -49,18 +57,31 @@ class RentalsMem: RentalsData {
         return newRental
     }
 
-    override fun getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int): List<Rental> {
-        val returnRentals = rentals.filter { it.court.crid == crid }.filter { it.court.club.cid == cid }
-        return if(date.isNotEmpty()) returnRentals.filter { it.date.date == date }.drop(skip).take(limit)
-        else returnRentals.drop(skip).take(limit)
+    override fun getRentalsList(
+        date: String,
+        crid: Int,
+        cid: Int,
+        limit: Int,
+        skip: Int,
+    ): List<Rental> {
+        val returnRentals = rentals.filter { it.date.date == date }.filter { it.court.crid == crid }.filter { it.court.club.cid == cid }
+        return returnRentals.drop(skip).take(limit)
     }
 
-    override fun getUserRentals(uid: Int, limit: Int, skip: Int): List<Rental> {
+    override fun getUserRentals(
+        uid: Int,
+        limit: Int,
+        skip: Int,
+    ): List<Rental> {
         val returnRentals = rentals.filter { it.user.uid == uid }
         return returnRentals.drop(skip).take(limit)
     }
 
-    override fun getAvailableHours(cid: Int, crid: Int, date: String): List<Int> {
+    override fun getAvailableHours(
+        cid: Int,
+        crid: Int,
+        date: String,
+    ): List<Int> {
         val club = clubs.find { it.cid == cid }
         val court = courts.find { it.crid == crid }
         if (club == null || court == null) return emptyList()
@@ -68,9 +89,10 @@ class RentalsMem: RentalsData {
         val rentalsOnDate = rentals.filter { it.court.crid == crid && it.date.date == date }
         val availableHours = mutableListOf<Int>()
 
-        val bookedHours = rentalsOnDate.flatMap {
-            (it.duration.startTime until it.duration.endTime).toList()
-        }.toSet()
+        val bookedHours =
+            rentalsOnDate.flatMap {
+                (it.duration.startTime until it.duration.endTime).toList()
+            }.toSet()
 
         for (hour in 0 until 24) {
             if (hour !in bookedHours) {
@@ -80,5 +102,4 @@ class RentalsMem: RentalsData {
 
         return availableHours
     }
-
 }

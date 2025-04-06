@@ -10,9 +10,7 @@ import java.sql.Connection
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-
-class UsersPostGres: UsersData {
-
+class UsersPostGres : UsersData {
     fun connect(): Connection {
         val dataSource = PGSimpleDataSource()
         val jdbcDatabaseURL = System.getenv("JDBC_DATABASE_URL")
@@ -21,32 +19,38 @@ class UsersPostGres: UsersData {
     }
 
     override fun getUsers(uid: Int): User {
-
         val connection = connect()
 
         connection.use {
             val stm = it.prepareStatement("SELECT * FROM users WHERE uid = ?")
-            stm.setInt(1,uid)
+            stm.setInt(1, uid)
             val rs = stm.executeQuery()
             it.close()
-            if(rs.next()){
-                return User(rs.getInt("uid"), rs.getString("name"), Email( rs.getString("email")), rs.getString("token"))
-            }
-            else{
-                throw NotFound("Users not found")
-            }
-
+            if (rs.next())
+                {
+                    return User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"))
+                } else
+                {
+                    throw NotFound("Users not found")
+                }
         }
     }
 
     @OptIn(ExperimentalUuidApi::class)
-    override fun createUser(name: String, email: Email): User {
+    override fun createUser(
+        name: String,
+        email: Email,
+    ): User {
         val connection = connect()
 
         val nextUid = Uuid.random().toString()
 
         connection.use {
-            val stm = it.prepareStatement("INSERT INTO users (name, email, token) VALUES (?, ?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS)
+            val stm =
+                it.prepareStatement(
+                    "INSERT INTO users (name, email, token) VALUES (?, ?, ?)",
+                    java.sql.Statement.RETURN_GENERATED_KEYS,
+                )
             stm.setString(1, name)
             stm.setString(2, email.email)
             stm.setString(3, nextUid)
@@ -61,5 +65,3 @@ class UsersPostGres: UsersData {
         }
     }
 }
-
-

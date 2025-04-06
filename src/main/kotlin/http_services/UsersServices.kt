@@ -6,7 +6,6 @@ import Exceptions.InvalidInput
 import Interfaces.UsersData
 import Models.*
 
-
 class UsersServices(private val mem: UsersData) {
     fun sGetUsers(uid: Int?): User {
         if (uid == null || uid <= 0) {

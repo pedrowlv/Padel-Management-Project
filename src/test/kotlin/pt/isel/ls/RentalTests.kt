@@ -7,7 +7,6 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
 
 class RentalTests {
-
     private val usersForTest = UserTests().usersForTest
 
     @Test
@@ -24,7 +23,7 @@ class RentalTests {
         val court = Court(crid, courtName, club)
 
         val rentalDate = Date("14-03-2026") // Rental date
-        val duration = Duration(Pair(15,20)) // Duration in hours
+        val duration = Duration(Pair(15, 20)) // Duration in hours
 
         // Act
         val rental = Rental(200, rentalDate, duration, user, court)
@@ -40,7 +39,6 @@ class RentalTests {
 
     @Test
     fun `Rental must have a valid duration`() {
-
         // Arrange
         val user = usersForTest[0]
 
@@ -79,7 +77,7 @@ class RentalTests {
         // Act & Assert
         val exception =
             assertFailsWith<IllegalArgumentException> {
-                Rental(200, Date("30-02-2000"), Duration(Pair(12,14)), user, court) // Invalid date
+                Rental(200, Date("30-02-2000"), Duration(Pair(12, 14)), user, court) // Invalid date
             }
 
         assertEquals("Invalid day for month 2", exception.message)

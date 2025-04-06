@@ -11,7 +11,6 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class ClubTests {
-
     @OptIn(ExperimentalUuidApi::class)
     @Test
     fun `Club is created successfully`() {
