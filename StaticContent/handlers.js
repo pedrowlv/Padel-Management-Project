@@ -12,6 +12,7 @@ or
     )
 Note: You have to use the DOM Api, but not directly
 */
+import { createElement } from './handlerStuff.js';
 
 const API_BASE_URL = "http://localhost:8080/"
 
@@ -26,35 +27,123 @@ function getHome(mainContent){
 function getClubs(mainContent){
     fetch(API_BASE_URL + "clubs/")
         .then(res => res.json())
-        .then(students => {
-            const div = document.createElement("div")
+        .then(clubs => {
+            // Create a container div with an h1 child
+            const clubsContainer = createElement("div",
+                createElement("h1", "Clubs")
+            );
+            // Create and append club elements
+            clubs.forEach(club => {
+                // Create an anchor element with club information
+                const clubLink = createElement("a",
+                    "cid: " + club.cid + " || ",
+                    "name: " + club.name + " || ",
+                    "owner: " + club.owner.name
+                );
+                // Set the href attribute
+                clubLink.href = "#clubs/" + club.cid;
 
-            const h1 = document.createElement("h1")
-            const text = document.createTextNode("Clubs")
-            h1.appendChild(text)
-            div.appendChild(h1)
-
-            students.forEach(s => {
-                const p = document.createElement("p")
-                const a = document.createElement("a")
-                const aText1 = document.createTextNode("cid: " + s.cid);
-                const aText2 = document.createTextNode("name: " + s.name);
-                const aText3 = document.createTextNode("cid: " + s.owner.name);
-
-                a.appendChild(aText1)
-                a.appendChild(aText2)
-                a.appendChild(aText3)
-                a.href="#clubs/" + s.cid
-                p.appendChild(a)
-                div.appendChild(p)
-            })
-            mainContent.replaceChildren(div)
+                // Create a paragraph containing the anchor and append it to the container
+                clubsContainer.appendChild(createElement("p", clubLink));
+            });
+            // Replace the content of mainContent with the new elements
+            mainContent.replaceChildren(clubsContainer);
         })
 }
 
+function getClubById(mainContent, params) {
+    const clubId = params.cid;
+
+    fetch(API_BASE_URL + "clubs/" + clubId)
+        .then(res => {
+            return res.json();
+        })
+        .then(club => {
+            // Create a container for club details
+            const clubDetails = createElement("div",
+                createElement("h1", "Club Details"),
+                createElement("div",
+                    createElement("h2", club.name),
+                    createElement("li", "Club ID: " + club.cid),
+                    createElement("li", "Owner: " + club.owner.name),
+                    createElement("li", "Owner ID: " + club.owner.uid)
+                )
+            );
+
+            // Create a button container for better layout
+            const buttonContainer = createElement("div");
+            buttonContainer.classList.add("mt-3", "d-flex", "gap-2");
+
+            // Add a back button to return to clubs list
+            const backButton = createElement("button", "Back to Clubs");
+            backButton.classList.add("btn", "btn-primary");
+            backButton.addEventListener("click", () => {
+                window.location.hash = "clubs";
+            });
+
+            // Add a courts button to view club courts
+            const courtsButton = createElement("button", "View Courts");
+            courtsButton.classList.add("btn", "btn-success");
+            courtsButton.addEventListener("click", () => {
+                window.location.hash = `clubs/${clubId}/courts`;
+            });
+
+            // Append buttons to the button container
+            buttonContainer.appendChild(backButton);
+            buttonContainer.appendChild(courtsButton);
+
+            // Append the button container to the club details
+            clubDetails.appendChild(buttonContainer);
+
+            // Replace the content of mainContent with the club details
+            mainContent.replaceChildren(clubDetails)
+        })
+}
+
+function getClubCourts(mainContent, params) {
+    const clubId = params.cid;
+
+    fetch(`${API_BASE_URL}courts?cid=${clubId}`)
+        .then(res => {
+            return res.json();
+        })
+        .then(courts => {
+            // Create a container for courts
+            const courtsContainer = createElement("div",
+                createElement("h1", "Courts"),
+                createElement("h2", "Club ID: " + clubId)
+            );
+
+            // Create a list for courts
+            const courtsList = createElement("ul");
+            courtsContainer.appendChild(courtsList);
+
+            // Create and append court elements
+            courts.forEach(court => {
+                const courtInfo = createElement("li",
+                    `Court ID: ${court.crid} || Court Name: ${court.name}`
+                );
+                courtsList.appendChild(courtInfo);
+            });
+
+            // Add a back link to return to club details
+            const backLink = createElement("a", "Back to Club");
+            backLink.href = `#clubs/${clubId}`;
+            backLink.classList.add("d-block", "mt-3");
+
+            courtsContainer.appendChild(backLink);
+
+            // Replace the content of mainContent with the courts
+            mainContent.replaceChildren(courtsContainer);
+        })
+}
+
+
 export const handlers = {
     getHome,
-    getClubs
+    getClubs,
+    getClubById,
+    getClubCourts
 }
 
 export default handlers
