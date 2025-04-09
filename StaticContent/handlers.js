@@ -105,7 +105,7 @@ function getClubCourts(mainContent, params) {
             // Create a container for courts
             const courtsContainer = createElement("div",
                 createElement("h1", "Courts"),
-                createElement("h2", "Club ID: " + clubId)
+                createElement("h2", "Club ID: ", clubId)
             );
 
             // Create a list for courts
@@ -161,15 +161,20 @@ function getCourtById(mainContent, params) {
             return res.json();
         })
         .then(court => {
+
+            const cid = createElement("a", court.club.cid);
+            cid.href = `#clubs/${court.club.cid}`;
+
             const courtDetails = createElement("div",
                 createElement("h1", "Court Details"),
                 createElement("div",
                     createElement("li", "Court ID: " + court.crid),
-                    createElement("li", "Court Name: " + court.name)
+                    createElement("li", "Court Name: " + court.name),
+                    createElement("li", "Club ID: ", cid)
                 )
             );
             mainContent.replaceChildren(courtDetails);
-        })
+        });
 }
 
 
