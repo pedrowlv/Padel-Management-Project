@@ -1,8 +1,8 @@
 package pt.isel.ls
 
-import Domain.Club
-import Domain.Email
-import Domain.User
+import pt.isel.ls.domain.Club
+import pt.isel.ls.domain.Email
+import pt.isel.ls.domain.User
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

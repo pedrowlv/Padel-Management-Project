@@ -1,0 +1,116 @@
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\[0mEmailTests.kt[90m:[0m11[90m:44:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\[0mEmailTests.kt[90m:[0m18[90m:37:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\[0mEmailTests.kt[90m:[0m27[90m:39:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\[0mRentalTests.kt[90m:[0m3[90m:1:[0m Wildcard import [90m(standard:no-wildcard-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\[0mRentalTests.kt[90m:[0m111[90m:1:[0m a block comment may not be preceded by a block comment [90m(standard:no-consecutive-comments)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mClubsTestsMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mClubsTestsMem.kt[90m:[0m53[90m:28:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mClubsTestsMem.kt[90m:[0m84[90m:32:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mCourtsTestsMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mCourtsTestsMem.kt[90m:[0m53[90m:36:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mCourtsTestsMem.kt[90m:[0m85[90m:33:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mUserTestsMem.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mUserTestsMem.kt[90m:[0m68[90m:33:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m1[90m:1:[0m File must end with a newline (\n) [90m(standard:final-newline)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m1[90m:1:[0m Unexpected blank line(s) before "}" [90m(standard:no-blank-line-before-rbrace)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m1[90m:9:[0m Package name must not contain underscore [90m(standard:package-name)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m3[90m:1:[0m Unused import [90m(standard:no-unused-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m4[90m:3:[0m Unused import [90m(standard:no-unused-imports)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m20[90m:1:[0m Class body should not start with blank line [90m(standard:no-empty-first-line-in-class-body)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m34[90m:31:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m35[90m:24:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m35[90m:28:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m35[90m:34:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m48[90m:19:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m48[90m:36:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m49[90m:4:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m49[90m:18:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m56[90m:12:[0m Expected a single space before body block [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m56[90m:40:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m56[90m:40:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m58[90m:5:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m58[90m:12:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m58[90m:25:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m58[90m:106:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m60[90m:1:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m71[90m:25:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m71[90m:27:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m73[90m:11:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m75[90m:7:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m76[90m:2:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m76[90m:36:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m78[90m:1:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m80[90m:3:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m81[90m:2:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m81[90m:6:[0m Unexpected indent of multiline string closing quotes [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m81[90m:14:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m81[90m:44:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m81[90m:52:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m82[90m:2:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m83[90m:39:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m87[90m:32:[0m Expected a single space before body block [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m88[90m:1:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m88[90m:1:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m90[90m:1:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m91[90m:10:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m93[90m:11:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m96[90m:6:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m96[90m:28:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m98[90m:18:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m99[90m:18:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m99[90m:24:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m99[90m:46:[0m Unexpected indent of multiline string closing quotes [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m99[90m:70:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m100[90m:6:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m101[90m:8:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m101[90m:22:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m102[90m:2:[0m Unexpected indent of raw string literal [90m(standard:string-template-indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m102[90m:21:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m107[90m:2:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m107[90m:2:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m107[90m:12:[0m Expected a single space before body block [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m108[90m:26:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m108[90m:51:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m110[90m:22:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m110[90m:25:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m111[90m:54:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m120[90m:4:[0m Missing spacing before "{" [90m(standard:curly-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m120[90m:4:[0m Expected a single white space before start of function body [90m(standard:function-start-of-body-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m120[90m:27:[0m Expected a single space before body block [90m(standard:function-signature)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m121[90m:27:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m121[90m:65:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m123[90m:27:[0m Unexpected indentation (12) (should be 16) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m123[90m:41:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:4:[0m Unexpected indentation (8) (should be 12) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:36:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:39:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:42:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:45:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:48:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:51:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:54:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:57:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:60:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:63:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:67:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:71:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:75:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m125[90m:79:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+[90mC:\Users\pedro\Desktop\LS\src\test\kotlin\pt\isel\ls\http_tests\[0mRentalsMemTests.kt[90m:[0m126[90m:2:[0m Missing spacing after "," [90m(standard:comma-spacing)[0m
+
+Summary error count (descending) by rule:
+  standard:indent: 20
+  standard:comma-spacing: 18
+  standard:string-template-indent: 14
+  standard:function-start-of-body-spacing: 12
+  standard:trailing-comma-on-call-site: 9
+  standard:multiline-expression-wrapping: 7
+  standard:curly-spacing: 4
+  standard:function-signature: 4
+  standard:package-name: 4
+  standard:no-unused-imports: 2
+  standard:final-newline: 1
+  standard:no-blank-line-before-rbrace: 1
+  standard:no-consecutive-comments: 1
+  standard:no-empty-first-line-in-class-body: 1
+  standard:no-wildcard-imports: 1

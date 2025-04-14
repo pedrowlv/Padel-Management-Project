@@ -25,7 +25,7 @@ Authorization: 8a96586e-c389-4712-a854-8263fdd920f5
 Content-Type: application/json
 
 {
-  "name": "testeeeeee"
+  "name": "ola"
 }
 
 ### Get Court By Id

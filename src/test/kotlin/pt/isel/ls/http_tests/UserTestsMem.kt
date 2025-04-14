@@ -1,9 +1,9 @@
 package pt.isel.ls.http_tests
 
-import Models.UserOutput
-import http_data.UsersMem
-import http_services.UsersServices
-import http_webApi.UsersWebApi
+import pt.isel.ls.http.Models.UserOutput
+import pt.isel.ls.data.mem.UsersMem
+import pt.isel.ls.services.UsersServices
+import pt.isel.ls.http.UsersWebApi
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
@@ -65,7 +65,7 @@ class UserTestsMem {
     }
 
     @Test
-    fun `cannot create user`()  {
+    fun `cannot create user`() {
         val response =
             userRoutes(
                 Request(POST, "/").body(

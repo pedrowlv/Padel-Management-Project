@@ -1,9 +1,9 @@
 package pt.isel.ls.http_tests
 
-import Models.CourtOutput
-import http_data.CourtsMem
-import http_services.CourtsServices
-import http_webApi.CourtsWebApi
+import pt.isel.ls.http.Models.CourtOutput
+import pt.isel.ls.data.mem.CourtsMem
+import pt.isel.ls.services.CourtsServices
+import pt.isel.ls.http.CourtsWebApi
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
@@ -50,7 +50,7 @@ class CourtsTestsMem {
     }
 
     @Test
-    fun `get courts by club id`()  {
+    fun `get courts by club id`() {
         val response =
             userRoutes(
                 Request(GET, "/").query("cid", "1").query("limit", "2").query("skip", "0"),
@@ -82,7 +82,7 @@ class CourtsTestsMem {
     }
 
     @Test
-    fun `cannot create court`()  {
+    fun `cannot create court`() {
         val response =
             userRoutes(
                 Request(POST, "/").body(

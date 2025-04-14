@@ -1,6 +1,6 @@
 package pt.isel.ls
 
-import Domain.*
+import pt.isel.ls.domain.*
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

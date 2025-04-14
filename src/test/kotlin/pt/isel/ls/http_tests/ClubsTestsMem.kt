@@ -1,9 +1,9 @@
 package pt.isel.ls.http_tests
 
-import Models.ClubOutput
-import http_data.ClubsMem
-import http_services.ClubsServices
-import http_webApi.ClubsWebApi
+import pt.isel.ls.http.Models.ClubOutput
+import pt.isel.ls.data.mem.ClubsMem
+import pt.isel.ls.services.ClubsServices
+import pt.isel.ls.http.ClubsWebApi
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
@@ -50,7 +50,7 @@ class ClubsTestsMem {
     }
 
     @Test
-    fun `get all clubs`()  {
+    fun `get all clubs`() {
         val response =
             userRoutes(
                 Request(GET, "/").query("limit", "2").query("skip", "0"),
@@ -81,7 +81,7 @@ class ClubsTestsMem {
     }
 
     @Test
-    fun `cannot create club`()  {
+    fun `cannot create club`() {
         val response =
             userRoutes(
                 Request(POST, "/").body(
