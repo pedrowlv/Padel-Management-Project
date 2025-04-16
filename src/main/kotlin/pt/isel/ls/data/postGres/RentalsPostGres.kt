@@ -9,16 +9,10 @@ import org.postgresql.ds.PGSimpleDataSource
 import pt.isel.ls.domain.*
 import java.sql.Connection
 import java.sql.ResultSet
+import javax.sql.DataSource
 
-class RentalsPostGres : RentalsData {
-    private fun connect(): Connection {
-        val dataSource = PGSimpleDataSource()
-        val jdbcDatabaseURL =
-            System.getenv("JDBC_DATABASE_URL")
-                ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
-        dataSource.setURL(jdbcDatabaseURL)
-        return dataSource.getConnection()
-    }
+class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
+
 
     private fun user(rs: ResultSet): User {
         val user =
@@ -32,9 +26,8 @@ class RentalsPostGres : RentalsData {
     }
 
     override fun getRentalDetails(rid: Int): Rental {
-        val connection = connect()
 
-        connection.use {
+        dataSource.connection.use {
             val stm =
                 it.prepareStatement(
                     """SELECT r.rid, r.date, r.starttime, r.endtime,
@@ -88,15 +81,14 @@ class RentalsPostGres : RentalsData {
         input: RentalInput,
         token: String,
     ): Rental {
-        val connection = connect()
 
-        connection.use {
+        dataSource.connection.use {
             // Retrieve user by token
             val userStm = it.prepareStatement("SELECT uid, name, email FROM users WHERE token = ?")
             userStm.setString(1, token)
             val userRs = userStm.executeQuery()
 
-            if (!userRs.next()) throw IllegalArgumentException("User not found")
+            if (!userRs.next()) throw NotFound("User not found")
 
             val user =
                 User(
@@ -118,7 +110,7 @@ class RentalsPostGres : RentalsData {
                 )
             courtStm.setInt(1, input.crid)
             val courtRs = courtStm.executeQuery()
-            if (!courtRs.next()) throw IllegalStateException("Court not found")
+            if (!courtRs.next()) throw NotFound("Court not found")
 
             val owner =
                 User(
@@ -143,12 +135,11 @@ class RentalsPostGres : RentalsData {
                 )
 
             // Check if the hours are available
-            val checkStm =
-                it.prepareStatement(
-                    """SELECT 1 FROM rentals
-                   WHERE court_id = ? AND date = ? AND
-                   (starttime < ? AND endtime > ?)""",
-                )
+            val checkStm = it.prepareStatement(
+                """SELECT 1 FROM rentals
+                    WHERE court_id = ? AND date = ? AND
+                    NOT (endtime <= ? OR starttime >= ?)"""
+            )
             checkStm.setInt(1, input.crid)
             checkStm.setString(2, input.date)
             checkStm.setInt(3, input.endTime)
@@ -172,7 +163,6 @@ class RentalsPostGres : RentalsData {
             val insertRs = insertStm.generatedKeys
 
             if (insertRs.next()) {
-                it.commit()
                 return Rental(
                     insertRs.getInt("rid"),
                     Date(insertRs.getString("date")),
@@ -181,6 +171,7 @@ class RentalsPostGres : RentalsData {
                     court,
                 )
             } else {
+                it.rollback()
                 throw InvalidInput("Rental creation failed")
             }
         }
@@ -193,23 +184,21 @@ class RentalsPostGres : RentalsData {
         limit: Int,
         skip: Int,
     ): List<Rental> {
-        val connection = connect()
 
-        connection.use {
-            val query =
-                """
-                SELECT r.rid, r.date, r.starttime, r.endtime,
-                       u.uid, u.name AS user_name, u.email, u.token,
-                       cr.crid, cr.name AS court_name,
-                       c.cid, c.name AS club_name
-                FROM rentals r
-                JOIN users u ON r.user_id = u.uid
-                JOIN courts cr ON r.court_id = cr.crid
-                JOIN clubs c ON cr.club = c.cid
-                WHERE c.cid = ? AND cr.crid = ?
-                ${if (date.isNotEmpty()) "AND r.date = ?" else ""}
-                LIMIT ? OFFSET ?
-                """.trimIndent()
+        dataSource.connection.use {
+            val query = """
+        SELECT r.rid, r.date, r.starttime, r.endtime,
+               u.uid, u.name AS user_name, u.email, u.token,
+               cr.crid, cr.name AS court_name,
+               c.cid, c.name AS club_name
+        FROM rentals r
+        JOIN users u ON r.user_id = u.uid
+        JOIN courts cr ON r.court_id = cr.crid
+        JOIN clubs c ON cr.club = c.cid
+        WHERE c.cid = ? AND cr.crid = ?
+        ${if (date.isNotEmpty()) "AND r.date = ?" else ""}
+        LIMIT ? OFFSET ?
+    """.trimIndent()
 
             val stm = it.prepareStatement(query)
             stm.setInt(1, cid)
@@ -230,18 +219,16 @@ class RentalsPostGres : RentalsData {
             while (rs.next()) {
                 val user = user(rs)
 
-                val club =
-                    Club(
-                        rs.getInt("cid"),
-                        rs.getString("club_name"),
-                        user,
-                    )
-                val court =
-                    Court(
-                        rs.getInt("crid"),
-                        rs.getString("court_name"),
-                        club,
-                    )
+                val club = Club(
+                    rs.getInt("cid"),
+                    rs.getString("club_name"),
+                    user
+                )
+                val court = Court(
+                    rs.getInt("crid"),
+                    rs.getString("court_name"),
+                    club
+                )
 
                 rentals.add(
                     Rental(
@@ -249,15 +236,12 @@ class RentalsPostGres : RentalsData {
                         Date(rs.getString("date")),
                         Duration(Pair(rs.getInt("starttime"), rs.getInt("endtime"))),
                         user,
-                        court,
-                    ),
+                        court
+                    )
                 )
             }
-            return if (rentals.isNotEmpty()) {
-                rentals
-            } else {
-                throw NotFound("No rentals found")
-            }
+            return if(rentals.isNotEmpty()) rentals
+            else throw NotFound("No rentals found")
         }
     }
 
@@ -266,9 +250,8 @@ class RentalsPostGres : RentalsData {
         limit: Int,
         skip: Int,
     ): List<Rental> {
-        val connection = connect()
 
-        connection.use {
+        dataSource.connection.use {
             val query =
                 """
                 SELECT r.rid, r.date, r.starttime, r.endtime,
@@ -330,9 +313,8 @@ class RentalsPostGres : RentalsData {
         crid: Int,
         date: String,
     ): List<Int> {
-        val connection = connect()
 
-        connection.use {
+        dataSource.connection.use {
             val query =
                 """
                 SELECT r.starttime, r.endtime

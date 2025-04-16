@@ -10,28 +10,20 @@ import pt.isel.ls.data.CourtsData
 import pt.isel.ls.http.Models.CourtInput
 import org.postgresql.ds.PGSimpleDataSource
 import java.sql.Connection
+import javax.sql.DataSource
 
-class CourtsPostGres : CourtsData {
-    fun connect(): Connection {
-        val dataSource = PGSimpleDataSource()
-        val jdbcDatabaseURL =
-            System.getenv("JDBC_DATABASE_URL")
-                ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
-        dataSource.setURL(jdbcDatabaseURL)
-        return dataSource.getConnection()
-    }
+class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
 
     override fun getCourtById(crid: Int): Court {
-        val connection = connect()
 
-        connection.use {
+        dataSource.connection.use {
             val stmt =
                 it.prepareStatement(
                     "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token " +
-                        "FROM courts cr " +
-                        "JOIN clubs c ON cr.club = c.cid " +
-                        "JOIN users u ON c.owner = u.uid " +
-                        "WHERE cr.crid = ?",
+                            "FROM courts cr " +
+                            "JOIN clubs c ON cr.club = c.cid " +
+                            "JOIN users u ON c.owner = u.uid " +
+                            "WHERE cr.crid = ?",
                 )
             stmt.setInt(1, crid)
             val rs = stmt.executeQuery()
@@ -57,16 +49,15 @@ class CourtsPostGres : CourtsData {
         limit: Int,
         skip: Int,
     ): List<Court> {
-        val connection = connect()
 
-        connection.use {
+        dataSource.connection.use {
             val stmt =
                 it.prepareStatement(
                     "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token " +
-                        "FROM courts cr " +
-                        "JOIN clubs c ON cr.club = c.cid " +
-                        "JOIN users u ON c.owner = u.uid " +
-                        "WHERE c.cid = ? LIMIT ? OFFSET ?",
+                            "FROM courts cr " +
+                            "JOIN clubs c ON cr.club = c.cid " +
+                            "JOIN users u ON c.owner = u.uid " +
+                            "WHERE c.cid = ? LIMIT ? OFFSET ?",
                 )
             stmt.setInt(1, cid)
             stmt.setInt(2, limit)
@@ -93,9 +84,8 @@ class CourtsPostGres : CourtsData {
         input: CourtInput,
         token: String,
     ): Court {
-        val connection = connect()
 
-        connection.use {
+        dataSource.connection.use {
             // Verificar se o user existe
             val userStmt = it.prepareStatement("SELECT * FROM users WHERE token = ?")
             userStmt.setString(1, token)
@@ -133,7 +123,7 @@ class CourtsPostGres : CourtsData {
             if (rs.next()) {
                 return Court(rs.getInt("crid"), input.name, club)
             } else {
-                connection.rollback()
+                it.rollback()
                 throw InvalidInput("Court creation failed")
             }
         }

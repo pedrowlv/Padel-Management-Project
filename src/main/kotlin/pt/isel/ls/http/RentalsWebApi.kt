@@ -60,7 +60,7 @@ class RentalsWebApi(private val services: RentalsServices) {
         return tryCatch {
             val limit = request.query("limit")?.toInt() ?: 2
             val skip = request.query("skip")?.toInt() ?: 0
-            val date = request.path("date").toString()
+            val date = request.query("date")?: ""
             val crid = request.path("crid")?.toInt()
             val cid = request.path("cid")?.toInt()
             val response = services.sGetRentalsList(date, crid, cid, limit, skip)

@@ -6,25 +6,16 @@ import pt.isel.ls.domain.User
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.ClubsData
-import org.postgresql.ds.PGSimpleDataSource
-import java.sql.Connection
+import javax.sql.DataSource
+
 // import kotlin.uuid.ExperimentalUuidApi
 // import kotlin.uuid.Uuid
 
-class ClubsPostGres : ClubsData {
-    fun connect(): Connection {
-        val dataSource = PGSimpleDataSource()
-        val jdbcDatabaseURL =
-            System.getenv("JDBC_DATABASE_URL")
-                ?: throw IllegalStateException("JDBC_DATABASE_URL not set")
-        dataSource.setURL(jdbcDatabaseURL)
-        return dataSource.getConnection()
-    }
+class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
 
     override fun getClubById(cid: Int): Club {
-        val connection = connect()
 
-        connection.use {
+        dataSource.connection.use {
             val stm =
                 it.prepareStatement(
                     """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
@@ -55,9 +46,8 @@ class ClubsPostGres : ClubsData {
         name: String,
         token: String,
     ): Club {
-        val connection = connect()
 
-        connection.use {
+        dataSource.connection.use {
             // User pelo token
             val userStm = it.prepareStatement("SELECT uid, name, email, token FROM users WHERE token = ?")
             userStm.setString(1, token)
@@ -89,6 +79,7 @@ class ClubsPostGres : ClubsData {
             return if (rs.next()) {
                 Club(rs.getInt("cid"), rs.getString("name"), user)
             } else {
+                it.rollback()
                 throw InvalidInput("Club creation failed")
             }
         }
@@ -98,8 +89,7 @@ class ClubsPostGres : ClubsData {
         limit: Int,
         skip: Int,
     ): List<Club> {
-        val connection = connect()
-        connection.use {
+        dataSource.connection.use {
             val stm =
                 it.prepareStatement(
                     """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token

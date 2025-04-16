@@ -13,6 +13,7 @@ import org.http4k.routing.routes
 import org.http4k.routing.singlePageApp
 import org.http4k.server.Jetty
 import org.http4k.server.asServer
+import org.postgresql.ds.PGSimpleDataSource
 import org.slf4j.LoggerFactory
 import pt.isel.ls.data.mem.ClubsMem
 import pt.isel.ls.data.mem.CourtsMem
@@ -26,6 +27,8 @@ import pt.isel.ls.http.ClubsWebApi
 import pt.isel.ls.http.CourtsWebApi
 import pt.isel.ls.http.RentalsWebApi
 import pt.isel.ls.http.UsersWebApi
+import java.sql.Connection
+import javax.sql.DataSource
 
 private val logger = LoggerFactory.getLogger("PadleServer")
 
@@ -40,14 +43,17 @@ fun logRequest(request: Request) {
 }
 
 fun main() {
-    val users = UsersWebApi(UsersServices(UsersMem()))
-    //val users = UsersWebApi(UsersServices(UsersPostGres()))
-    val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
-    //val clubs = ClubsWebApi(ClubsServices(ClubsPostGres()))
-    val courts = CourtsWebApi(CourtsServices(CourtsMem()))
-    //val courts = CourtsWebApi(CourtsServices(CourtsPostGres()))
-    val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
-    //val rentals = RentalsWebApi(RentalsServices(RentalsPostGres()))
+
+    val dataSource: DataSource = PGSimpleDataSource().apply {setURL(System.getenv("JDBC_DATABASE_URL"))}
+
+    //val users = UsersWebApi(UsersServices(UsersMem()))
+    val users = UsersWebApi(UsersServices(UsersPostGres(dataSource)))
+    //val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
+    val clubs = ClubsWebApi(ClubsServices(ClubsPostGres(dataSource)))
+    //val courts = CourtsWebApi(CourtsServices(CourtsMem()))
+    val courts = CourtsWebApi(CourtsServices(CourtsPostGres(dataSource)))
+    //val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
+    val rentals = RentalsWebApi(RentalsServices(RentalsPostGres(dataSource)))
 
     val userRoutes =
         routes(

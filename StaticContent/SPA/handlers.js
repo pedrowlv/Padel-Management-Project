@@ -1,17 +1,3 @@
-/*
-This example creates the students views using directly the DOM Api
-But you can create the views in a different way, for example, for the student details you can:
-    createElement("ul",
-        createElement("li", "Name : " + student.name),
-        createElement("li", "Number : " + student.number)
-    )
-or
-    ul(
-        li("Name : " + student.name),
-        li("Number : " + student.name)
-    )
-Note: You have to use the DOM Api, but not directly
-*/
 import { createElement } from './handlerStuff.js';
 
 const API_BASE_URL = "http://localhost:8080/"
@@ -157,11 +143,8 @@ function getCourtById(mainContent, params) {
     const courtId = params.crid;
 
     fetch(API_BASE_URL + "courts/" + courtId)
-        .then(res => {
-            return res.json();
-        })
+        .then(res => res.json())
         .then(court => {
-
             const cid = createElement("a", court.club.cid);
             cid.href = `#clubs/${court.club.cid}`;
 
@@ -173,31 +156,40 @@ function getCourtById(mainContent, params) {
                     createElement("li", "Club ID: ", cid)
                 )
             );
+            // Criação do botão "View Rentals"
+            const viewRentalsButton = createElement("a", "View Rentals");
+            viewRentalsButton.href = `#rentals/courts/${court.crid}/clubs/${court.club.cid}`;
+            viewRentalsButton.classList.add("btn", "btn-primary", "mt-3"); // Adiciona classes CSS
+
+            // Adiciona o botão ao container de detalhes
+            courtDetails.appendChild(viewRentalsButton);
+
+            // Substitui o conteúdo principal
             mainContent.replaceChildren(courtDetails);
         });
 }
 
 function getCourtRentals(mainContent, params) {
     const courtId = params.crid;
+    const clubId = params.cid;
 
-    fetch(API_BASE_URL + "rentals?crid=" + courtId)
-        .then(res => {
-            return res.json();
-        })
+    fetch(`${API_BASE_URL}rentals/courts/${courtId}/clubs/${clubId}`)
+        .then(res => res.json())
         .then(rentals => {
-            const rentalsContainer = createElement("div")
+            const rentalsList = createElement("ul",
+                ...rentals.map(rental =>
+                    createElement("li",
+                        createElement("a",
+                            `Rental ID: ${rental.rid}`, { href: `#rentals/${rental.rid}` })
+                    )
+                )
+            );
 
-            const rentalsList = createElement("ul");
-            rentalsContainer.appendChild(rentalsList)
+            const rentalsContainer = createElement("div",
+                createElement("h1", "Rentals"),
+                rentalsList,
+            );
 
-            rentals.forEach(rental => {
-                const rentalId = createElement("a", `Rental ID: ${rental.rid}`);
-                rentalId.href = `#rentals/${rental.rid}`;
-                const rentalInfo = createElement("li",
-                    `Rental ID: ${rentalId}`
-                );
-                rentalsList.appendChild(rentalInfo);
-            });
             mainContent.replaceChildren(rentalsContainer);
         });
 }
