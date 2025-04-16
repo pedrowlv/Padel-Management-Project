@@ -1,4 +1,10 @@
-import { createElement } from './handlerStuff.js';
+import {a} from './handlerHelper.js';
+import {li} from './handlerHelper.js';
+import {ul} from './handlerHelper.js';
+import {div} from './handlerHelper.js';
+import {h1} from './handlerHelper.js';
+import {createElement} from './handlerHelper.js';
+
 
 const API_BASE_URL = "http://localhost:8080/"
 
@@ -127,14 +133,24 @@ function getClubOwner(mainContent, params){
             return res.json();
         })
         .then(user => {
+            const backLink = a("Back to Clubs");
+            backLink.href = "#clubs";
+
+            const rentalsLink = a("View User Rentals");
+            rentalsLink.href = `#rentals/users/${user.uid}`;
             const userDetails = createElement("div",
                 createElement("h1", "User Details"),
                 createElement("div",
                     createElement("li", user.name),
                     createElement("li", "User ID: " + user.uid),
                     createElement("li", "Token: " + user.token)
+                ),
+                div(
+                    div(backLink),
+                    div(rentalsLink)
                 )
             );
+
             mainContent.replaceChildren(userDetails);
         })
 }
@@ -159,8 +175,6 @@ function getCourtById(mainContent, params) {
             // Criação do botão "View Rentals"
             const viewRentalsButton = createElement("a", "View Rentals");
             viewRentalsButton.href = `#rentals/courts/${court.crid}/clubs/${court.club.cid}`;
-            viewRentalsButton.classList.add("btn", "btn-primary", "mt-3"); // Adiciona classes CSS
-
             // Adiciona o botão ao container de detalhes
             courtDetails.appendChild(viewRentalsButton);
 
@@ -177,17 +191,61 @@ function getCourtRentals(mainContent, params) {
         .then(res => res.json())
         .then(rentals => {
             const rentalsList = createElement("ul",
-                ...rentals.map(rental =>
-                    createElement("li",
-                        createElement("a",
-                            `Rental ID: ${rental.rid}`, { href: `#rentals/${rental.rid}` })
-                    )
-                )
+                ...rentals.map(rental => {
+                    const rid = a(`Rental ID: ${rental.rid}`);
+                    rid.href = `#rentals/${rental.rid}`; // Set the href attribute explicitly
+                    return li(rid);
+                })
             );
 
-            const rentalsContainer = createElement("div",
-                createElement("h1", "Rentals"),
-                rentalsList,
+            const rentalsContainer = div(
+                h1("Rentals"),
+                rentalsList
+            );
+
+            mainContent.replaceChildren(rentalsContainer);
+        });
+}
+
+function getRentalDetails(mainContent, params) {
+    const rentalId = params.rid
+
+    fetch(API_BASE_URL + "rentals/" + rentalId)
+        .then( res => res.json())
+        .then(rental => {
+            const userLink = a(`User ID: ${rental.user.uid}`);
+            userLink.href = `#users/${rental.user.uid}`;
+            const courtLink = a(`Court ID: ${rental.court.crid}`)
+            courtLink.href = `#courts/${rental.court.crid}`;
+            const rentalDetails = div(
+                ul(
+                    li(
+                        `Rental Id: ${rental.rid} || Date: ${rental.date} || Start Time: ${rental.duration.first} || End Time: ${rental.duration.second} || `,
+                        userLink,
+                        " || ",
+                        courtLink
+                    )
+                ))
+            mainContent.replaceChildren(rentalDetails)
+        })
+}
+
+function getUserRentals(mainContent, params) {
+    const userId = params.uid;
+
+    fetch(`${API_BASE_URL}rentals/users/${userId}`)
+        .then(res => res.json())
+        .then(rentals => {
+            const rentalsList = createElement("ul",
+                ...rentals.map(rental => {
+                    const rid = a(`Rental ID: ${rental.rid}`);
+                    rid.href = `#rentals/${rental.rid}`; // Set the href attribute explicitly
+                    return li(rid);
+                })
+            );
+            const rentalsContainer = div(
+                h1("Rentals"),
+                rentalsList
             );
 
             mainContent.replaceChildren(rentalsContainer);
@@ -202,7 +260,9 @@ export const handlers = {
     getClubCourts,
     getClubOwner,
     getCourtById,
-    getCourtRentals
+    getCourtRentals,
+    getRentalDetails,
+    getUserRentals
 }
 
 export default handlers

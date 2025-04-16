@@ -1,4 +1,4 @@
-function createElement(type, ...children) {
+export function createElement(type, ...children) {
     const element = document.createElement(type);
 
     children.forEach(child => {
@@ -17,8 +17,23 @@ function createElement(type, ...children) {
     return element;
 }
 
-function ul(...children) {
+export function ul(...children) {
     return createElement("ul", ...children);
 }
 
-export { createElement };
+export function li(...children) {
+    return createElement("li", ...children);
+}
+
+export function a(...children) {
+    return createElement("a", ...children);
+}
+
+export function div(...children) {
+    return createElement("div", ...children);
+}
+
+export function h1(...children) {
+    return createElement("h1", ...children);
+}
+
