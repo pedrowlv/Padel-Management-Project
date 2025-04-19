@@ -27,7 +27,6 @@ import pt.isel.ls.http.ClubsWebApi
 import pt.isel.ls.http.CourtsWebApi
 import pt.isel.ls.http.RentalsWebApi
 import pt.isel.ls.http.UsersWebApi
-import java.sql.Connection
 import javax.sql.DataSource
 
 private val logger = LoggerFactory.getLogger("PadleServer")
@@ -90,7 +89,7 @@ fun main() {
             "clubs" bind clubRoutes,
             "courts" bind courtRoutes,
             "rentals" bind rentalRoutes,
-            singlePageApp(ResourceLoader.Directory("StaticContent/SPA")),
+            singlePageApp(ResourceLoader.Directory("StaticContent")),
         )
 
     val jettyServer = app.asServer(Jetty(8080)).start()

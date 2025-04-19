@@ -47,7 +47,7 @@ Content-Type: application/json
 }
 
 ### Get Rental by id
-GET http://localhost:8080/rentals/5
+GET http://localhost:8080/rentals/2
 accept: application/json
 
 ### Create Rental

@@ -1,4 +1,5 @@
 const routes = [];
+
 let notFoundRouteHandler = () => { throw "Route handler for unknown routes not defined"; };
 
 function addRouteHandler(pathTemplate, handler) {
