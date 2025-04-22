@@ -1,5 +1,7 @@
 package pt.isel.ls.server
 
+import org.http4k.core.Method.PUT
+import org.http4k.core.Method.DELETE
 import pt.isel.ls.services.ClubsServices
 import pt.isel.ls.services.CourtsServices
 import pt.isel.ls.services.RentalsServices
@@ -81,6 +83,8 @@ fun main() {
             "/courts/{crid}/clubs/{cid}" bind GET to rentals::getRentalsList,
             "/users/{uid}" bind GET to rentals::getUserRentals,
             "/" bind GET to rentals::getAvailableHours,
+            "/{rid}" bind DELETE to rentals::deleteRental,
+            "/{rid}" bind PUT to rentals::updateRental,
         )
 
     val app =

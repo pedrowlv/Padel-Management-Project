@@ -7,8 +7,8 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "teste",
-  "email": "teste@ola.pt"
+  "name": "teste12",
+  "email": "teste12@ola.pt"
 }
 
 ### Get Clubs
@@ -75,5 +75,16 @@ accept: application/json
 GET http://localhost:8080/rentals?date=2025-07-01&crid=2&cid=3
 accept: application/json
 
+### Delete a Rental
+DELETE http://localhost:8080/rentals/2
+accept: application/json
 
+### Update a Rental
+PUT http://localhost:8080/rentals/2
+accept: application/json
+Content-Type: application/json
 
+{
+  "newDate": "2025-12-20",
+  "newDuration": 3
+}

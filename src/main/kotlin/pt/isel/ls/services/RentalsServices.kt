@@ -56,4 +56,34 @@ class RentalsServices(private val mem: RentalsData) {
         if (cid == null || crid == null || cid <= 0 || crid <= 0 || date.isEmpty()) throw InvalidInput("Invalid input, please try again")
         return mem.getAvailableHours(cid, crid, date)
     }
+
+    fun sDeleteRental(rid: Int?): Boolean {
+        if (rid == null || rid <= 0) throw InvalidInput("Invalid rental id")
+        return mem.deleteRental(rid)
+    }
+
+    // Uncomment and refine this:
+    fun sUpdateRental(rid: Int?, newDate: String, newDuration: Int): Rental {
+        if (rid == null || rid <= 0) throw InvalidInput("Invalid rental id")
+        if (newDuration <= 0) throw InvalidInput("Invalid new duration: must be positive")
+        if (newDate.isBlank() || !newDate.matches(Regex("""^\d{4}-\d{2}-\d{2}$"""))) {
+            throw InvalidInput("Invalid date format. Use YYYY-MM-DD.")
+        }
+
+        // Check if the date is in the past
+        try {
+            val rentalDate = LocalDate.parse(newDate)
+            val today = Clock.System.todayIn(TimeZone.currentSystemDefault())
+            if (rentalDate < today) {
+                throw InvalidInput("New rental date ($newDate) must be in the present or future.")
+            }
+        } catch (e: IllegalArgumentException) {
+            // Catch potential parsing errors
+            throw InvalidInput("Invalid date value: $newDate")
+        }
+
+        // Delegate to the data layer
+        return mem.updateRental(rid, newDate, newDuration) // Use 'data'
+    }
+
 }
