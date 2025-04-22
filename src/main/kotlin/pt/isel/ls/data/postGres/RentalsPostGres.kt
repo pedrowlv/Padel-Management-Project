@@ -341,4 +341,81 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
             return (0 until 24).filter { it !in bookedHours }
         }
     }
+    override fun deleteRental(
+        rid: Int
+    ): Boolean {
+        dataSource.connection.use {
+            val deleteStm = it.prepareStatement("DELETE FROM rentals WHERE rid = ?")
+            deleteStm.setInt(1, rid)
+            val affectedRows = deleteStm.executeUpdate()
+            it.commit()
+            if (affectedRows > 0) {
+                return true
+            } else {
+                throw NotFound("Rental not found")
+            }
+        }
+    }
+
+    override fun updateRental(rid: Int, newDate: String, newDuration: Int): Rental {
+
+        dataSource.connection.use {
+
+            val selectStmt = it.prepareStatement("SELECT starttime, court_id FROM rentals WHERE rid = ? FOR UPDATE")
+            selectStmt.setInt(1, rid)
+            val rsSelect = selectStmt.executeQuery()
+
+            if (!rsSelect.next()) throw NotFound("Rental with ID $rid not found")
+
+            val startTime = rsSelect.getInt("starttime")
+            val courtId = rsSelect.getInt("court_id")
+
+            // 2. Calcula o novo horário final com base na nova duração
+            val newEndTime = startTime + newDuration
+            if (newEndTime <= startTime || newEndTime > 24) {
+                throw InvalidInput("Calculated end time ($newEndTime) is invalid for start time ($startTime) and duration ($newDuration).")
+            }
+
+            // 3. Verificação de disponibilidade integrada via SQL (substituição da chamada à isCourtAvailable)
+            //    Verifica se existe conflito com outros rentals no mesmo court para a nova data e novo período
+            val checkSql = """
+                SELECT 1 FROM rentals
+                WHERE court_id = ?         -- Mesma quadra
+                  AND date = ?             -- Para a nova data
+                  AND (starttime < ? AND endtime > ?)  -- Verifica sobreposição de horários
+                  AND rid != ?             -- Ignora o próprio rental que está sendo atualizado
+                LIMIT 1
+            """.trimIndent()
+            val checkStmt = it.prepareStatement(checkSql)
+            checkStmt.setInt(1, courtId)
+            checkStmt.setString(2, newDate)
+            checkStmt.setInt(3, newEndTime) // Novo horário final é o limite superior (exclusivo)
+            checkStmt.setInt(4, startTime)  // Horário de início é o limite inferior (inclusivo)
+            checkStmt.setInt(5, rid)
+
+            val checkRs = checkStmt.executeQuery()
+            if (checkRs.next()) {
+                throw InvalidDate("The new rental time slot [$startTime-$newEndTime] on $newDate is not available for this court.")
+            }
+
+            // 4. Se disponível, executa o UPDATE do rental e comita a transação
+            val updateStmt =
+                it.prepareStatement("UPDATE rentals SET date = ?::date, endtime = ? WHERE rid = ?")
+
+            updateStmt.setString(1, newDate)
+            updateStmt.setInt(2, newEndTime)
+            updateStmt.setInt(3, rid)
+            val affectedRows = updateStmt.executeUpdate() // Utiliza executeQuery() devido ao RETURNING
+        }
+        return Rental(
+            /*
+            insertRs.getInt("rid"),
+            Date(insertRs.getString("date")),
+            Duration(Pair(input.startTime, input.endTime)),
+            user,
+            court,
+
+             */
+        )
+    }
 }

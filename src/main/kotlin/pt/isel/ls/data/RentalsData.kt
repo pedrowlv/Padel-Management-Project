@@ -30,4 +30,12 @@ interface RentalsData {
         crid: Int,
         date: String,
     ): List<Int>
+
+    fun deleteRental(rid: Int): Boolean
+
+    fun updateRental(
+        rid: Int,
+        newDate: String,
+        newDuration: Int,
+    ): Rental
 }
