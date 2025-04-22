@@ -1,5 +1,5 @@
 ### Get User
-GET http://localhost:8080/users/22
+GET http://localhost:8080/users/1
 accept: application/json
 
 ### Create User
@@ -7,43 +7,43 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "teste12",
-  "email": "teste12@ola.pt"
+  "name": "bald",
+  "email": "bald@ola.pt"
 }
 
 ### Get Clubs
-GET http://localhost:8080/clubs/?limit=3&skip=0
+GET http://localhost:8080/clubs/?limit=2&skip=0
 accept: application/json
 
 ### Get club
-GET http://localhost:8080/clubs/3
+GET http://localhost:8080/clubs/1
 accept: application/json
 
 ### Create Club
 POST http://localhost:8080/clubs
-Authorization: 0bb1fdcd-2536-4307-aa5b-774ac6910ed9
+Authorization: 08aeb89d-b232-4a24-869a-c099ca4b02ca
 Content-Type: application/json
 
 {
-  "name": "teste"
+  "name": "baldNotSoSpecial"
 }
 
 ### Get Court By Id
-GET http://localhost:8080/courts/2
+GET http://localhost:8080/courts/1
 accept: application/json
 
 ### Get Courts By Club
-GET http://localhost:8080/courts?cid=3&limit=3&skip=0
+GET http://localhost:8080/courts?cid=1&limit=3&skip=0
 accept: application/json
 
 ### Create Court
 POST http://localhost:8080/courts
-Authorization: 0bb1fdcd-2536-4307-aa5b-774ac6910ed9
+Authorization: 08aeb89d-b232-4a24-869a-c099ca4b02ca
 Content-Type: application/json
 
 {
-  "cid": 3,
-  "name": "testeCourt"
+  "cid": 4,
+  "name": "niceee"
 }
 
 ### Get Rental by id
@@ -52,39 +52,42 @@ accept: application/json
 
 ### Create Rental
 POST http://localhost:8080/rentals
-Authorization: 0bb1fdcd-2536-4307-aa5b-774ac6910ed9
+Authorization: 5a93dac9-9687-4b75-a8e7-b25591ff63e2
 Content-Type: application/json
 
 {
-  "cid": 3,
-  "crid": 2,
-  "date": "2025-07-01",
-  "startTime": 2,
-  "endTime": 14
+  "cid": 4,
+  "crid": 3,
+  "date": "2025-04-22",
+  "startTime": 21,
+  "endTime": 23
 }
 
 ### Get Rentals List
-GET http://localhost:8080/rentals/courts/2/clubs/3?date=2025-07-01&limit=3&skip=0
+GET http://localhost:8080/rentals/courts/3/clubs/4?date=2025-04-22&limit=3&skip=0
 accept: application/json
 
 ### Get Rentals by user
-GET http://localhost:8080/rentals/users/22?limit=6&skip=0
+GET http://localhost:8080/rentals/users/1?limit=6&skip=0
 accept: application/json
 
 ### Get available rent hours of court
-GET http://localhost:8080/rentals?date=2025-07-01&crid=2&cid=3
+GET http://localhost:8080/rentals?date=2025-04-22&crid=1&cid=1
 accept: application/json
 
 ### Delete a Rental
 DELETE http://localhost:8080/rentals/2
+Authorization: 5a93dac9-9687-4b75-a8e7-b25591ff63e2
 accept: application/json
 
 ### Update a Rental
 PUT http://localhost:8080/rentals/2
+Authorization: 5a93dac9-9687-4b75-a8e7-b25591ff63e2
 accept: application/json
 Content-Type: application/json
 
 {
-  "newDate": "2025-12-20",
-  "newDuration": 3
+  "newDate": "2025-04-22",
+  "newStartTime": 14,
+  "newEndTime": 20
 }

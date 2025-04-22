@@ -31,11 +31,13 @@ interface RentalsData {
         date: String,
     ): List<Int>
 
-    fun deleteRental(rid: Int): Boolean
+    fun deleteRental(rid: Int, token: String): Boolean
 
     fun updateRental(
         rid: Int,
         newDate: String,
-        newDuration: Int,
+        newStart: Int,
+        newEnd: Int,
+        token: String
     ): Rental
 }

@@ -106,46 +106,32 @@ class RentalsMem : RentalsData {
     }
 
     override fun deleteRental(
-        rid: Int
+        rid: Int, token: String
     ): Boolean {
         val rental = rentals.find { it.rid == rid } ?: throw NotFound("Rental not found")
+        if (rental.user.token != token) throw InvalidInput("User does not have permission to delete this rental")
         rentals.remove(rental)
         return true
     }
 
-    override fun updateRental(rid: Int, newDate: String, newDuration: Int): Rental {
-        val index = rentals.indexOfFirst { it.rid == rid }
-        if (index == -1) throw NotFound("Rental not found")
+    override fun updateRental(rid: Int, newDate: String, newStart: Int, newEnd: Int, token: String): Rental {
+        val rental = rentals.find { it.rid == rid } ?: throw NotFound("Rental not found")
+        if (rental.user.token != token) throw InvalidInput("User does not have permission to update this rental")
 
-        val oldRental = rentals[index]
-        val oldStartTime = oldRental.duration.startTime
-        val updatedEndTime = oldStartTime + newDuration
-
-        if (updatedEndTime <= oldStartTime || updatedEndTime > 24) {
-            throw InvalidInput("Calculated end time ($updatedEndTime) is invalid for start time ($oldStartTime) and duration ($newDuration).")
+        if (newStart >= newEnd || newStart < 0 || newEnd > 24) {
+            throw InvalidInput("Invalid time range: start time must be less than end time and within 0-24 hours")
         }
 
-        val otherRentalsOnCourt = rentals.filter { it.court.crid == oldRental.court.crid && it.rid != rid }
-
-        val isAvailable = otherRentalsOnCourt
-            .filter { it.date.date == newDate } // Filter by the new date
-            .none { // Check if *none* of the other rentals overlap
-                val existingStart = it.duration.startTime
-                val existingEnd = it.duration.endTime
-                // Overlap condition: (StartA < EndB) and (EndA > StartB)
-                oldStartTime < existingEnd && updatedEndTime > existingStart
-            }
-
-        if (!isAvailable) {
-            throw InvalidDate("The new rental time slot [$oldStartTime-$updatedEndTime] on $newDate is not available for this court.")
+        if (!isCourtAvailable(rental.court.crid, newDate, newStart, newEnd)) {
+            throw InvalidDate("The new time slot [$newStart-$newEnd] on $newDate is not available for this court")
         }
 
-        val updatedRental = oldRental.copy(
+        val updatedRental = rental.copy(
             date = Date(newDate),
-            duration = Duration(Pair(oldStartTime, updatedEndTime)) // Update duration with new end time
+            duration = Duration(Pair(newStart, newEnd))
         )
 
-        rentals[index] = updatedRental
+        rentals[rentals.indexOf(rental)] = updatedRental
         return updatedRental
     }
 }

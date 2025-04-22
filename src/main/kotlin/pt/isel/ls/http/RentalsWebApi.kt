@@ -98,38 +98,26 @@ class RentalsWebApi(private val services: RentalsServices) {
 
     fun deleteRental(request: Request): Response {
         logRequest(request)
-        return try {
-            val rid = request.path("rid")?.toInt() ?: throw IllegalArgumentException("Invalid rental id")
-            val result = services.sDeleteRental(rid) // Serviço responsável pela deleção
-            Response(Status.NO_CONTENT) // Retorna status 204 se bem-sucedido
-        } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.toString())
-        } catch (ex: NotFound) {
-            Response(Status.NOT_FOUND).body(ex.toString())
-        } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
+        return tryCatch {
+            val rid = request.path("rid")?.toInt()
+            val result = services.sDeleteRental(rid, request.header("Authorization").toString())
+            Response(OK)
+                .header("Content-Type", "application/json")
+                .body(Json.encodeToString(result))
         }
     }
 
     fun updateRental(request: Request): Response {
         logRequest(request)
-        return try {
+        return tryCatch {
             val rid = request.path("rid")?.toInt() ?: throw IllegalArgumentException("Invalid rental id")
             val body = request.bodyString()
-            val updateInput = Json.decodeFromString<RentalUpdateInput>(body) // Certifique-se de que o modelo RentalUpdateInput existe
-            val updatedRental = services.sUpdateRental(rid, updateInput.newDate, updateInput.newDuration)
+            val updateInput = Json.decodeFromString<RentalUpdateInput>(body)
+            val updatedRental = services.sUpdateRental(rid, updateInput.newDate, updateInput.newStartTime, updateInput.newEndTime, request.header("Authorization").toString())
             val output = rentalOutput(updatedRental)
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
-        } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.toString())
-        } catch (ex: NotFound) {
-            Response(Status.NOT_FOUND).body(ex.toString())
-        } catch (ex: InvalidDate) {
-            Response(BAD_REQUEST).body(ex.toString())
-        } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body(ex.toString())
         }
     }
 

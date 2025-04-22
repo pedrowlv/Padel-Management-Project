@@ -240,8 +240,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     )
                 )
             }
-            return if(rentals.isNotEmpty()) rentals
-            else throw NotFound("No rentals found")
+            return rentals.ifEmpty { throw NotFound("No rentals found") }
         }
     }
 
@@ -341,81 +340,149 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
             return (0 until 24).filter { it !in bookedHours }
         }
     }
-    override fun deleteRental(
-        rid: Int
-    ): Boolean {
-        dataSource.connection.use {
-            val deleteStm = it.prepareStatement("DELETE FROM rentals WHERE rid = ?")
-            deleteStm.setInt(1, rid)
-            val affectedRows = deleteStm.executeUpdate()
-            it.commit()
-            if (affectedRows > 0) {
+
+    override fun deleteRental(rid: Int, token: String): Boolean {
+        dataSource.connection.use { conn ->
+            try {
+                conn.autoCommit = false
+
+                val selectStm = conn.prepareStatement(
+                    """SELECT u.token
+                   FROM rentals r
+                   JOIN users u ON r.user_id = u.uid
+                   WHERE r.rid = ?"""
+                )
+                selectStm.setInt(1, rid)
+                val rs = selectStm.executeQuery()
+
+                if (!rs.next()) {
+                    throw NotFound("Rental not found")
+                }
+
+                val rentalToken = rs.getString("token")
+
+                if (rentalToken != token) {
+                    throw InvalidInput("User does not have permission to delete this rental")
+                }
+
+                val deleteStm = conn.prepareStatement("DELETE FROM rentals WHERE rid = ?")
+                deleteStm.setInt(1, rid)
+                val affectedRows = deleteStm.executeUpdate()
+
+                if (affectedRows == 0) {
+                    throw InvalidInput("Failed to delete rental with ID $rid.")
+                }
+
+                conn.commit() // Confirma a transação
                 return true
-            } else {
-                throw NotFound("Rental not found")
+            } catch (ex: Exception) {
+                conn.rollback() // Reverte a transação em caso de erro
+                throw ex
             }
         }
     }
 
-    override fun updateRental(rid: Int, newDate: String, newDuration: Int): Rental {
+    override fun updateRental(rid: Int, newDate: String, newStart: Int, newEnd: Int, token: String): Rental {
+        dataSource.connection.use { conn ->
+            try {
+                conn.autoCommit = false // Inicia a transação
 
-        dataSource.connection.use {
+                // Verifica se o aluguel existe e se o token é válido
+                val selectStmt = conn.prepareStatement(
+                    """SELECT r.court_id, u.token
+                   FROM rentals r
+                   JOIN users u ON r.user_id = u.uid
+                   WHERE r.rid = ?"""
+                )
+                selectStmt.setInt(1, rid)
+                val rs = selectStmt.executeQuery()
 
-            val selectStmt = it.prepareStatement("SELECT starttime, court_id FROM rentals WHERE rid = ? FOR UPDATE")
-            selectStmt.setInt(1, rid)
-            val rsSelect = selectStmt.executeQuery()
+                if (!rs.next()) throw NotFound("Rental with ID $rid not found")
 
-            if (!rsSelect.next()) throw NotFound("Rental with ID $rid not found")
+                val courtId = rs.getInt("court_id")
+                val rentalToken = rs.getString("token")
 
-            val startTime = rsSelect.getInt("starttime")
-            val courtId = rsSelect.getInt("court_id")
+                if (rentalToken != token) {
+                    throw InvalidInput("User does not have permission to update this rental")
+                }
 
-            // 2. Calcula o novo horário final com base na nova duração
-            val newEndTime = startTime + newDuration
-            if (newEndTime <= startTime || newEndTime > 24) {
-                throw InvalidInput("Calculated end time ($newEndTime) is invalid for start time ($startTime) and duration ($newDuration).")
+                // Verifica se o novo horário está disponível
+                val checkStmt = conn.prepareStatement(
+                    """SELECT 1 FROM rentals
+                   WHERE court_id = ? AND date = ? AND
+                   (starttime < ? AND endtime > ?) AND rid != ?"""
+                )
+                checkStmt.setInt(1, courtId)
+                checkStmt.setString(2, newDate)
+                checkStmt.setInt(3, newEnd)
+                checkStmt.setInt(4, newStart)
+                checkStmt.setInt(5, rid)
+
+                val checkRs = checkStmt.executeQuery()
+                if (checkRs.next()) {
+                    throw InvalidDate("The new time slot [$newStart-$newEnd] on $newDate is not available for this court.")
+                }
+
+                // Atualiza o aluguel
+                val updateStmt = conn.prepareStatement(
+                    "UPDATE rentals SET date = ?, starttime = ?, endtime = ? WHERE rid = ?"
+                )
+                updateStmt.setString(1, newDate)
+                updateStmt.setInt(2, newStart)
+                updateStmt.setInt(3, newEnd)
+                updateStmt.setInt(4, rid)
+
+                if (updateStmt.executeUpdate() == 0) {
+                    throw InvalidInput("Failed to update rental with ID $rid.")
+                }
+
+                // Recupera os dados completos do aluguel atualizado
+                val detailsStmt = conn.prepareStatement(
+                    """SELECT r.rid, r.date, r.starttime, r.endtime,
+                          u.uid, u.name AS user_name, u.email, u.token,
+                          cr.crid, cr.name AS court_name,
+                          c.cid, c.name AS club_name
+                   FROM rentals r
+                   JOIN users u ON r.user_id = u.uid
+                   JOIN courts cr ON r.court_id = cr.crid
+                   JOIN clubs c ON cr.club = c.cid
+                   WHERE r.rid = ?"""
+                )
+                detailsStmt.setInt(1, rid)
+                val detailsRs = detailsStmt.executeQuery()
+
+                if (!detailsRs.next()) throw NotFound("Rental details not found after update")
+
+                val user = User(
+                    detailsRs.getInt("uid"),
+                    detailsRs.getString("user_name"),
+                    Email(detailsRs.getString("email")),
+                    detailsRs.getString("token")
+                )
+                val club = Club(
+                    detailsRs.getInt("cid"),
+                    detailsRs.getString("club_name"),
+                    user
+                )
+                val court = Court(
+                    detailsRs.getInt("crid"),
+                    detailsRs.getString("court_name"),
+                    club
+                )
+                val updatedRental = Rental(
+                    detailsRs.getInt("rid"),
+                    Date(detailsRs.getString("date")),
+                    Duration(Pair(detailsRs.getInt("starttime"), detailsRs.getInt("endtime"))),
+                    user,
+                    court
+                )
+
+                conn.commit() // Confirma a transação
+                return updatedRental
+            } catch (ex: Exception) {
+                conn.rollback() // Reverte a transação em caso de erro
+                throw ex
             }
-
-            // 3. Verificação de disponibilidade integrada via SQL (substituição da chamada à isCourtAvailable)
-            //    Verifica se existe conflito com outros rentals no mesmo court para a nova data e novo período
-            val checkSql = """
-                SELECT 1 FROM rentals
-                WHERE court_id = ?         -- Mesma quadra
-                  AND date = ?             -- Para a nova data
-                  AND (starttime < ? AND endtime > ?)  -- Verifica sobreposição de horários
-                  AND rid != ?             -- Ignora o próprio rental que está sendo atualizado
-                LIMIT 1
-            """.trimIndent()
-            val checkStmt = it.prepareStatement(checkSql)
-            checkStmt.setInt(1, courtId)
-            checkStmt.setString(2, newDate)
-            checkStmt.setInt(3, newEndTime) // Novo horário final é o limite superior (exclusivo)
-            checkStmt.setInt(4, startTime)  // Horário de início é o limite inferior (inclusivo)
-            checkStmt.setInt(5, rid)
-
-            val checkRs = checkStmt.executeQuery()
-            if (checkRs.next()) {
-                throw InvalidDate("The new rental time slot [$startTime-$newEndTime] on $newDate is not available for this court.")
-            }
-
-            // 4. Se disponível, executa o UPDATE do rental e comita a transação
-            val updateStmt =
-                it.prepareStatement("UPDATE rentals SET date = ?::date, endtime = ? WHERE rid = ?")
-
-            updateStmt.setString(1, newDate)
-            updateStmt.setInt(2, newEndTime)
-            updateStmt.setInt(3, rid)
-            val affectedRows = updateStmt.executeUpdate() // Utiliza executeQuery() devido ao RETURNING
         }
-        return Rental(
-            /*
-            insertRs.getInt("rid"),
-            Date(insertRs.getString("date")),
-            Duration(Pair(input.startTime, input.endTime)),
-            user,
-            court,
-
-             */
-        )
     }
 }
