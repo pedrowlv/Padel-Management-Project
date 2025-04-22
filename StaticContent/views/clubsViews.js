@@ -1,6 +1,10 @@
-import { ul, li, div, h1, a } from "../html/DLS.js";
+import { ul, li, div, h1, a, button } from "../html/DLS.js";
+import { clubsData } from "../data/clubsData.js";
+import { limit } from "../utils/config.js";
+import {clubhandler} from "../handlers/clubsHandler.js";
 
 function viewClubs(clubs, mainContent) {
+    console.log("this was called")
     const clubElements = clubs.map(club => {
         const clubLink = a({className: 'btn btn-link'}, club.cid);
         clubLink.href = `#clubs/${club.cid}`;
@@ -10,16 +14,29 @@ function viewClubs(clubs, mainContent) {
         );
     });
 
+    const next = button({className: 'btn btn-primary mt-3'}, "Next");
+    next.addEventListener('click', () => {
+        clubsData.state.skip += limit;
+        clubhandler.getClubs(mainContent)
+    });
+
+    const previous = button({className: 'btn btn-primary mt-3'}, "Previous");
+    previous.addEventListener('click', () => {
+        clubsData.state.skip -= limit;
+        clubhandler.getClubs(mainContent)
+    });
+
     const clubsContainer = div(
         {className: 'container mt-4'},
         h1({className: 'mb-3 text-primary'}, "Clubs"),
-        ul({className: 'list-group shadow-sm'}, ...clubElements)
+        ul({className: 'list-group shadow-sm'}, ...clubElements),
+        previous,
+        next
     );
     mainContent.replaceChildren(clubsContainer);
 }
 
 function viewClubById(club, mainContent) {
-    // Garantindo que ownerLink esteja definido corretamente
     const ownerLink = a({className: 'btn btn-link'}, club.owner.uid);
     ownerLink.href = `#users/${club.owner.uid}`;
 

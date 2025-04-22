@@ -1,12 +1,12 @@
 import { clubsData } from "../data/clubsData.js";
 import { clubViews } from "../views/clubsViews.js";
+import { limit } from "../utils/config.js";
 
 async function getClubs(mainContent) {
     try {
-        const clubs = await clubsData.fetchClubs();
+        const clubs = await clubsData.fetchClubs(limit, clubsData.state.skip);
         clubViews.viewClubs(clubs, mainContent);
     } catch (error) {
-
         console.error("Erro ao buscar clubes:", error);
     }
 }

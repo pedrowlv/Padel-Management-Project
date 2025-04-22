@@ -1,7 +1,7 @@
 package pt.isel.ls.data
 
 import pt.isel.ls.domain.Rental
-import pt.isel.ls.http.Models.RentalInput
+import pt.isel.ls.http.models.RentalInput
 
 interface RentalsData {
     fun getRentalDetails(rid: Int): Rental

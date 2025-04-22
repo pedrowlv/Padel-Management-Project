@@ -1,6 +1,6 @@
 package pt.isel.ls.http_tests
 
-import pt.isel.ls.http.Models.ClubOutput
+import pt.isel.ls.http.models.ClubOutput
 import pt.isel.ls.data.mem.ClubsMem
 import pt.isel.ls.services.ClubsServices
 import pt.isel.ls.http.ClubsWebApi

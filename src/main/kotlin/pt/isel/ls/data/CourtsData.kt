@@ -1,7 +1,7 @@
 package pt.isel.ls.data
 
 import pt.isel.ls.domain.Court
-import pt.isel.ls.http.Models.CourtInput
+import pt.isel.ls.http.models.CourtInput
 
 interface CourtsData {
     fun getCourtById(crid: Int): Court

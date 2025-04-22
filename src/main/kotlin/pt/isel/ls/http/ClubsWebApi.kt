@@ -2,9 +2,9 @@ package pt.isel.ls.http
 
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.http.Models.ClubInput
-import pt.isel.ls.http.Models.ClubOutput
-import pt.isel.ls.http.Models.UserOutput
+import pt.isel.ls.http.models.ClubInput
+import pt.isel.ls.http.models.ClubOutput
+import pt.isel.ls.http.models.UserOutput
 import pt.isel.ls.server.logRequest
 import pt.isel.ls.services.ClubsServices
 import kotlinx.serialization.json.Json

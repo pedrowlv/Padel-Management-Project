@@ -3,7 +3,7 @@ package pt.isel.ls.data.mem
 import pt.isel.ls.domain.Court
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.CourtsData
-import pt.isel.ls.http.Models.CourtInput
+import pt.isel.ls.http.models.CourtInput
 
 class CourtsMem : CourtsData {
     private val clubs = ClubsMem().clubs

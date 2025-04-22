@@ -7,9 +7,7 @@ import pt.isel.ls.domain.User
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.CourtsData
-import pt.isel.ls.http.Models.CourtInput
-import org.postgresql.ds.PGSimpleDataSource
-import java.sql.Connection
+import pt.isel.ls.http.models.CourtInput
 import javax.sql.DataSource
 
 class CourtsPostGres(private val dataSource: DataSource) : CourtsData {

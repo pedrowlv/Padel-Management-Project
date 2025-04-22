@@ -3,7 +3,7 @@ package pt.isel.ls.services
 import pt.isel.ls.domain.Court
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.data.CourtsData
-import pt.isel.ls.http.Models.CourtInput
+import pt.isel.ls.http.models.CourtInput
 
 class CourtsServices(private val mem: CourtsData) {
     fun sGetCourtById(crid: Int?): Court {

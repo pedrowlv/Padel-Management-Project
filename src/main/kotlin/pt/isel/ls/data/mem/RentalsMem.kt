@@ -6,8 +6,8 @@ import pt.isel.ls.domain.Rental
 import pt.isel.ls.exceptions.InvalidDate
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.RentalsData
-import pt.isel.ls.http.Models.RentalInput
 import pt.isel.ls.exceptions.InvalidInput
+import pt.isel.ls.http.models.RentalInput
 
 class RentalsMem : RentalsData {
     private val users = UsersMem().users
@@ -49,7 +49,7 @@ class RentalsMem : RentalsData {
         if (club == null || court == null || user == null) throw NotFound("Club, Court or User not found")
 
         if (!isCourtAvailable(input.crid, input.date, input.startTime, input.endTime)) {
-            return throw InvalidDate("rental duration is not available")
+            throw InvalidDate("The time slot [${input.startTime}-${input.endTime}] on ${input.date} is not available for this court")
         }
 
         val nextRid = (rentals.maxOfOrNull { it.rid } ?: 0) + 1

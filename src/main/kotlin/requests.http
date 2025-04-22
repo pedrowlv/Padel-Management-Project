@@ -1,5 +1,5 @@
 ### Get User
-GET http://localhost:8080/users/1
+GET http://localhost:8080/users/3
 accept: application/json
 
 ### Create User
@@ -7,25 +7,25 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "bald",
-  "email": "bald@ola.pt"
+  "name": "newUser",
+  "email": "new@ola.pt"
 }
 
 ### Get Clubs
-GET http://localhost:8080/clubs/?limit=2&skip=0
+GET http://localhost:8080/clubs/?limit=5&skip=0
 accept: application/json
 
 ### Get club
-GET http://localhost:8080/clubs/1
+GET http://localhost:8080/clubs/4
 accept: application/json
 
 ### Create Club
 POST http://localhost:8080/clubs
-Authorization: 08aeb89d-b232-4a24-869a-c099ca4b02ca
+Authorization: da0379bd-8cbb-4f2b-a4f8-bb84ecc1c434
 Content-Type: application/json
 
 {
-  "name": "baldNotSoSpecial"
+  "name": "newNotSoSpecial"
 }
 
 ### Get Court By Id
@@ -38,26 +38,26 @@ accept: application/json
 
 ### Create Court
 POST http://localhost:8080/courts
-Authorization: 08aeb89d-b232-4a24-869a-c099ca4b02ca
+Authorization: da0379bd-8cbb-4f2b-a4f8-bb84ecc1c434
 Content-Type: application/json
 
 {
-  "cid": 4,
-  "name": "niceee"
+  "cid": 5,
+  "name": "newww"
 }
 
 ### Get Rental by id
-GET http://localhost:8080/rentals/2
+GET http://localhost:8080/rentals/3
 accept: application/json
 
 ### Create Rental
 POST http://localhost:8080/rentals
-Authorization: 5a93dac9-9687-4b75-a8e7-b25591ff63e2
+Authorization: da0379bd-8cbb-4f2b-a4f8-bb84ecc1c434
 Content-Type: application/json
 
 {
-  "cid": 4,
-  "crid": 3,
+  "cid": 5,
+  "crid": 4,
   "date": "2025-04-22",
   "startTime": 21,
   "endTime": 23
@@ -68,7 +68,7 @@ GET http://localhost:8080/rentals/courts/3/clubs/4?date=2025-04-22&limit=3&skip=
 accept: application/json
 
 ### Get Rentals by user
-GET http://localhost:8080/rentals/users/1?limit=6&skip=0
+GET http://localhost:8080/rentals/users/3?limit=6&skip=0
 accept: application/json
 
 ### Get available rent hours of court
@@ -81,8 +81,8 @@ Authorization: 5a93dac9-9687-4b75-a8e7-b25591ff63e2
 accept: application/json
 
 ### Update a Rental
-PUT http://localhost:8080/rentals/2
-Authorization: 5a93dac9-9687-4b75-a8e7-b25591ff63e2
+PUT http://localhost:8080/rentals/5
+Authorization: da0379bd-8cbb-4f2b-a4f8-bb84ecc1c434
 accept: application/json
 Content-Type: application/json
 

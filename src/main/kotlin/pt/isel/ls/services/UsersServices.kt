@@ -4,7 +4,7 @@ import pt.isel.ls.domain.Email
 import pt.isel.ls.domain.User
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.data.UsersData
-import pt.isel.ls.http.Models.UserInput
+import pt.isel.ls.http.models.UserInput
 
 class UsersServices(private val mem: UsersData) {
     fun sGetUsers(uid: Int?): User {

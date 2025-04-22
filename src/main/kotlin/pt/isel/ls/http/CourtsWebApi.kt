@@ -3,10 +3,10 @@ package pt.isel.ls.http
 import pt.isel.ls.domain.Court
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.http.Models.ClubOutput
-import pt.isel.ls.http.Models.CourtInput
-import pt.isel.ls.http.Models.CourtOutput
-import pt.isel.ls.http.Models.UserOutput
+import pt.isel.ls.http.models.ClubOutput
+import pt.isel.ls.http.models.CourtInput
+import pt.isel.ls.http.models.CourtOutput
+import pt.isel.ls.http.models.UserOutput
 import pt.isel.ls.server.logRequest
 import pt.isel.ls.services.CourtsServices
 import kotlinx.serialization.json.Json

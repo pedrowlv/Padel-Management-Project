@@ -3,7 +3,7 @@ package pt.isel.ls.services
 import pt.isel.ls.domain.Rental
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.data.RentalsData
-import pt.isel.ls.http.Models.RentalInput
+import pt.isel.ls.http.models.RentalInput
 import kotlinx.datetime.*
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone

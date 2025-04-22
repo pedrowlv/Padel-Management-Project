@@ -13,7 +13,8 @@ import org.http4k.core.Status
 import org.http4k.core.Status.Companion.BAD_REQUEST
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.path
-import pt.isel.ls.http.Models.*
+import pt.isel.ls.http.Models.RentalUpdateInput
+import pt.isel.ls.http.models.*
 
 class RentalsWebApi(private val services: RentalsServices) {
 

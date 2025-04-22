@@ -1,6 +1,6 @@
 package pt.isel.ls.http_tests
 
-import pt.isel.ls.http.Models.RentalOutput
+import pt.isel.ls.http.models.RentalOutput
 import pt.isel.ls.data.mem.RentalsMem
 import pt.isel.ls.services.RentalsServices
 import pt.isel.ls.http.RentalsWebApi

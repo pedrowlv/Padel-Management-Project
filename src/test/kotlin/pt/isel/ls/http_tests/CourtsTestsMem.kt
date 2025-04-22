@@ -1,6 +1,6 @@
 package pt.isel.ls.http_tests
 
-import pt.isel.ls.http.Models.CourtOutput
+import pt.isel.ls.http.models.CourtOutput
 import pt.isel.ls.data.mem.CourtsMem
 import pt.isel.ls.services.CourtsServices
 import pt.isel.ls.http.CourtsWebApi

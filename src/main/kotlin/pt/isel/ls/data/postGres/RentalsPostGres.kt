@@ -4,10 +4,8 @@ import pt.isel.ls.exceptions.InvalidDate
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.RentalsData
-import pt.isel.ls.http.Models.RentalInput
-import org.postgresql.ds.PGSimpleDataSource
+import pt.isel.ls.http.models.RentalInput
 import pt.isel.ls.domain.*
-import java.sql.Connection
 import java.sql.ResultSet
 import javax.sql.DataSource
 
@@ -373,10 +371,10 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     throw InvalidInput("Failed to delete rental with ID $rid.")
                 }
 
-                conn.commit() // Confirma a transação
+                conn.commit()
                 return true
             } catch (ex: Exception) {
-                conn.rollback() // Reverte a transação em caso de erro
+                conn.rollback()
                 throw ex
             }
         }
@@ -385,9 +383,8 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
     override fun updateRental(rid: Int, newDate: String, newStart: Int, newEnd: Int, token: String): Rental {
         dataSource.connection.use { conn ->
             try {
-                conn.autoCommit = false // Inicia a transação
+                conn.autoCommit = false
 
-                // Verifica se o aluguel existe e se o token é válido
                 val selectStmt = conn.prepareStatement(
                     """SELECT r.court_id, u.token
                    FROM rentals r
@@ -406,7 +403,6 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     throw InvalidInput("User does not have permission to update this rental")
                 }
 
-                // Verifica se o novo horário está disponível
                 val checkStmt = conn.prepareStatement(
                     """SELECT 1 FROM rentals
                    WHERE court_id = ? AND date = ? AND
@@ -423,7 +419,6 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     throw InvalidDate("The new time slot [$newStart-$newEnd] on $newDate is not available for this court.")
                 }
 
-                // Atualiza o aluguel
                 val updateStmt = conn.prepareStatement(
                     "UPDATE rentals SET date = ?, starttime = ?, endtime = ? WHERE rid = ?"
                 )
@@ -477,10 +472,10 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     court
                 )
 
-                conn.commit() // Confirma a transação
+                conn.commit()
                 return updatedRental
             } catch (ex: Exception) {
-                conn.rollback() // Reverte a transação em caso de erro
+                conn.rollback()
                 throw ex
             }
         }

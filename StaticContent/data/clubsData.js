@@ -1,7 +1,11 @@
-import {API_BASE_URL} from "../utils/config.js";
+import { API_BASE_URL } from "../utils/config.js";
 
-function fetchClubs() {
-    return fetch(API_BASE_URL + "clubs/")
+const state = {
+    skip: 0
+};
+
+function fetchClubs(limit, skip) {
+    return fetch(API_BASE_URL + `clubs/?limit=${limit}&skip=${skip}`)
         .then(res => res.json());
 }
 
@@ -12,7 +16,8 @@ function fetchClubById(clubId) {
 
 export const clubsData = {
     fetchClubs,
-    fetchClubById
+    fetchClubById,
+    state
 };
 
 

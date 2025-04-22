@@ -1,4 +1,4 @@
-package pt.isel.ls.http.Models
+package pt.isel.ls.http.models
 
 import kotlinx.serialization.Serializable
 

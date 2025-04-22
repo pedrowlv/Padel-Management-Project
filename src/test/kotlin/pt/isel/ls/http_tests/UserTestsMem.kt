@@ -1,6 +1,6 @@
 package pt.isel.ls.http_tests
 
-import pt.isel.ls.http.Models.UserOutput
+import pt.isel.ls.http.models.UserOutput
 import pt.isel.ls.data.mem.UsersMem
 import pt.isel.ls.services.UsersServices
 import pt.isel.ls.http.UsersWebApi

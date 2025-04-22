@@ -2,8 +2,8 @@ package pt.isel.ls.http
 
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.http.Models.UserInput
-import pt.isel.ls.http.Models.UserOutput
+import pt.isel.ls.http.models.UserInput
+import pt.isel.ls.http.models.UserOutput
 import pt.isel.ls.server.logRequest
 import pt.isel.ls.services.UsersServices
 import kotlinx.serialization.json.Json
