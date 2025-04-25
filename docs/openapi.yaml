@@ -11,15 +11,21 @@ servers:
 security:
   - bearerAuth: []
 paths:
-  /users:
+  /users/{number}:
     get:
       tags:
         - Users
-      summary: Obtém todos os utilizadores.
+      summary: Obtém os utilizadores.
       description: Obter user com token
       operationId: getUsers
       security:
       - bearerAuth: []
+      parameters:
+        - name: number
+          in: path
+          required: true
+          schema:
+            type: integer
       responses:
         '200':
           description: Lista de utilizadores
@@ -35,6 +41,8 @@ paths:
           description: Not found
         '500':
           description: Server error
+          
+  /users:        
     post:
       tags:
         - Users
@@ -156,16 +164,16 @@ paths:
           description: Court not found
         '500':
           description: Server error
-  /courts/{cid}/courts:
+  /courts:
     get:
       tags:
         - Courts
       summary: Obtém todos os courts de um clube.
       description: Obtém os campos associados a um clube
-      operationId: getCourtsByClub
+      operationId: getCourtsByClubId
       parameters:
         - name: cid
-          in: path
+          in: query
           required: true
           schema:
             type: integer
@@ -193,7 +201,6 @@ paths:
           description: Not found
         '500':
           description: Server error
-  /courts:
     post:
       tags:
         - Courts
@@ -221,14 +228,14 @@ paths:
         '500':
           description: Server error
           
-  /rentals/{rentalId}:
+  /rentals/{rid}:
     get:
       tags:
         - Rentals
       summary: Obtém os detalhes de um aluguer
       operationId: getRentalDetails
       parameters:
-        - name: rentalId
+        - name: rid
           in: path
           required: true
           schema:
@@ -242,6 +249,59 @@ paths:
                   $ref: '#/components/schemas/Rental'
         '404':
           description: Aluguer não encontrado
+          
+    put:
+      tags:
+        - Rentals
+      summary: Atualiza os detalhes de um aluguer
+      operationId: updateRental
+      parameters:
+        - name: rid
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Rental'
+      responses:
+        '200':
+          description: Aluguer atualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+        '400':
+          description: Bad Request
+        '404':
+          description: Aluguer não encontrado
+        '500':
+          description: Server error
+          
+    delete:
+      tags:
+        - Rentals
+      summary: Elimina um aluguer
+      operationId: deleteRental
+      parameters:
+        - name: rid
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Aluguer eliminado com sucesso
+        '400':
+          description: Bad Request
+        '404':
+          description: Aluguer não encontrado
+        '500':
+          description: Server error     
+                  
   /rentals:
     post:
       tags:
@@ -267,88 +327,7 @@ paths:
           description: Not found
         '500':
           description: Server error
-    get:
-      tags:
-        - Rentals
-      summary: Obtém todos os alugueres
-      operationId: getRentalsList
-      parameters:
-        - name: date
-          in: query
-          required: false
-          schema:
-            type: string
-            format: date-time
-        - name: cid
-          in: query
-          required: false
-          schema:
-            type: integer
-        - name: limit
-          in: query
-          required: false
-          schema:
-            type: integer
-        - name: skip
-          in: query
-          required: false
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: Lista de alugueres
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Rental'
-        '400':
-          description: Bad Request
-        '404':
-          description: Not found
-        '500':
-          description: Server error                  
-                  
-  /user/rentals:
-    get:
-      tags: 
-        - Rentals
-      summary: Obtém os alugueres de um utilizador
-      operationId: getUserRentals
-      parameters:
-        - name: uid
-          in: query
-          required: true
-          schema:
-            type: integer
-        - name: limit
-          in: query
-          required: false
-          schema:
-            type: integer
-        - name: skip
-          in: query
-          required: false
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: List of rentals by user
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Rental'
-        '400':
-          description: Bad Request
-        '404':
-          description: Not found
-        '500':
-          description: Server error
-
-  /available-hours:
+          
     get:
       tags:
         - Rentals
@@ -385,7 +364,95 @@ paths:
         '404':
           description: Not found
         '500':
-          description: Server error
+          description: Server error        
+          
+  /rentals/courts/{crid}/clubs/{cid}:        
+    get:
+      tags:
+        - Rentals
+      summary: Obtém todos os alugueres
+      operationId: getRentalsList
+      parameters:
+        - name: crid
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: cid
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: skip
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista de alugueres
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rental'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Server error                  
+                  
+  /users/{uid}:
+    get:
+      tags: 
+        - Rentals
+      summary: Obtém os alugueres de um utilizador
+      operationId: getUserRentals
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: skip
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List of rentals by user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rental'
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+        '500':
+          description: Server error        
+
 components:
   schemas:
     Court:
