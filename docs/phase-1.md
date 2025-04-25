@@ -129,6 +129,8 @@ The following classes were created to help with data access:
   - `getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int)`: Recupera uma lista de alugueres para um campo (`crid`) num clube (`cid`) numa data específica, aplicando paginação.  
   - `getUserRentals(uid: Int, limit: Int, skip: Int)`: Recupera a lista de alugueres de um user específico (`uid`), aplicando paginação.  
   - `getAvailableHours(cid: Int, crid: Int, date: String)`: Obtém a lista de horários disponíveis para aluguer de um campo (`crid`) num clube (`cid`) numa data específica.
+  - `deleteRental(rid: Int, token: String)`: Apaga um aluguer pelo seu identificador único (`rid`).
+  - `updateRental(rid: Int, newDate: String, newStart: Int, newEnd: Int, token: String)`: Atualiza os dados de um aluguer existente identificado por rid, atribuindo-lhe uma nova data (newDate) e novo intervalo horário (newStart a newEnd). Requer um token de autenticação para garantir que o utilizador tem permissão para realizar a operação.
 
 - **Classe 6: RentalsPostGres**  
   Esta classe fornece um armazenamento baseado em PostgreSQL para a gestão de alugueres.  
@@ -139,6 +141,8 @@ The following classes were created to help with data access:
   - `getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int)`: Recupera uma lista de alugueres de um campo (`crid`) num clube (`cid`) numa data específica, aplicando paginação.  
   - `getUserRentals(uid: Int, limit: Int, skip: Int)`: Recupera a lista de alugueres de um user específico (`uid`), aplicando paginação.  
   - `getAvailableHours(cid: Int, crid: Int, date: String)`: Obtém a lista de horários disponíveis para aluguer de um campo (`crid`) num clube (`cid`) numa data específica.
+  - `deleteRental (rid: Int, token: String)`: Remove um aluguer da base de dados identificado por rid, após verificar que o token do utilizador associado corresponde ao fornecido.
+  - `updateRental(rid: Int, newDate: String, newStart: Int, newEnd: Int, token: String)`: Atualiza um aluguer existente com uma nova data e intervalo horário.
 
 - **Classe 7: UsersMem**  
   Esta classe fornece um armazenamento em memória para a gestão de users.  
@@ -224,6 +228,74 @@ Some non-trivial SQL statements include:
 
   Retorna informações sobre os clubes e seus donos (owner).
   Aplica paginação usando LIMIT e OFFSET.
+
+- SQL Query 5: Apagar um aluguer se o token corresponder
+
+  Antes de apagar um aluguer, verifica se o token do utilizador autenticado corresponde ao dono da reserva, só depois faz DELETE.
+  ```sql
+  SELECT u.token
+  FROM rentals r
+  JOIN users u ON r.user_id = u.uid
+  WHERE r.rid = ?;
+  ```
+  
+  Explicação:
+
+  Esta verificação impede que um utilizador apague alugueres de outros.
+
+- SQL Query 6: Atualizar um aluguer garantindo disponibilidade e autorização
+
+  Verificar existência e permissões:
+  ```sql
+  SELECT r.court_id, u.token
+  FROM rentals r
+  JOIN users u ON r.user_id = u.uid
+  WHERE r.rid = ?;
+  ```
+  
+  Explicação:
+
+  Garante que o utilizador autenticado tem permissão para fazer alterações.
+
+  Verificar conflitos de horário:
+  ```sql
+  SELECT 1 FROM rentals
+  WHERE court_id = ? AND date = ?
+  AND (starttime < ? AND endtime > ?)
+  AND rid != ?;
+  ```
+  
+  Explicação:
+
+  Garante que não há sobreposição de horários com outros alugueres no mesmo campo (court_id). Exclui o próprio aluguer da verificação com rid != ?.
+
+  Atualizar o aluguer:
+  ```sql
+  UPDATE rentals
+  SET date = ?, starttime = ?, endtime = ?
+  WHERE rid = ?;
+  ```
+  
+  Explicação:
+
+  Atualiza a data e os horários do aluguer com o novo intervalo fornecido.
+
+  Reobter os detalhes completos do aluguer atualizado:
+  ```sql
+  SELECT r.rid, r.date, r.starttime, r.endtime,
+         u.uid, u.name AS user_name, u.email, u.token,
+         cr.crid, cr.name AS court_name,
+         c.cid, c.name AS clube_name
+  FROM rentals r
+  JOIN users u ON r.user_id = u.uid
+  JOIN courts cr ON r.court_id = cr.crid
+  JOIN clubs c ON cr.club = c.cid
+  WHERE r.rid = ?;
+  ```
+  
+  Explicação:
+
+  Depois de atualizar, recupera os dados completos do aluguer, incluindo as informações do utilizador, campo e clube associados, para devolver ao cliente a versão atualizada.
 
 ### Error Handling/Processing
 Errors are handled in the following way:
