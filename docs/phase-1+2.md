@@ -304,6 +304,122 @@ Errors are handled in the following way:
 - Unauthorized Access (401 Unauthorized) Ocorre quando a criação de um clube é feita sem um token de autenticação válido. Handling: A validação falha dentro de ClubsServices.sCreateClubs() e uma resposta 401 Unauthorized pode ser retornada.
 - Internal Server Error (500 Internal Server Error) Erros inesperados que não são capturados pelos handlers específicos. Handling: Qualquer exceção inesperada é capturada no bloco catch e retorna 500 Internal Server Error com uma mensagem genérica.
 
+# Organização das Views
+
+Cada um dos ficheiros trata da visualização (views) de um tipo de entidade diferente no sistema de gestão de clubes de padel.
+
+## Resumo geral
+
+| Ficheiro       | Funções Principais                     | O que fazem                          | Elementos Relacionados           |
+|----------------|-----------------------------------------|--------------------------------------|----------------------------------|
+| `clubViews.js` | `viewClubs`, `viewClubById`             | Lista clubes, mostra detalhes de um clube | Clubes (`clubs`) e Donos (`users`) |
+| `courtViews.js`| `viewClubCourts`, `viewCourtDetails`    | Lista campos, mostra detalhes de um campo | Campos (`courts`) e Clubes (`clubs`) |
+| `rentalViews.js`| `viewCourtRentals`, `viewRentalDetails`, `viewUserRentals` | Lista alugueres, mostra detalhes de aluguer | Alugueres (`rentals`), Campos (`courts`), Utilizadores (`users`) |
+| `homeViews.js` | `viewHome`                             | Mostra a página inicial             | Página inicial apenas            |
+| `errorViews.js`| `viewError`                            | Mostra uma mensagem de erro          | Página de erro                   |
+
+---
+
+# Explicação detalhada de cada ficheiro
+
+## 1. `clubViews.js`
+
+### `viewClubs(clubs, mainContent)`
+- Lista todos os clubes recebidos.
+- Cada clube é um link que leva para os detalhes desse clube (`#clubs/{cid}`).
+- Botões "Next" e "Previous" mudam a lista com base na paginação (`clubsData.state.skip`).
+
+### `viewClubById(club, mainContent)`
+- Mostra detalhes de um clube:
+  - ID do clube
+  - Dono do clube (com link para o utilizador)
+  - Botão para ver os campos (View Courts) do clube
+  - Botão para voltar à lista de clubes
+
+**Conexões importantes:**
+- Liga clubes a utilizadores (proprietário).
+- Liga clubes aos seus campos.
+
+---
+
+## 2. `courtViews.js`
+
+### `viewClubCourts(courts, mainContent)`
+- Lista todos os campos de um clube.
+- Cada campo é um link para os detalhes desse campo.
+
+### `viewCourtDetails(court, mainContent)`
+- Mostra detalhes de um campo:
+  - ID do campo
+  - Nome
+  - Link para o clube a que pertence
+  - Botão para ver alugueres desse campo
+
+**Conexões importantes:**
+- Liga campos ao clube a que pertencem.
+- Liga campos aos seus alugueres.
+
+---
+
+## 3. `rentalViews.js`
+
+### `viewCourtRentals(rentals, mainContent)`
+- Lista todos os alugueres de um certo campo.
+
+### `viewRentalDetails(rental, mainContent)`
+- Mostra detalhes de um aluguer:
+  - Utilizador
+  - Campo
+  - Data, hora de início e fim
+
+### `viewUserRentals(rentals, mainContent)`
+- Lista todos os alugueres de um certo utilizador.
+
+**Conexões importantes:**
+- Liga alugueres a utilizadores e campos.
+- Liga alugueres aos clubes via campos.
+
+---
+
+## 4. `homeViews.js`
+
+### `viewHome(mainContent)`
+- Mostra a página inicial:
+  - Título
+  - Logo
+  - Autores
+  - Versão do projeto
+
+**Conexões importantes:**
+- Não tem dependências — é estática.
+
+---
+
+## 5. `errorViews.js`
+
+### `viewError(mainContent, error)`
+- Mostra uma mensagem de erro com o `error.message`.
+
+**Conexões importantes:**
+- Usado por todos os outros views caso ocorra um erro a carregar dados.
+
+---
+
+# Como estão interligadas
+
+Clicando num clube, campo, etc, o sistema:
+
+1. Carrega a informação correspondente.
+2. Chama a view certa para desenhar.
+3. As views têm links (`<a>`) com `href` especiais como `#clubs/123`, `#courts/456`, etc.
+4. O router lê esses `href`.
+5. Chama os handlers corretos (ex: `clubsHandler`, `courtsHandler`).
+6. O handler vai buscar dados ao servidor/repositório.
+7. Chama a função da view correspondente.
+8. A view desenha no `mainContent`.
+9. Se houver erro → `viewError` é chamado.
+
+---
 
 ## Critical Evaluation
 
