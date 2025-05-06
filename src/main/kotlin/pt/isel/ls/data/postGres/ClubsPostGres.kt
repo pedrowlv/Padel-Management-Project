@@ -1,18 +1,16 @@
 package pt.isel.ls.data.postGres
 
+import pt.isel.ls.data.ClubsData
 import pt.isel.ls.domain.Club
 import pt.isel.ls.domain.Email
 import pt.isel.ls.domain.User
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.data.ClubsData
 import pt.isel.ls.http.models.PaginatedResult
 import javax.sql.DataSource
 
 class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
-
     override fun getClubById(cid: Int): Club {
-
         dataSource.connection.use {
             val stm =
                 it.prepareStatement(
@@ -44,7 +42,6 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
         name: String,
         token: String,
     ): Club {
-
         dataSource.connection.use {
             // User pelo token
             val userStm = it.prepareStatement("SELECT uid, name, email, token FROM users WHERE token = ?")
@@ -88,24 +85,26 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
         skip: Int,
     ): PaginatedResult<Club> {
         dataSource.connection.use { connection ->
-            val stm = connection.prepareStatement(
-                """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
+            val stm =
+                connection.prepareStatement(
+                    """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
                FROM clubs c
                JOIN users u ON c.owner = u.uid
-               LIMIT ? OFFSET ?"""
-            )
+               LIMIT ? OFFSET ?""",
+                )
             stm.setInt(1, limit)
             stm.setInt(2, skip)
             val rs = stm.executeQuery()
 
             val clubs = mutableListOf<Club>()
             while (rs.next()) {
-                val user = User(
-                    rs.getInt("uid"),
-                    rs.getString("user_name"),
-                    Email(rs.getString("email")),
-                    rs.getString("token")
-                )
+                val user =
+                    User(
+                        rs.getInt("uid"),
+                        rs.getString("user_name"),
+                        Email(rs.getString("email")),
+                        rs.getString("token"),
+                    )
                 clubs.add(Club(rs.getInt("cid"), rs.getString("name"), user))
             }
 

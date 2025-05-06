@@ -1,8 +1,8 @@
 package pt.isel.ls.data.mem
 
+import pt.isel.ls.data.CourtsData
 import pt.isel.ls.domain.Court
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.data.CourtsData
 import pt.isel.ls.http.models.CourtInput
 import pt.isel.ls.http.models.PaginatedResult
 import pt.isel.ls.http.models.paginateWithInfo

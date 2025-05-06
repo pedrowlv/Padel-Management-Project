@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.isel.ls.webApiTests.ClubsTestsMem" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-05-06T23:11:35" hostname="WLV" time="0.111">
+  <properties/>
+  <testcase name="get all clubs" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.1"/>
+  <testcase name="get a club by id" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.003"/>
+  <testcase name="cannot create club" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.003"/>
+  <testcase name="cannot get club" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.002"/>
+  <testcase name="Club created" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.001"/>
+  <system-out><![CDATA[[Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=423a4a41-ff8d-4aab-aef7-9d4b665b98ed)), Club(cid=2, name=batetres, owner=User(uid=2, name=somosDois, email=Email(email=firsttest@gmail.com), token=1ffcd680-6a49-468e-88c9-6432283fd901))]
+{"cid":5,"name":"testeeeeee","owner":{"uid":1,"name":"Alice","token":"8a96586e-c389-4712-a854-8263fdd920f5"}}]]></system-out>
+  <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=GET, uri=/?skip=0, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/1, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/9, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
+]]></system-err>
+</testsuite>

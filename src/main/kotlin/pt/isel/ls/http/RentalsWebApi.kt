@@ -1,11 +1,5 @@
 package pt.isel.ls.http
 
-import pt.isel.ls.domain.Rental
-import pt.isel.ls.exceptions.InvalidDate
-import pt.isel.ls.exceptions.InvalidInput
-import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.server.logRequest
-import pt.isel.ls.services.RentalsServices
 import kotlinx.serialization.json.Json
 import org.http4k.core.Request
 import org.http4k.core.Response
@@ -13,11 +7,21 @@ import org.http4k.core.Status
 import org.http4k.core.Status.Companion.BAD_REQUEST
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.path
+import pt.isel.ls.domain.Rental
+import pt.isel.ls.exceptions.InvalidDate
+import pt.isel.ls.exceptions.InvalidInput
+import pt.isel.ls.exceptions.NotFound
+import pt.isel.ls.http.models.ClubOutput
+import pt.isel.ls.http.models.CourtOutput
+import pt.isel.ls.http.models.PaginatedResult
+import pt.isel.ls.http.models.RentalInput
+import pt.isel.ls.http.models.RentalOutput
 import pt.isel.ls.http.models.RentalUpdateInput
-import pt.isel.ls.http.models.*
+import pt.isel.ls.http.models.UserOutput
+import pt.isel.ls.server.logRequest
+import pt.isel.ls.services.RentalsServices
 
 class RentalsWebApi(private val services: RentalsServices) {
-
     private fun tryCatch(block: () -> Response): Response {
         return try {
             block()
@@ -61,15 +65,16 @@ class RentalsWebApi(private val services: RentalsServices) {
         return tryCatch {
             val limit = request.query("limit")?.toInt() ?: 2
             val skip = request.query("skip")?.toInt() ?: 0
-            val date = request.query("date")?: ""
+            val date = request.query("date") ?: ""
             val crid = request.path("crid")?.toInt()
             val cid = request.path("cid")?.toInt()
             val response = services.sGetRentalsList(date, crid, cid, limit, skip)
-            val output = PaginatedResult(
-                response.list.map { rentalOutput(it) },
-                response.next,
-                response.previous,
-            )
+            val output =
+                PaginatedResult(
+                    response.list.map { rentalOutput(it) },
+                    response.next,
+                    response.previous,
+                )
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
@@ -83,11 +88,12 @@ class RentalsWebApi(private val services: RentalsServices) {
             val skip = request.query("skip")?.toInt() ?: 0
             val uid = request.path("uid")?.toInt()
             val response = services.sGetUserRentals(uid, limit, skip)
-            val output = PaginatedResult(
-                response.list.map { rentalOutput(it) },
-                response.next,
-                response.previous,
-            )
+            val output =
+                PaginatedResult(
+                    response.list.map { rentalOutput(it) },
+                    response.next,
+                    response.previous,
+                )
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
@@ -124,7 +130,14 @@ class RentalsWebApi(private val services: RentalsServices) {
             val rid = request.path("rid")?.toInt() ?: throw IllegalArgumentException("Invalid rental id")
             val body = request.bodyString()
             val updateInput = Json.decodeFromString<RentalUpdateInput>(body)
-            val updatedRental = services.sUpdateRental(rid, updateInput.newDate, updateInput.newStartTime, updateInput.newEndTime, request.header("Authorization").toString())
+            val updatedRental =
+                services.sUpdateRental(
+                    rid,
+                    updateInput.newDate,
+                    updateInput.newStartTime,
+                    updateInput.newEndTime,
+                    request.header("Authorization").toString(),
+                )
             val output = rentalOutput(updatedRental)
             Response(OK)
                 .header("Content-Type", "application/json")

@@ -1,10 +1,10 @@
 package pt.isel.ls.data.mem
 
+import pt.isel.ls.data.ClubsData
 import pt.isel.ls.domain.Club
 import pt.isel.ls.domain.Email
 import pt.isel.ls.domain.User
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.data.ClubsData
 import pt.isel.ls.http.models.PaginatedResult
 import pt.isel.ls.http.models.paginateWithInfo
 import kotlin.uuid.ExperimentalUuidApi
@@ -31,7 +31,7 @@ class ClubsMem : ClubsData {
 
     override fun getClubById(cid: Int): Club {
         val output = clubs.find { it.cid == cid }
-        if (output == null) throw NotFound("club not foundz")
+        if (output == null) throw NotFound("club not found")
         return output
     }
 

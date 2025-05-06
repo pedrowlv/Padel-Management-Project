@@ -1,13 +1,14 @@
 package pt.isel.ls.services
 
+import kotlinx.datetime.Clock
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
+import pt.isel.ls.data.RentalsData
 import pt.isel.ls.domain.Rental
 import pt.isel.ls.exceptions.InvalidInput
-import pt.isel.ls.data.RentalsData
-import pt.isel.ls.http.models.RentalInput
-import kotlinx.datetime.*
-import kotlinx.datetime.Clock
-import kotlinx.datetime.TimeZone
 import pt.isel.ls.http.models.PaginatedResult
+import pt.isel.ls.http.models.RentalInput
 
 class RentalsServices(private val mem: RentalsData) {
     fun sGetRentalDetails(rid: Int?): Rental {
@@ -35,8 +36,18 @@ class RentalsServices(private val mem: RentalsData) {
         return mem.createRental(input, token)
     }
 
-    fun sGetRentalsList(date: String, crid: Int?, cid: Int?, limit: Int, skip: Int): PaginatedResult<Rental> {
-        if(limit <= 0 || skip < 0 || crid == null ||crid <= 0 || cid == null ||cid <= 0) throw InvalidInput("Invalid input, please try again")
+    fun sGetRentalsList(
+        date: String,
+        crid: Int?,
+        cid: Int?,
+        limit: Int,
+        skip: Int,
+    ): PaginatedResult<Rental> {
+        if (limit <= 0 || skip < 0 || crid == null || crid <= 0 || cid == null || cid <= 0) {
+            throw InvalidInput(
+                "Invalid input, please try again",
+            )
+        }
         return mem.getRentalsList(date, crid, cid, limit, skip)
     }
 
@@ -58,12 +69,21 @@ class RentalsServices(private val mem: RentalsData) {
         return mem.getAvailableHours(cid, crid, date)
     }
 
-    fun sDeleteRental(rid: Int?, token: String): Boolean {
+    fun sDeleteRental(
+        rid: Int?,
+        token: String,
+    ): Boolean {
         if (rid == null || rid <= 0 || token.isEmpty()) throw InvalidInput("Invalid rental id or token")
         return mem.deleteRental(rid, token)
     }
 
-    fun sUpdateRental(rid: Int?, newDate: String, newStart: Int, newEnd: Int, token: String): Rental {
+    fun sUpdateRental(
+        rid: Int?,
+        newDate: String,
+        newStart: Int,
+        newEnd: Int,
+        token: String,
+    ): Rental {
         if (rid == null || rid <= 0) throw InvalidInput("Invalid rental id")
 
         if (newDate.isBlank() || !newDate.matches(Regex("""^\d{4}-\d{2}-\d{2}$"""))) {

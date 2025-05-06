@@ -1,6 +1,6 @@
 package pt.isel.ls.domain
 
-import java.util.*
+import java.util.Calendar
 
 data class Rental(val rid: Int, val date: Date, val duration: Duration, val user: User, val court: Court) {
     init {

@@ -1,18 +1,22 @@
 package pt.isel.ls.data.postGres
 
+import pt.isel.ls.data.RentalsData
+import pt.isel.ls.domain.Club
+import pt.isel.ls.domain.Court
+import pt.isel.ls.domain.Date
+import pt.isel.ls.domain.Duration
+import pt.isel.ls.domain.Email
+import pt.isel.ls.domain.Rental
+import pt.isel.ls.domain.User
 import pt.isel.ls.exceptions.InvalidDate
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.data.RentalsData
-import pt.isel.ls.http.models.RentalInput
-import pt.isel.ls.domain.*
 import pt.isel.ls.http.models.PaginatedResult
+import pt.isel.ls.http.models.RentalInput
 import java.sql.ResultSet
 import javax.sql.DataSource
 
 class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
-
-
     private fun user(rs: ResultSet): User {
         val user =
             User(
@@ -25,7 +29,6 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
     }
 
     override fun getRentalDetails(rid: Int): Rental {
-
         dataSource.connection.use {
             val stm =
                 it.prepareStatement(
@@ -80,7 +83,6 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         input: RentalInput,
         token: String,
     ): Rental {
-
         dataSource.connection.use {
             // Retrieve user by token
             val userStm = it.prepareStatement("SELECT uid, name, email FROM users WHERE token = ?")
@@ -134,11 +136,12 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 )
 
             // Check if the hours are available
-            val checkStm = it.prepareStatement(
-                """SELECT 1 FROM rentals
+            val checkStm =
+                it.prepareStatement(
+                    """SELECT 1 FROM rentals
                     WHERE court_id = ? AND date = ? AND
-                    NOT (endtime <= ? OR starttime >= ?)"""
-            )
+                    NOT (endtime <= ? OR starttime >= ?)""",
+                )
             checkStm.setInt(1, input.crid)
             checkStm.setString(2, input.date)
             checkStm.setInt(3, input.endTime)
@@ -183,21 +186,21 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         limit: Int,
         skip: Int,
     ): PaginatedResult<Rental> {
-
         dataSource.connection.use { connection ->
-            val query = """
-            SELECT r.rid, r.date, r.starttime, r.endtime,
-                   u.uid, u.name AS user_name, u.email, u.token,
-                   cr.crid, cr.name AS court_name,
-                   c.cid, c.name AS club_name
-            FROM rentals r
-            JOIN users u ON r.user_id = u.uid
-            JOIN courts cr ON r.court_id = cr.crid
-            JOIN clubs c ON cr.club = c.cid
-            WHERE c.cid = ? AND cr.crid = ?
-            ${if (date.isNotEmpty()) "AND r.date = ?" else ""}
-            LIMIT ? OFFSET ?
-        """.trimIndent()
+            val query =
+                """
+                SELECT r.rid, r.date, r.starttime, r.endtime,
+                       u.uid, u.name AS user_name, u.email, u.token,
+                       cr.crid, cr.name AS court_name,
+                       c.cid, c.name AS club_name
+                FROM rentals r
+                JOIN users u ON r.user_id = u.uid
+                JOIN courts cr ON r.court_id = cr.crid
+                JOIN clubs c ON cr.club = c.cid
+                WHERE c.cid = ? AND cr.crid = ?
+                ${if (date.isNotEmpty()) "AND r.date = ?" else ""}
+                LIMIT ? OFFSET ?
+                """.trimIndent()
 
             val stmt = connection.prepareStatement(query)
             stmt.setInt(1, cid)
@@ -225,17 +228,18 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                         Date(rs.getString("date")),
                         Duration(Pair(rs.getInt("starttime"), rs.getInt("endtime"))),
                         user,
-                        court
-                    )
+                        court,
+                    ),
                 )
             }
 
-            val countStmt = connection.prepareStatement(
-                """SELECT COUNT(*) FROM rentals r
+            val countStmt =
+                connection.prepareStatement(
+                    """SELECT COUNT(*) FROM rentals r
                JOIN courts cr ON r.court_id = cr.crid
                JOIN clubs c ON cr.club = c.cid
-               WHERE c.cid = ? AND cr.crid = ? ${if (date.isNotEmpty()) "AND r.date = ?" else ""}"""
-            )
+               WHERE c.cid = ? AND cr.crid = ? ${if (date.isNotEmpty()) "AND r.date = ?" else ""}""",
+                )
             countStmt.setInt(1, cid)
             countStmt.setInt(2, crid)
             if (date.isNotEmpty()) countStmt.setString(3, date)
@@ -255,20 +259,20 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         limit: Int,
         skip: Int,
     ): PaginatedResult<Rental> {
-
         dataSource.connection.use { connection ->
-            val query = """
-            SELECT r.rid, r.date, r.starttime, r.endtime,
-                   u.uid, u.name AS user_name, u.email, u.token,
-                   cr.crid, cr.name AS court_name,
-                   c.cid, c.name AS club_name
-            FROM rentals r
-            JOIN users u ON r.user_id = u.uid
-            JOIN courts cr ON r.court_id = cr.crid
-            JOIN clubs c ON cr.club = c.cid
-            WHERE u.uid = ?
-            LIMIT ? OFFSET ?
-        """.trimIndent()
+            val query =
+                """
+                SELECT r.rid, r.date, r.starttime, r.endtime,
+                       u.uid, u.name AS user_name, u.email, u.token,
+                       cr.crid, cr.name AS court_name,
+                       c.cid, c.name AS club_name
+                FROM rentals r
+                JOIN users u ON r.user_id = u.uid
+                JOIN courts cr ON r.court_id = cr.crid
+                JOIN clubs c ON cr.club = c.cid
+                WHERE u.uid = ?
+                LIMIT ? OFFSET ?
+                """.trimIndent()
 
             val stmt = connection.prepareStatement(query)
             stmt.setInt(1, uid)
@@ -288,15 +292,16 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                         Date(rs.getString("date")),
                         Duration(Pair(rs.getInt("starttime"), rs.getInt("endtime"))),
                         user,
-                        court
-                    )
+                        court,
+                    ),
                 )
             }
 
-            val countStmt = connection.prepareStatement(
-                """SELECT COUNT(*) FROM rentals r
-               WHERE r.user_id = ?"""
-            )
+            val countStmt =
+                connection.prepareStatement(
+                    """SELECT COUNT(*) FROM rentals r
+               WHERE r.user_id = ?""",
+                )
             countStmt.setInt(1, uid)
             val countRs = countStmt.executeQuery()
             countRs.next()
@@ -314,7 +319,6 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         crid: Int,
         date: String,
     ): List<Int> {
-
         dataSource.connection.use {
             val query =
                 """
@@ -343,17 +347,21 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         }
     }
 
-    override fun deleteRental(rid: Int, token: String): Boolean {
+    override fun deleteRental(
+        rid: Int,
+        token: String,
+    ): Boolean {
         dataSource.connection.use { conn ->
             try {
                 conn.autoCommit = false
 
-                val selectStm = conn.prepareStatement(
-                    """SELECT u.token
+                val selectStm =
+                    conn.prepareStatement(
+                        """SELECT u.token
                    FROM rentals r
                    JOIN users u ON r.user_id = u.uid
-                   WHERE r.rid = ?"""
-                )
+                   WHERE r.rid = ?""",
+                    )
                 selectStm.setInt(1, rid)
                 val rs = selectStm.executeQuery()
 
@@ -384,17 +392,24 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         }
     }
 
-    override fun updateRental(rid: Int, newDate: String, newStart: Int, newEnd: Int, token: String): Rental {
+    override fun updateRental(
+        rid: Int,
+        newDate: String,
+        newStart: Int,
+        newEnd: Int,
+        token: String,
+    ): Rental {
         dataSource.connection.use { conn ->
             try {
                 conn.autoCommit = false
 
-                val selectStmt = conn.prepareStatement(
-                    """SELECT r.court_id, u.token
+                val selectStmt =
+                    conn.prepareStatement(
+                        """SELECT r.court_id, u.token
                    FROM rentals r
                    JOIN users u ON r.user_id = u.uid
-                   WHERE r.rid = ?"""
-                )
+                   WHERE r.rid = ?""",
+                    )
                 selectStmt.setInt(1, rid)
                 val rs = selectStmt.executeQuery()
 
@@ -407,11 +422,12 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     throw InvalidInput("User does not have permission to update this rental")
                 }
 
-                val checkStmt = conn.prepareStatement(
-                    """SELECT 1 FROM rentals
+                val checkStmt =
+                    conn.prepareStatement(
+                        """SELECT 1 FROM rentals
                    WHERE court_id = ? AND date = ? AND
-                   (starttime < ? AND endtime > ?) AND rid != ?"""
-                )
+                   (starttime < ? AND endtime > ?) AND rid != ?""",
+                    )
                 checkStmt.setInt(1, courtId)
                 checkStmt.setString(2, newDate)
                 checkStmt.setInt(3, newEnd)
@@ -423,9 +439,10 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     throw InvalidDate("The new time slot [$newStart-$newEnd] on $newDate is not available for this court.")
                 }
 
-                val updateStmt = conn.prepareStatement(
-                    "UPDATE rentals SET date = ?, starttime = ?, endtime = ? WHERE rid = ?"
-                )
+                val updateStmt =
+                    conn.prepareStatement(
+                        "UPDATE rentals SET date = ?, starttime = ?, endtime = ? WHERE rid = ?",
+                    )
                 updateStmt.setString(1, newDate)
                 updateStmt.setInt(2, newStart)
                 updateStmt.setInt(3, newEnd)
@@ -436,8 +453,9 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 }
 
                 // Recupera os dados completos do aluguel atualizado
-                val detailsStmt = conn.prepareStatement(
-                    """SELECT r.rid, r.date, r.starttime, r.endtime,
+                val detailsStmt =
+                    conn.prepareStatement(
+                        """SELECT r.rid, r.date, r.starttime, r.endtime,
                           u.uid, u.name AS user_name, u.email, u.token,
                           cr.crid, cr.name AS court_name,
                           c.cid, c.name AS club_name
@@ -445,36 +463,40 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                    JOIN users u ON r.user_id = u.uid
                    JOIN courts cr ON r.court_id = cr.crid
                    JOIN clubs c ON cr.club = c.cid
-                   WHERE r.rid = ?"""
-                )
+                   WHERE r.rid = ?""",
+                    )
                 detailsStmt.setInt(1, rid)
                 val detailsRs = detailsStmt.executeQuery()
 
                 if (!detailsRs.next()) throw NotFound("Rental details not found after update")
 
-                val user = User(
-                    detailsRs.getInt("uid"),
-                    detailsRs.getString("user_name"),
-                    Email(detailsRs.getString("email")),
-                    detailsRs.getString("token")
-                )
-                val club = Club(
-                    detailsRs.getInt("cid"),
-                    detailsRs.getString("club_name"),
-                    user
-                )
-                val court = Court(
-                    detailsRs.getInt("crid"),
-                    detailsRs.getString("court_name"),
-                    club
-                )
-                val updatedRental = Rental(
-                    detailsRs.getInt("rid"),
-                    Date(detailsRs.getString("date")),
-                    Duration(Pair(detailsRs.getInt("starttime"), detailsRs.getInt("endtime"))),
-                    user,
-                    court
-                )
+                val user =
+                    User(
+                        detailsRs.getInt("uid"),
+                        detailsRs.getString("user_name"),
+                        Email(detailsRs.getString("email")),
+                        detailsRs.getString("token"),
+                    )
+                val club =
+                    Club(
+                        detailsRs.getInt("cid"),
+                        detailsRs.getString("club_name"),
+                        user,
+                    )
+                val court =
+                    Court(
+                        detailsRs.getInt("crid"),
+                        detailsRs.getString("court_name"),
+                        club,
+                    )
+                val updatedRental =
+                    Rental(
+                        detailsRs.getInt("rid"),
+                        Date(detailsRs.getString("date")),
+                        Duration(Pair(detailsRs.getInt("starttime"), detailsRs.getInt("endtime"))),
+                        user,
+                        court,
+                    )
 
                 conn.commit()
                 return updatedRental

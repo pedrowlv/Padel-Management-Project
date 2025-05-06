@@ -1,12 +1,12 @@
 package pt.isel.ls.data.mem
 
+import pt.isel.ls.data.RentalsData
 import pt.isel.ls.domain.Date
 import pt.isel.ls.domain.Duration
 import pt.isel.ls.domain.Rental
 import pt.isel.ls.exceptions.InvalidDate
-import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.data.RentalsData
 import pt.isel.ls.exceptions.InvalidInput
+import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.http.models.PaginatedResult
 import pt.isel.ls.http.models.RentalInput
 import pt.isel.ls.http.models.paginateWithInfo
@@ -16,7 +16,7 @@ class RentalsMem : RentalsData {
     private val clubs = ClubsMem().clubs
     private val courts = CourtsMem().courts
 
-    private val rentals = mutableListOf(Rental(1, Date("2025-11-11"), Duration(Pair(15, 20)), users[0], courts[0]))
+    val rentals = mutableListOf(Rental(1, Date("2025-11-11"), Duration(Pair(15, 20)), users[0], courts[0]))
 
     private fun isCourtAvailable(
         crid: Int,
@@ -68,7 +68,10 @@ class RentalsMem : RentalsData {
         skip: Int,
     ): PaginatedResult<Rental> {
         val returnRentals =
-            rentals.filter { it.date.date == date }.filter { it.court.crid == crid }.filter { it.court.club.cid == cid }
+            rentals.filter { it.court.crid == crid }.filter { it.court.club.cid == cid }
+        if (date != "") {
+            returnRentals.filter { it.date.date == date }
+        }
         return returnRentals.paginateWithInfo(limit, skip)
     }
 
@@ -108,7 +111,8 @@ class RentalsMem : RentalsData {
     }
 
     override fun deleteRental(
-        rid: Int, token: String
+        rid: Int,
+        token: String,
     ): Boolean {
         val rental = rentals.find { it.rid == rid } ?: throw NotFound("Rental not found")
         if (rental.user.token != token) throw InvalidInput("User does not have permission to delete this rental")
@@ -116,7 +120,13 @@ class RentalsMem : RentalsData {
         return true
     }
 
-    override fun updateRental(rid: Int, newDate: String, newStart: Int, newEnd: Int, token: String): Rental {
+    override fun updateRental(
+        rid: Int,
+        newDate: String,
+        newStart: Int,
+        newEnd: Int,
+        token: String,
+    ): Rental {
         val rental = rentals.find { it.rid == rid } ?: throw NotFound("Rental not found")
         if (rental.user.token != token) throw InvalidInput("User does not have permission to update this rental")
 
@@ -128,10 +138,11 @@ class RentalsMem : RentalsData {
             throw InvalidDate("The new time slot [$newStart-$newEnd] on $newDate is not available for this court")
         }
 
-        val updatedRental = rental.copy(
-            date = Date(newDate),
-            duration = Duration(Pair(newStart, newEnd))
-        )
+        val updatedRental =
+            rental.copy(
+                date = Date(newDate),
+                duration = Duration(Pair(newStart, newEnd)),
+            )
 
         rentals[rentals.indexOf(rental)] = updatedRental
         return updatedRental

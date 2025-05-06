@@ -1,9 +1,9 @@
 package pt.isel.ls.data.mem
 
-import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.UsersData
 import pt.isel.ls.domain.Email
 import pt.isel.ls.domain.User
+import pt.isel.ls.exceptions.NotFound
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 

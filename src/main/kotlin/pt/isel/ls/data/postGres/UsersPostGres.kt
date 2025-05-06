@@ -1,20 +1,16 @@
 package pt.isel.ls.data.postGres
 
+import pt.isel.ls.data.UsersData
 import pt.isel.ls.domain.Email
 import pt.isel.ls.domain.User
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.data.UsersData
-import org.postgresql.ds.PGSimpleDataSource
-import java.sql.Connection
 import javax.sql.DataSource
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class UsersPostGres(private val dataSource: DataSource) : UsersData {
-
     override fun getUsers(uid: Int): User {
-
         dataSource.connection.use {
             val stm = it.prepareStatement("SELECT * FROM users WHERE uid = ?")
             stm.setInt(1, uid)
@@ -32,7 +28,6 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
         name: String,
         email: Email,
     ): User {
-
         val nextUid = Uuid.random().toString()
 
         dataSource.connection.use {

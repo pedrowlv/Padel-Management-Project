@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.isel.ls.webApiTests.CourtsTestsMem" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-05-06T23:11:35" hostname="WLV" time="0.019">
+  <properties/>
+  <testcase name="cannot create court" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.006"/>
+  <testcase name="get courts by club id" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.006"/>
+  <testcase name="cannot get court" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.003"/>
+  <testcase name="Court created" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.002"/>
+  <testcase name="get a court by id" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.002"/>
+  <system-out><![CDATA[[Court(crid=1, name=FrFrOng, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=b55d08e2-31d7-4272-8118-62f6bd5e7818))), Court(crid=2, name=Badminton, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=b55d08e2-31d7-4272-8118-62f6bd5e7818)))]
+{"crid":3,"name":"testeeeeee","club":{"cid":1,"name":"PadleUnited","owner":{"uid":1,"name":"Alice","token":"cb6d3e51-e9c5-4f45-bd9f-5f857a77d7b8"}}}]]></system-out>
+  <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/?cid=1&limit=2&skip=0, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/9, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/1, content-type=null accept=null
+]]></system-err>
+</testsuite>

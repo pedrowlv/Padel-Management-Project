@@ -1,20 +1,19 @@
 package pt.isel.ls.http
 
-import pt.isel.ls.exceptions.InvalidInput
-import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.http.models.UserInput
-import pt.isel.ls.http.models.UserOutput
-import pt.isel.ls.server.logRequest
-import pt.isel.ls.services.UsersServices
 import kotlinx.serialization.json.Json
 import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.path
+import pt.isel.ls.exceptions.InvalidInput
+import pt.isel.ls.exceptions.NotFound
+import pt.isel.ls.http.models.UserInput
+import pt.isel.ls.http.models.UserOutput
+import pt.isel.ls.server.logRequest
+import pt.isel.ls.services.UsersServices
 
 class UsersWebApi(private val services: UsersServices) {
-
     private fun tryCatch(block: () -> Response): Response {
         return try {
             block()
@@ -49,5 +48,4 @@ class UsersWebApi(private val services: UsersServices) {
                 .body(Json.encodeToString(UserOutput(output.uid, output.name, output.token)))
         }
     }
-
 }

@@ -6,5 +6,5 @@ import kotlinx.serialization.Serializable
 class RentalUpdateInput(
     val newDate: String,
     val newStartTime: Int,
-    val newEndTime: Int
+    val newEndTime: Int,
 )

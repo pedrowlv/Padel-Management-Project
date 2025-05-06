@@ -1,13 +1,9 @@
 package pt.isel.ls.server
 
-import org.http4k.core.Method.PUT
 import org.http4k.core.Method.DELETE
-import pt.isel.ls.services.ClubsServices
-import pt.isel.ls.services.CourtsServices
-import pt.isel.ls.services.RentalsServices
-import pt.isel.ls.services.UsersServices
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
+import org.http4k.core.Method.PUT
 import org.http4k.core.Request
 import org.http4k.routing.ResourceLoader
 import org.http4k.routing.bind
@@ -17,10 +13,6 @@ import org.http4k.server.Jetty
 import org.http4k.server.asServer
 import org.postgresql.ds.PGSimpleDataSource
 import org.slf4j.LoggerFactory
-import pt.isel.ls.data.mem.ClubsMem
-import pt.isel.ls.data.mem.CourtsMem
-import pt.isel.ls.data.mem.RentalsMem
-import pt.isel.ls.data.mem.UsersMem
 import pt.isel.ls.data.postGres.ClubsPostGres
 import pt.isel.ls.data.postGres.CourtsPostGres
 import pt.isel.ls.data.postGres.RentalsPostGres
@@ -29,6 +21,10 @@ import pt.isel.ls.http.ClubsWebApi
 import pt.isel.ls.http.CourtsWebApi
 import pt.isel.ls.http.RentalsWebApi
 import pt.isel.ls.http.UsersWebApi
+import pt.isel.ls.services.ClubsServices
+import pt.isel.ls.services.CourtsServices
+import pt.isel.ls.services.RentalsServices
+import pt.isel.ls.services.UsersServices
 import javax.sql.DataSource
 
 private val logger = LoggerFactory.getLogger("PadleServer")
@@ -44,16 +40,15 @@ fun logRequest(request: Request) {
 }
 
 fun main() {
+    val dataSource: DataSource = PGSimpleDataSource().apply { setURL(System.getenv("JDBC_DATABASE_URL")) }
 
-    val dataSource: DataSource = PGSimpleDataSource().apply {setURL(System.getenv("JDBC_DATABASE_URL"))}
-
-    //val users = UsersWebApi(UsersServices(UsersMem()))
+    // val users = UsersWebApi(UsersServices(UsersMem()))
     val users = UsersWebApi(UsersServices(UsersPostGres(dataSource)))
-    //val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
+    // val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
     val clubs = ClubsWebApi(ClubsServices(ClubsPostGres(dataSource)))
-    //val courts = CourtsWebApi(CourtsServices(CourtsMem()))
+    // val courts = CourtsWebApi(CourtsServices(CourtsMem()))
     val courts = CourtsWebApi(CourtsServices(CourtsPostGres(dataSource)))
-    //val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
+    // val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
     val rentals = RentalsWebApi(RentalsServices(RentalsPostGres(dataSource)))
 
     val userRoutes =

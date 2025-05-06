@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.isel.ls.webApiTests.RentalsMemTests" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-05-06T23:11:35" hostname="WLV" time="0.067">
+  <properties/>
+  <testcase name="Rental created" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.046"/>
+  <testcase name="get available hours" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.003"/>
+  <testcase name="cannot create rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.002"/>
+  <testcase name="get a rental by id" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.004"/>
+  <testcase name="get Rentals by user" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.006"/>
+  <testcase name="cannot get rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.002"/>
+  <testcase name="get Rentals by cid and crid" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.004"/>
+  <system-out><![CDATA[[Rental(rid=1, date=Date(date=2025-11-11), duration=pt.isel.ls.domain.Duration@5d066c7d, user=User(uid=1, name=Alice, email=Email(email=aliceForTest@gmail.com), token=8a96586e-c389-4712-a854-8263fdd920f5), court=Court(crid=1, name=FrFrOng, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=86cf8759-bae2-47e4-afaf-8dd3728ed86d))))]
+[Rental(rid=1, date=Date(date=2025-11-11), duration=pt.isel.ls.domain.Duration@38089a5a, user=User(uid=1, name=Alice, email=Email(email=aliceForTest@gmail.com), token=8a96586e-c389-4712-a854-8263fdd920f5), court=Court(crid=1, name=FrFrOng, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=aa4fb6e9-0ea6-4aaa-ac53-a973f4a24123))))]
+]]></system-out>
+  <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/?cid=1&crid=1&date=2025-11-11, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/1, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/users/1?limit=2&skip=0, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/9, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/courts/1/clubs/1?limit=3&skip=0&date=&limit=2&skip=0, content-type=null accept=null
+]]></system-err>
+</testsuite>

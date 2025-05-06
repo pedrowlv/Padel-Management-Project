@@ -1,6 +1,10 @@
 package pt.isel.ls
 
-import pt.isel.ls.domain.*
+import pt.isel.ls.domain.Club
+import pt.isel.ls.domain.Court
+import pt.isel.ls.domain.Date
+import pt.isel.ls.domain.Duration
+import pt.isel.ls.domain.Rental
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -22,7 +26,7 @@ class RentalTests {
         val courtName = "Court 1"
         val court = Court(crid, courtName, club)
 
-        val rentalDate = Date("14-03-2026") // Rental date
+        val rentalDate = Date("2026-12-12") // Rental date
         val duration = Duration(Pair(15, 20)) // Duration in hours
 
         // Act
@@ -50,7 +54,7 @@ class RentalTests {
         val courtName = "Court 1"
         val court = Court(crid, courtName, club)
 
-        val rentalDate = Date("20-05-2025") // Current date for the rental
+        val rentalDate = Date("2025-12-12") // Current date for the rental
 
         // Act & Assert
         val exception =
@@ -77,7 +81,7 @@ class RentalTests {
         // Act & Assert
         val exception =
             assertFailsWith<IllegalArgumentException> {
-                Rental(200, Date("30-02-2000"), Duration(Pair(12, 14)), user, court) // Invalid date
+                Rental(200, Date("2000-02-30"), Duration(Pair(12, 14)), user, court) // Invalid date
             }
 
         assertEquals("Invalid day for month 2", exception.message)
@@ -106,9 +110,7 @@ class RentalTests {
 
         assertEquals("Rental must have a user", exception.message)
     }
-*/
 
-/*
     @Test
     fun `Rental must have a court`() {
         // Arrange

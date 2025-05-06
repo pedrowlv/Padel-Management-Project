@@ -1,8 +1,8 @@
 package pt.isel.ls.services
 
+import pt.isel.ls.data.CourtsData
 import pt.isel.ls.domain.Court
 import pt.isel.ls.exceptions.InvalidInput
-import pt.isel.ls.data.CourtsData
 import pt.isel.ls.http.models.CourtInput
 import pt.isel.ls.http.models.PaginatedResult
 
@@ -29,7 +29,7 @@ class CourtsServices(private val mem: CourtsData) {
         input: CourtInput,
         token: String?,
     ): Court {
-        if (input.name.isEmpty() || input.cid <= 0 || token.isNullOrEmpty()) throw InvalidInput("Invalid cid")
+        if (input.name.isEmpty() || input.cid <= 0 || token.isNullOrEmpty()) throw InvalidInput("Invalid Input")
         return mem.createCourt(input, token)
     }
 }
