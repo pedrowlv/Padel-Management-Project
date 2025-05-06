@@ -5,6 +5,8 @@ import pt.isel.ls.domain.Email
 import pt.isel.ls.domain.User
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.ClubsData
+import pt.isel.ls.http.models.PaginatedResult
+import pt.isel.ls.http.models.paginateWithInfo
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -15,15 +17,16 @@ class ClubsMem : ClubsData {
     val clubs =
         mutableListOf(
             Club(1, "PadleUnited", User(1, "Alice", Email("alicetest@gmail.com"), Uuid.random().toString())),
-            Club(2, "bateBola", User(2, "Gongas", Email("gongastest@gmail.com"), Uuid.random().toString())),
+            Club(2, "batetres", User(2, "somosDois", Email("firsttest@gmail.com"), Uuid.random().toString())),
+            Club(3, "batedois", User(2, "adeus", Email("secondteste@gmail.com"), Uuid.random().toString())),
+            Club(4, "bateum", User(2, "ola", Email("thirdtest@gmail.com"), Uuid.random().toString())),
         )
 
     override fun getClubs(
         limit: Int,
         skip: Int,
-    ): List<Club> {
-        val returnClubs = clubs.drop(skip).take(limit)
-        return returnClubs
+    ): PaginatedResult<Club> {
+        return clubs.paginateWithInfo(limit, skip)
     }
 
     override fun getClubById(cid: Int): Club {

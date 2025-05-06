@@ -13,7 +13,7 @@ import org.http4k.core.Status
 import org.http4k.core.Status.Companion.BAD_REQUEST
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.path
-import pt.isel.ls.http.Models.RentalUpdateInput
+import pt.isel.ls.http.models.RentalUpdateInput
 import pt.isel.ls.http.models.*
 
 class RentalsWebApi(private val services: RentalsServices) {
@@ -65,9 +65,14 @@ class RentalsWebApi(private val services: RentalsServices) {
             val crid = request.path("crid")?.toInt()
             val cid = request.path("cid")?.toInt()
             val response = services.sGetRentalsList(date, crid, cid, limit, skip)
+            val output = PaginatedResult(
+                response.list.map { rentalOutput(it) },
+                response.next,
+                response.previous,
+            )
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body(Json.encodeToString(response.map { rentalOutput(it) }))
+                .body(Json.encodeToString(output))
         }
     }
 
@@ -78,9 +83,14 @@ class RentalsWebApi(private val services: RentalsServices) {
             val skip = request.query("skip")?.toInt() ?: 0
             val uid = request.path("uid")?.toInt()
             val response = services.sGetUserRentals(uid, limit, skip)
+            val output = PaginatedResult(
+                response.list.map { rentalOutput(it) },
+                response.next,
+                response.previous,
+            )
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body(Json.encodeToString(response.map { rentalOutput(it) }))
+                .body(Json.encodeToString(output))
         }
     }
 

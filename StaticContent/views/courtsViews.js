@@ -1,22 +1,55 @@
-import { h1, ul, li, div, a } from "../html/DLS.js";
+import { h1, ul, li, div, a, button } from "../html/DLS.js";
+import { courtsData } from "../data/courtsData.js";
+import { limit } from "../utils/config.js";
+import { courtsHandler } from "../handlers/courtsHandler.js";
 
-function viewClubCourts(courts, mainContent) {
-    const courtElements = courts.map(court => {
-        const courtLink = a({className: 'btn btn-link'}, court.crid);
-        courtLink.href = `#courts/${court.crid}`;
-        return li(
-            {className: 'list-group-item d-flex justify-content-between align-items-center'},
-            div({}, 'Court ID: ', courtLink),
-            div({}, `Name: ${court.name}`)
+function viewClubCourts(courts, mainContent, cid) {
+    if (courts.list.length > 0) {
+        const courtElements = courts.list.map(court => {
+            const courtLink = a({className: 'btn btn-link'}, court.crid);
+            courtLink.href = `#courts/${court.crid}`;
+            return li(
+                {className: 'list-group-item d-flex justify-content-between align-items-center'},
+                div({}, 'Court ID: ', courtLink),
+                div({}, `Name: ${court.name}`)
+            );
+        });
+
+        const next = button({className: 'btn btn-primary mt-3'}, "Next");
+        next.addEventListener('click', () => {
+            if (courts.next) {
+                courtsData.state.skip += limit;
+                courtsHandler.getClubCourts(mainContent, {cid});
+            }
+        });
+
+        const previous = button({className: 'btn btn-primary mt-3'}, "Previous");
+        previous.addEventListener('click', () => {
+            if (courts.previous) {
+                courtsData.state.skip -= limit;
+                courtsHandler.getClubCourts(mainContent, {cid});
+            }
+        });
+
+        const backToClubDetails = a({className: 'btn btn-secondary mt-3'}, "Back to Club Details");
+        backToClubDetails.href = `#clubs/${cid}`;
+
+        const courtsContainer = div(
+            {className: 'container mt-4'},
+            h1({className: 'mb-3'}, "Courts"),
+            ul({className: 'list-group'}, ...courtElements),
+            previous,
+            next,
+            backToClubDetails
         );
-    });
-
-    const courtsContainer = div(
-        {className: 'container mt-4'},
-        h1({className: 'mb-3'}, "Courts"),
-        ul({className: 'list-group'}, ...courtElements)
-    );
-    mainContent.replaceChildren(courtsContainer);
+        mainContent.replaceChildren(courtsContainer);
+    } else {
+        const noCourtsMessage = div(
+            {className: 'alert alert-info mt-4'},
+            "No courts available for this club."
+        );
+        mainContent.replaceChildren(noCourtsMessage);
+    }
 }
 
 function viewCourtDetails(court, mainContent) {

@@ -1,5 +1,5 @@
 ### Get User
-GET http://localhost:8080/users/3
+GET http://localhost:8080/users/1
 accept: application/json
 
 ### Create User
@@ -12,7 +12,7 @@ Content-Type: application/json
 }
 
 ### Get Clubs
-GET http://localhost:8080/clubs/?limit=5&skip=0
+GET http://localhost:8080/clubs/?limit=2&skip=0
 accept: application/json
 
 ### Get club
@@ -33,17 +33,17 @@ GET http://localhost:8080/courts/1
 accept: application/json
 
 ### Get Courts By Club
-GET http://localhost:8080/courts?cid=1&limit=3&skip=0
+GET http://localhost:8080/courts?cid=1&limit=2&skip=0
 accept: application/json
 
 ### Create Court
 POST http://localhost:8080/courts
-Authorization: da0379bd-8cbb-4f2b-a4f8-bb84ecc1c434
+Authorization: 5a93dac9-9687-4b75-a8e7-b25591ff63e2
 Content-Type: application/json
 
 {
-  "cid": 5,
-  "name": "newww"
+  "cid": 1,
+  "name": "newsthird"
 }
 
 ### Get Rental by id
@@ -64,7 +64,7 @@ Content-Type: application/json
 }
 
 ### Get Rentals List
-GET http://localhost:8080/rentals/courts/3/clubs/4?date=2025-04-22&limit=3&skip=0
+GET http://localhost:8080/rentals/courts/3/clubs/4?limit=3&skip=0
 accept: application/json
 
 ### Get Rentals by user
@@ -91,3 +91,8 @@ Content-Type: application/json
   "newStartTime": 14,
   "newEndTime": 20
 }
+
+### HGelp
+GET http://localhost:8080/rentals/courts/1/clubs/1?limit=2&skip=0
+accept: application/json
+

@@ -2,6 +2,7 @@ package pt.isel.ls.data
 
 import pt.isel.ls.domain.Court
 import pt.isel.ls.http.models.CourtInput
+import pt.isel.ls.http.models.PaginatedResult
 
 interface CourtsData {
     fun getCourtById(crid: Int): Court
@@ -10,7 +11,7 @@ interface CourtsData {
         cid: Int,
         limit: Int,
         skip: Int,
-    ): List<Court>
+    ): PaginatedResult<Court>
 
     fun createCourt(
         input: CourtInput,

@@ -6,10 +6,8 @@ import pt.isel.ls.domain.User
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.ClubsData
+import pt.isel.ls.http.models.PaginatedResult
 import javax.sql.DataSource
-
-// import kotlin.uuid.ExperimentalUuidApi
-// import kotlin.uuid.Uuid
 
 class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
 
@@ -88,31 +86,38 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
     override fun getClubs(
         limit: Int,
         skip: Int,
-    ): List<Club> {
-        dataSource.connection.use {
-            val stm =
-                it.prepareStatement(
-                    """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
+    ): PaginatedResult<Club> {
+        dataSource.connection.use { connection ->
+            val stm = connection.prepareStatement(
+                """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
                FROM clubs c
                JOIN users u ON c.owner = u.uid
-               LIMIT ? OFFSET ?""",
-                )
+               LIMIT ? OFFSET ?"""
+            )
             stm.setInt(1, limit)
             stm.setInt(2, skip)
             val rs = stm.executeQuery()
 
             val clubs = mutableListOf<Club>()
             while (rs.next()) {
-                val user =
-                    User(
-                        rs.getInt("uid"),
-                        rs.getString("user_name"),
-                        Email(rs.getString("email")),
-                        rs.getString("token"),
-                    )
+                val user = User(
+                    rs.getInt("uid"),
+                    rs.getString("user_name"),
+                    Email(rs.getString("email")),
+                    rs.getString("token")
+                )
                 clubs.add(Club(rs.getInt("cid"), rs.getString("name"), user))
             }
-            return clubs
+
+            val countStm = connection.prepareStatement("SELECT COUNT(*) FROM clubs")
+            val countRs = countStm.executeQuery()
+            countRs.next()
+            val totalClubs = countRs.getInt(1)
+
+            val hasNext = skip + limit < totalClubs
+            val hasPrevious = skip > 0
+
+            return PaginatedResult(clubs, hasNext, hasPrevious)
         }
     }
 }

@@ -14,6 +14,7 @@ import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status
 import org.http4k.routing.path
+import pt.isel.ls.http.models.PaginatedResult
 
 class CourtsWebApi(private val services: CourtsServices) {
 
@@ -35,7 +36,7 @@ class CourtsWebApi(private val services: CourtsServices) {
             val response = services.sGetCourtById(request.path("crid")?.toInt())
             Response(Status.OK)
                 .header("Content-Type", "application/json")
-                .body(Json.encodeToString(getOutput(response)))
+                .body(Json.encodeToString(response.getOutput()))
         }
     }
 
@@ -47,13 +48,11 @@ class CourtsWebApi(private val services: CourtsServices) {
             val skip = request.query("skip")?.toInt() ?: 0
             val response = services.sGetCourtsByClub(cid, limit, skip)
             val output =
-                response.map {
-                    CourtOutput(
-                        it.crid,
-                        it.name,
-                        ClubOutput(it.club.cid, it.club.name, it.club.owner.let { UserOutput(it.uid, it.name, it.token) }),
-                    )
-                }
+                PaginatedResult(
+                    response.list.map { it.getOutput()},
+                    response.next,
+                    response.previous,
+                )
             Response(Status.OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
@@ -67,26 +66,22 @@ class CourtsWebApi(private val services: CourtsServices) {
             val input = Json.decodeFromString<CourtInput>(body)
             val token = request.header("Authorization").toString()
             val response = services.sCreateCourt(input, token)
-            val output = getOutput(response)
+            val output = response.getOutput()
             Response(Status.OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(output))
         }
     }
 
-    private fun getOutput(response: Court): CourtOutput {
-        val output =
-            response.let {
-                CourtOutput(
-                    it.crid,
-                    it.name,
+    private fun Court.getOutput(): CourtOutput {
+                return CourtOutput(
+                    this.crid,
+                    this.name,
                     ClubOutput(
-                        it.club.cid,
-                        it.club.name,
-                        it.club.owner.let { UserOutput(it.uid, it.name, it.token) },
+                        this.club.cid,
+                        this.club.name,
+                        this.club.owner.let { UserOutput(it.uid, it.name, it.token) },
                     ),
                 )
             }
-        return output
-    }
 }

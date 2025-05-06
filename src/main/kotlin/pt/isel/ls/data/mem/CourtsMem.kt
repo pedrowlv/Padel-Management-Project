@@ -4,6 +4,8 @@ import pt.isel.ls.domain.Court
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.CourtsData
 import pt.isel.ls.http.models.CourtInput
+import pt.isel.ls.http.models.PaginatedResult
+import pt.isel.ls.http.models.paginateWithInfo
 
 class CourtsMem : CourtsData {
     private val clubs = ClubsMem().clubs
@@ -25,8 +27,8 @@ class CourtsMem : CourtsData {
         cid: Int,
         limit: Int,
         skip: Int,
-    ): List<Court> {
-        val returnCourts = courts.filter { it.club.cid == cid }.drop(skip).take(limit)
+    ): PaginatedResult<Court> {
+        val returnCourts = courts.filter { it.club.cid == cid }.paginateWithInfo(limit, skip)
         return returnCourts
     }
 

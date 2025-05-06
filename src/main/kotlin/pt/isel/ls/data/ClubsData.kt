@@ -1,12 +1,13 @@
 package pt.isel.ls.data
 
 import pt.isel.ls.domain.Club
+import pt.isel.ls.http.models.PaginatedResult
 
 interface ClubsData {
     fun getClubs(
         limit: Int,
         skip: Int,
-    ): List<Club>
+    ): PaginatedResult<Club>
 
     fun getClubById(cid: Int): Club
 

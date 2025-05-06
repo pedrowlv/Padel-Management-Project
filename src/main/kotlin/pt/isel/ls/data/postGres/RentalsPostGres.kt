@@ -6,6 +6,7 @@ import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.RentalsData
 import pt.isel.ls.http.models.RentalInput
 import pt.isel.ls.domain.*
+import pt.isel.ls.http.models.PaginatedResult
 import java.sql.ResultSet
 import javax.sql.DataSource
 
@@ -181,53 +182,43 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         cid: Int,
         limit: Int,
         skip: Int,
-    ): List<Rental> {
+    ): PaginatedResult<Rental> {
 
-        dataSource.connection.use {
+        dataSource.connection.use { connection ->
             val query = """
-        SELECT r.rid, r.date, r.starttime, r.endtime,
-               u.uid, u.name AS user_name, u.email, u.token,
-               cr.crid, cr.name AS court_name,
-               c.cid, c.name AS club_name
-        FROM rentals r
-        JOIN users u ON r.user_id = u.uid
-        JOIN courts cr ON r.court_id = cr.crid
-        JOIN clubs c ON cr.club = c.cid
-        WHERE c.cid = ? AND cr.crid = ?
-        ${if (date.isNotEmpty()) "AND r.date = ?" else ""}
-        LIMIT ? OFFSET ?
-    """.trimIndent()
+            SELECT r.rid, r.date, r.starttime, r.endtime,
+                   u.uid, u.name AS user_name, u.email, u.token,
+                   cr.crid, cr.name AS court_name,
+                   c.cid, c.name AS club_name
+            FROM rentals r
+            JOIN users u ON r.user_id = u.uid
+            JOIN courts cr ON r.court_id = cr.crid
+            JOIN clubs c ON cr.club = c.cid
+            WHERE c.cid = ? AND cr.crid = ?
+            ${if (date.isNotEmpty()) "AND r.date = ?" else ""}
+            LIMIT ? OFFSET ?
+        """.trimIndent()
 
-            val stm = it.prepareStatement(query)
-            stm.setInt(1, cid)
-            stm.setInt(2, crid)
+            val stmt = connection.prepareStatement(query)
+            stmt.setInt(1, cid)
+            stmt.setInt(2, crid)
 
             if (date.isNotEmpty()) {
-                stm.setString(3, date)
-                stm.setInt(4, limit)
-                stm.setInt(5, skip)
+                stmt.setString(3, date)
+                stmt.setInt(4, limit)
+                stmt.setInt(5, skip)
             } else {
-                stm.setInt(3, limit)
-                stm.setInt(4, skip)
+                stmt.setInt(3, limit)
+                stmt.setInt(4, skip)
             }
 
-            val rs = stm.executeQuery()
+            val rs = stmt.executeQuery()
             val rentals = mutableListOf<Rental>()
 
             while (rs.next()) {
                 val user = user(rs)
-
-                val club = Club(
-                    rs.getInt("cid"),
-                    rs.getString("club_name"),
-                    user
-                )
-                val court = Court(
-                    rs.getInt("crid"),
-                    rs.getString("court_name"),
-                    club
-                )
-
+                val club = Club(rs.getInt("cid"), rs.getString("club_name"), user)
+                val court = Court(rs.getInt("crid"), rs.getString("court_name"), club)
                 rentals.add(
                     Rental(
                         rs.getInt("rid"),
@@ -238,7 +229,24 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     )
                 )
             }
-            return rentals.ifEmpty { throw NotFound("No rentals found") }
+
+            val countStmt = connection.prepareStatement(
+                """SELECT COUNT(*) FROM rentals r
+               JOIN courts cr ON r.court_id = cr.crid
+               JOIN clubs c ON cr.club = c.cid
+               WHERE c.cid = ? AND cr.crid = ? ${if (date.isNotEmpty()) "AND r.date = ?" else ""}"""
+            )
+            countStmt.setInt(1, cid)
+            countStmt.setInt(2, crid)
+            if (date.isNotEmpty()) countStmt.setString(3, date)
+            val countRs = countStmt.executeQuery()
+            countRs.next()
+            val totalRentals = countRs.getInt(1)
+
+            val hasNext = skip + limit < totalRentals
+            val hasPrevious = skip > 0
+
+            return PaginatedResult(rentals, hasNext, hasPrevious)
         }
     }
 
@@ -246,62 +254,58 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         uid: Int,
         limit: Int,
         skip: Int,
-    ): List<Rental> {
+    ): PaginatedResult<Rental> {
 
-        dataSource.connection.use {
-            val query =
-                """
-                SELECT r.rid, r.date, r.starttime, r.endtime,
-                       u.uid, u.name AS user_name, u.email, u.token,
-                       cr.crid, cr.name AS court_name,
-                       c.cid, c.name AS club_name
-                FROM rentals r
-                JOIN users u ON r.user_id = u.uid
-                JOIN courts cr ON r.court_id = cr.crid
-                JOIN clubs c ON cr.club = c.cid
-                WHERE u.uid = ?
-                LIMIT ? OFFSET ?
-                """.trimIndent()
+        dataSource.connection.use { connection ->
+            val query = """
+            SELECT r.rid, r.date, r.starttime, r.endtime,
+                   u.uid, u.name AS user_name, u.email, u.token,
+                   cr.crid, cr.name AS court_name,
+                   c.cid, c.name AS club_name
+            FROM rentals r
+            JOIN users u ON r.user_id = u.uid
+            JOIN courts cr ON r.court_id = cr.crid
+            JOIN clubs c ON cr.club = c.cid
+            WHERE u.uid = ?
+            LIMIT ? OFFSET ?
+        """.trimIndent()
 
-            val stm = it.prepareStatement(query)
-            stm.setInt(1, uid)
-            stm.setInt(2, limit)
-            stm.setInt(3, skip)
+            val stmt = connection.prepareStatement(query)
+            stmt.setInt(1, uid)
+            stmt.setInt(2, limit)
+            stmt.setInt(3, skip)
 
-            val rs = stm.executeQuery()
+            val rs = stmt.executeQuery()
             val rentals = mutableListOf<Rental>()
 
             while (rs.next()) {
-                val user =
-                    User(
-                        rs.getInt("uid"),
-                        rs.getString("user_name"),
-                        Email(rs.getString("email")),
-                        rs.getString("token"),
-                    )
-                val club =
-                    Club(
-                        rs.getInt("cid"),
-                        rs.getString("club_name"),
-                        user,
-                    )
-                val court =
-                    Court(
-                        rs.getInt("crid"),
-                        rs.getString("court_name"),
-                        club,
-                    )
+                val user = user(rs)
+                val club = Club(rs.getInt("cid"), rs.getString("club_name"), user)
+                val court = Court(rs.getInt("crid"), rs.getString("court_name"), club)
                 rentals.add(
                     Rental(
                         rs.getInt("rid"),
-                        Date(rs.getString("date")), // Retrieve date as string
+                        Date(rs.getString("date")),
                         Duration(Pair(rs.getInt("starttime"), rs.getInt("endtime"))),
                         user,
-                        court,
-                    ),
+                        court
+                    )
                 )
             }
-            return rentals
+
+            val countStmt = connection.prepareStatement(
+                """SELECT COUNT(*) FROM rentals r
+               WHERE r.user_id = ?"""
+            )
+            countStmt.setInt(1, uid)
+            val countRs = countStmt.executeQuery()
+            countRs.next()
+            val totalRentals = countRs.getInt(1)
+
+            val hasNext = skip + limit < totalRentals
+            val hasPrevious = skip > 0
+
+            return PaginatedResult(rentals, hasNext, hasPrevious)
         }
     }
 

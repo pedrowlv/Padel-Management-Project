@@ -7,6 +7,7 @@ import pt.isel.ls.http.models.RentalInput
 import kotlinx.datetime.*
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
+import pt.isel.ls.http.models.PaginatedResult
 
 class RentalsServices(private val mem: RentalsData) {
     fun sGetRentalDetails(rid: Int?): Rental {
@@ -34,7 +35,7 @@ class RentalsServices(private val mem: RentalsData) {
         return mem.createRental(input, token)
     }
 
-    fun sGetRentalsList(date: String, crid: Int?, cid: Int?, limit: Int, skip: Int): List<Rental> {
+    fun sGetRentalsList(date: String, crid: Int?, cid: Int?, limit: Int, skip: Int): PaginatedResult<Rental> {
         if(limit <= 0 || skip < 0 || crid == null ||crid <= 0 || cid == null ||cid <= 0) throw InvalidInput("Invalid input, please try again")
         return mem.getRentalsList(date, crid, cid, limit, skip)
     }
@@ -43,7 +44,7 @@ class RentalsServices(private val mem: RentalsData) {
         uid: Int?,
         limit: Int,
         skip: Int,
-    ): List<Rental> {
+    ): PaginatedResult<Rental> {
         if (uid == null || uid <= 0 || limit <= 0 || skip < 0) throw InvalidInput("Invalid input, please try again")
         return mem.getUserRentals(uid, limit, skip)
     }

@@ -1,11 +1,18 @@
 /* StaticContent/styles.css */
 
 body {
-    background-color: white;
+    background-color: #eeeeee;
     color: black;
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+}
+
+
+.list-group-item {
+    border: none;
+    outline: none;
+    box-shadow: none;
 }
 
 h1, h2, h3, p {
@@ -37,4 +44,30 @@ a:hover {
 
 .container {
     padding: 20px;
+}
+
+.navbar {
+    background-color: #c9f6b0 !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.navbar-home-link {
+    color: black;
+    font-size: 1.5rem;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.navbar-home-link:hover {
+    text-decoration: underline;
+    color: white;
 }

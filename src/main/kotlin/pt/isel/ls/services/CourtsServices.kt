@@ -4,6 +4,7 @@ import pt.isel.ls.domain.Court
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.data.CourtsData
 import pt.isel.ls.http.models.CourtInput
+import pt.isel.ls.http.models.PaginatedResult
 
 class CourtsServices(private val mem: CourtsData) {
     fun sGetCourtById(crid: Int?): Court {
@@ -17,7 +18,7 @@ class CourtsServices(private val mem: CourtsData) {
         cid: Int?,
         limit: Int,
         skip: Int,
-    ): List<Court> {
+    ): PaginatedResult<Court> {
         if (cid == null || cid <= 0) {
             throw InvalidInput("Invalid Input")
         }

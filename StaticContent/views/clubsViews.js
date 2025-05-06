@@ -1,38 +1,66 @@
-import { ul, li, div, h1, a, button } from "../html/DLS.js";
+import { ul, li, div, h1, a, button, img } from "../html/DLS.js";
 import { clubsData } from "../data/clubsData.js";
 import { limit } from "../utils/config.js";
 import {clubhandler} from "../handlers/clubsHandler.js";
 
 function viewClubs(clubs, mainContent) {
-    console.log("this was called")
-    const clubElements = clubs.map(club => {
+    const clubElements = clubs.list.map(club => {
         const clubLink = a({className: 'btn btn-link'}, club.cid);
         clubLink.href = `#clubs/${club.cid}`;
-        return li(
-            {className: 'list-group-item d-flex justify-content-between align-items-center'},
-            'Club ID: ', clubLink
+
+        const imageUrl = 'https://img.freepik.com/free-vector/padel-court-artificial-grass_24911-115966.jpg';
+
+        return div(
+            {className: 'col-md-4 mb-4 d-flex'},
+            div(
+                {className: 'card shadow flex-fill rounded', style: 'min-width: 250px; min-height: 350px;'},
+                div(
+                    {className: 'card-header text-white text-center', style: 'background-color: #c9f6b0;'}, // Exemplo de verde
+                    h1({className: 'card-title display-6 mb-0'}, club.name)
+                ),
+                div(
+                    {className: 'card-body d-flex flex-column justify-content-center text-center p-3'},
+                    div(
+                        {className: 'my-3'},
+                        img({src: imageUrl, alt: `${club.name} image`, className: 'img-fluid rounded'})
+                    ),
+                    div({className: 'mt-auto'}, 'Club ID: ', clubLink)
+                )
+            )
         );
     });
 
-    const next = button({className: 'btn btn-primary mt-3'}, "Next");
+    // --- Restante do código para botões Next/Previous e container ---
+    const next = button({className: 'btn btn-primary mt-3 w-100'}, "Next");
     next.addEventListener('click', () => {
-        clubsData.state.skip += limit;
-        clubhandler.getClubs(mainContent)
+        if (clubs.next) {
+            clubsData.state.skip += limit;
+            clubhandler.getClubs(mainContent);
+        }
     });
 
-    const previous = button({className: 'btn btn-primary mt-3'}, "Previous");
+    const previous = button({className: 'btn btn-primary mt-3 w-100'}, "Previous");
     previous.addEventListener('click', () => {
-        clubsData.state.skip -= limit;
-        clubhandler.getClubs(mainContent)
+        if (clubs.previous) {
+            clubsData.state.skip -= limit;
+            clubhandler.getClubs(mainContent);
+        }
     });
 
     const clubsContainer = div(
         {className: 'container mt-4'},
-        h1({className: 'mb-3 text-primary'}, "Clubs"),
-        ul({className: 'list-group shadow-sm'}, ...clubElements),
-        previous,
-        next
+        h1({className: 'mb-3 text-primary'}, "Clubs"), // O título principal ainda é azul
+        div(
+            {className: 'row justify-content-center'},
+            ...clubElements
+        ),
+        div(
+            {className: 'd-flex justify-content-center align-items-center mt-3'},
+            div({className: 'd-flex justify-content-center mx-2', style: 'width: 200px;'}, previous),
+            div({className: 'd-flex justify-content-center mx-2', style: 'width: 200px;'}, next)
+        )
     );
+
     mainContent.replaceChildren(clubsContainer);
 }
 

@@ -7,7 +7,9 @@ import pt.isel.ls.exceptions.InvalidDate
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.data.RentalsData
 import pt.isel.ls.exceptions.InvalidInput
+import pt.isel.ls.http.models.PaginatedResult
 import pt.isel.ls.http.models.RentalInput
+import pt.isel.ls.http.models.paginateWithInfo
 
 class RentalsMem : RentalsData {
     private val users = UsersMem().users
@@ -64,19 +66,19 @@ class RentalsMem : RentalsData {
         cid: Int,
         limit: Int,
         skip: Int,
-    ): List<Rental> {
+    ): PaginatedResult<Rental> {
         val returnRentals =
             rentals.filter { it.date.date == date }.filter { it.court.crid == crid }.filter { it.court.club.cid == cid }
-        return returnRentals.drop(skip).take(limit)
+        return returnRentals.paginateWithInfo(limit, skip)
     }
 
     override fun getUserRentals(
         uid: Int,
         limit: Int,
         skip: Int,
-    ): List<Rental> {
+    ): PaginatedResult<Rental> {
         val returnRentals = rentals.filter { it.user.uid == uid }
-        return returnRentals.drop(skip).take(limit)
+        return returnRentals.paginateWithInfo(limit, skip)
     }
 
     override fun getAvailableHours(

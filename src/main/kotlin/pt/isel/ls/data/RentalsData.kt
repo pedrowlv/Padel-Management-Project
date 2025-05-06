@@ -1,6 +1,7 @@
 package pt.isel.ls.data
 
 import pt.isel.ls.domain.Rental
+import pt.isel.ls.http.models.PaginatedResult
 import pt.isel.ls.http.models.RentalInput
 
 interface RentalsData {
@@ -17,13 +18,13 @@ interface RentalsData {
         cid: Int,
         limit: Int,
         skip: Int,
-    ): List<Rental>
+    ): PaginatedResult<Rental>
 
     fun getUserRentals(
         uid: Int,
         limit: Int,
         skip: Int,
-    ): List<Rental>
+    ): PaginatedResult<Rental>
 
     fun getAvailableHours(
         cid: Int,
