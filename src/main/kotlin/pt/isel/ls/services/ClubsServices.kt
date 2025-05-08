@@ -27,4 +27,13 @@ class ClubsServices(private val data: ClubsData) {
         if (name.isEmpty() || token.isEmpty()) throw InvalidInput("invalid input")
         return clubsMem.createClubs(name, token)
     }
+
+    fun sSearchClubsByName(
+        name: String,
+        limit: Int,
+        skip: Int,
+    ): PaginatedResult<Club> {
+        if (name.isEmpty()) throw InvalidInput("Invalid Name")
+        return clubsMem.searchClubsByName(name, limit, skip)
+    }
 }

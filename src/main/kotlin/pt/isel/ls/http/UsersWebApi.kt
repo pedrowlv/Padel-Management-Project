@@ -18,11 +18,11 @@ class UsersWebApi(private val services: UsersServices) {
         return try {
             block()
         } catch (ex: InvalidInput) {
-            Response(Status.BAD_REQUEST).body(ex.message.toString())
+            Response(Status.BAD_REQUEST)
         } catch (ex: NotFound) {
-            Response(Status.NOT_FOUND).body(ex.message.toString())
+            Response(Status.NOT_FOUND)
         } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body("Internal server error")
+            Response(Status.INTERNAL_SERVER_ERROR)
         }
     }
 
@@ -43,7 +43,7 @@ class UsersWebApi(private val services: UsersServices) {
             val body = request.bodyString()
             val userInput = Json.decodeFromString<UserInput>(body)
             val output = services.sCreateUser(userInput)
-            Response(Status.OK)
+            Response(OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(UserOutput(output.uid, output.name, output.token)))
         }

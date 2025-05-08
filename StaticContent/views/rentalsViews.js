@@ -43,17 +43,17 @@ function viewCourtRentals(rentals, mainContent, crid, cid) {
 }
 
 function viewRentalDetails(rental, mainContent) {
-    const userLink = a({className: 'btn btn-link'}, rental.user.uid);
-    userLink.href = `#users/${rental.user.uid}`;
+    const userLink = a({className: 'btn btn-link'}, rental.uid);
+    userLink.href = `#users/${rental.uid}`;
 
-    const courtLink = a({className: 'btn btn-link'}, rental.court.crid);
-    courtLink.href = `#courts/${rental.court.crid}`;
+    const courtLink = a({className: 'btn btn-link'}, rental.court);
+    courtLink.href = `#courts/${rental.court}`;
 
     const backButton = a({className: 'btn btn-secondary mt-3'}, "Back to Rentals");
-    backButton.href = `#rentals/users/${rental.user.uid}`;
+    backButton.href = `#rentals/users/${rental.uid}`;
 
     const backToUser = a({className: 'btn btn-secondary mt-3'}, "Back to User");
-    backToUser.href = `#users/${rental.user.uid}`;
+    backToUser.href = `#users/${rental.uid}`;
 
     const rentalContainer = div(
         {className: 'container mt-4'},
@@ -86,8 +86,8 @@ function viewUserRentals(rentals, mainContent, uid) {
         const rentalLink = a({className: 'btn btn-link'}, rental.rid);
         rentalLink.href = `#rentals/${rental.rid}`;
 
-        const courtLink = a({className: 'btn btn-link'}, rental.court.crid);
-        courtLink.href = `#courts/${rental.court.crid}`;
+        const courtLink = a({className: 'btn btn-link'}, rental.court);
+        courtLink.href = `#courts/${rental.court}`;
 
         return li(
             {className: 'list-group-item'},

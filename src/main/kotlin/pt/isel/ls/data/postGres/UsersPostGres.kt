@@ -31,6 +31,15 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
         val nextUid = Uuid.random().toString()
 
         dataSource.connection.use {
+
+            val checkStm = it.prepareStatement("SELECT COUNT(*) FROM users WHERE email = ?")
+            checkStm.setString(1, email.email)
+            val checkRs = checkStm.executeQuery()
+
+            if (checkRs.next() && checkRs.getInt(1) > 0) {
+                throw InvalidInput("User with email already exists")
+            }
+
             val stm =
                 it.prepareStatement(
                     "INSERT INTO users (name, email, token) VALUES (?, ?, ?)",

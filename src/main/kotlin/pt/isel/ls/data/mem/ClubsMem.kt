@@ -45,4 +45,15 @@ class ClubsMem : ClubsData {
         clubs.add(Club(nextCid, name, user))
         return Club(nextCid, name, user)
     }
+
+    override fun searchClubsByName(
+        name: String,
+        limit: Int,
+        skip: Int,
+    ): PaginatedResult<Club> {
+        val filteredClubs = clubs.filter {
+            it.name.lowercase().startsWith(name.lowercase())
+        }
+        return filteredClubs.paginateWithInfo(limit, skip)
+    }
 }

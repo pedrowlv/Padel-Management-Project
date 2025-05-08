@@ -37,7 +37,7 @@ class RentalsMem : RentalsData {
 
     override fun getRentalDetails(rid: Int): Rental {
         val rental = rentals.find { it.rid == rid }
-        if (rental == null) throw NotFound("rental does not exist")
+        if (rental == null) throw NotFound("Rental Not Found")
         return rental
     }
 

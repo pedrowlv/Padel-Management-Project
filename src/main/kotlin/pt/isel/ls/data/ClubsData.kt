@@ -15,4 +15,10 @@ interface ClubsData {
         name: String,
         token: String,
     ): Club
+
+    fun searchClubsByName(
+        name: String,
+        limit: Int,
+        skip: Int,
+    ): PaginatedResult<Club>
 }

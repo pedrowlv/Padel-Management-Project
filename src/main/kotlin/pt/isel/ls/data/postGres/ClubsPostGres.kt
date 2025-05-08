@@ -119,4 +119,49 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
             return PaginatedResult(clubs, hasNext, hasPrevious)
         }
     }
+
+    override fun searchClubsByName(
+        name: String,
+        limit: Int,
+        skip: Int,
+    ): PaginatedResult<Club> {
+        dataSource.connection.use { connection ->
+            val stm = connection.prepareStatement(
+                """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
+               FROM clubs c
+               JOIN users u ON c.owner = u.uid
+               WHERE c.name LIKE ?
+               ORDER BY c.cid
+               LIMIT ? OFFSET ?"""
+            )
+            stm.setString(1, "$name%")
+            stm.setInt(2, limit)
+            stm.setInt(3, skip)
+            val rs = stm.executeQuery()
+
+            val clubs = mutableListOf<Club>()
+            while (rs.next()) {
+                val user = User(
+                    rs.getInt("uid"),
+                    rs.getString("user_name"),
+                    Email(rs.getString("email")),
+                    rs.getString("token")
+                )
+                clubs.add(Club(rs.getInt("cid"), rs.getString("name"), user))
+            }
+
+            val countStm = connection.prepareStatement(
+                "SELECT COUNT(*) FROM clubs WHERE name ILIKE ?"
+            )
+            countStm.setString(1, "$name%")
+            val countRs = countStm.executeQuery()
+            countRs.next()
+            val totalClubs = countRs.getInt(1)
+
+            val hasNext = skip + limit < totalClubs
+            val hasPrevious = skip > 0
+
+            return PaginatedResult(clubs, hasNext, hasPrevious)
+        }
+    }
 }

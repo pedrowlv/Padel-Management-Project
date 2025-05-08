@@ -5,7 +5,7 @@ import {clubhandler} from "../handlers/clubsHandler.js";
 
 function viewClubs(clubs, mainContent) {
     const clubElements = clubs.list.map(club => {
-        const clubLink = a({className: 'btn btn-link'}, club.cid);
+        const clubLink = a({className: 'btn btn-link'}, "View Club");
         clubLink.href = `#clubs/${club.cid}`;
 
         const imageUrl = 'https://img.freepik.com/free-vector/padel-court-artificial-grass_24911-115966.jpg';
@@ -15,7 +15,7 @@ function viewClubs(clubs, mainContent) {
             div(
                 {className: 'card shadow flex-fill rounded', style: 'min-width: 250px; min-height: 350px;'},
                 div(
-                    {className: 'card-header text-white text-center', style: 'background-color: #c9f6b0;'}, // Exemplo de verde
+                    {className: 'card-header text-white text-center', style: 'background-color: #c9f6b0;'},
                     h1({className: 'card-title display-6 mb-0'}, club.name)
                 ),
                 div(
@@ -24,7 +24,7 @@ function viewClubs(clubs, mainContent) {
                         {className: 'my-3'},
                         img({src: imageUrl, alt: `${club.name} image`, className: 'img-fluid rounded'})
                     ),
-                    div({className: 'mt-auto'}, 'Club ID: ', clubLink)
+                    div({className: 'mt-auto'}, clubLink)
                 )
             )
         );

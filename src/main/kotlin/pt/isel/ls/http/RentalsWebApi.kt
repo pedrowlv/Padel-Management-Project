@@ -11,13 +11,7 @@ import pt.isel.ls.domain.Rental
 import pt.isel.ls.exceptions.InvalidDate
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.http.models.ClubOutput
-import pt.isel.ls.http.models.CourtOutput
-import pt.isel.ls.http.models.PaginatedResult
-import pt.isel.ls.http.models.RentalInput
-import pt.isel.ls.http.models.RentalOutput
-import pt.isel.ls.http.models.RentalUpdateInput
-import pt.isel.ls.http.models.UserOutput
+import pt.isel.ls.http.models.*
 import pt.isel.ls.server.logRequest
 import pt.isel.ls.services.RentalsServices
 
@@ -26,13 +20,13 @@ class RentalsWebApi(private val services: RentalsServices) {
         return try {
             block()
         } catch (ex: InvalidInput) {
-            Response(BAD_REQUEST).body(ex.message.toString())
+            Response(BAD_REQUEST)
         } catch (ex: NotFound) {
-            Response(Status.NOT_FOUND).body(ex.message.toString())
+            Response(Status.NOT_FOUND)
         } catch (ex: InvalidDate) {
-            Response(BAD_REQUEST).body(ex.toString())
+            Response(BAD_REQUEST)
         } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body("Internal server error")
+            Response(Status.INTERNAL_SERVER_ERROR)
         }
     }
 
@@ -150,19 +144,7 @@ class RentalsWebApi(private val services: RentalsServices) {
             input.rid,
             input.date.date,
             Pair(input.duration.startTime, input.duration.endTime),
-            UserOutput(
-                input.user.uid,
-                input.user.name,
-                input.user.token,
-            ),
-            input.court.let {
-                CourtOutput(
-                    it.crid,
-                    it.name,
-                    it.club.let {
-                        ClubOutput(it.cid, it.name, UserOutput(it.owner.uid, it.owner.name, it.owner.token))
-                    },
-                )
-            },
-        )
+            input.user.uid,
+            input.user.name,
+            input.court.crid)
 }

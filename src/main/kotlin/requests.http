@@ -1,5 +1,5 @@
 ### Get User
-GET http://localhost:8080/users/1
+GET http://localhost:8080/users/3
 accept: application/json
 
 ### Create User
@@ -7,12 +7,16 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "newUser",
-  "email": "new@ola.pt"
+  "name": "UserOne",
+  "email": "userOne@ola.pt"
 }
 
 ### Get Clubs
 GET http://localhost:8080/clubs/?limit=2&skip=0
+accept: application/json
+
+### Search Clubs By Name
+GET http://localhost:8080/clubs/search?name=Club&limit=10&skip=0
 accept: application/json
 
 ### Get club
@@ -68,7 +72,7 @@ GET http://localhost:8080/rentals/courts/3/clubs/4?limit=3&skip=0
 accept: application/json
 
 ### Get Rentals by user
-GET http://localhost:8080/rentals/users/3?limit=6&skip=0
+GET http://localhost:8080/rentals/users/1?limit=6&skip=0
 accept: application/json
 
 ### Get available rent hours of court

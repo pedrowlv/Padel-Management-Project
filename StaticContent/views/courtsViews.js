@@ -53,11 +53,11 @@ function viewClubCourts(courts, mainContent, cid) {
 }
 
 function viewCourtDetails(court, mainContent) {
-    const clubLink = a({className: 'btn btn-link'}, court.club.cid);
-    clubLink.href = `#clubs/${court.club.cid}`;
+    const clubLink = a({className: 'btn btn-link'}, court.cid);
+    clubLink.href = `#clubs/${court.cid}`;
 
     const rentalsLink = a({className: 'btn btn-primary mt-3'}, "View Rentals");
-    rentalsLink.href = `#rentals/courts/${court.crid}/clubs/${court.club.cid}`;
+    rentalsLink.href = `#rentals/courts/${court.crid}/clubs/${court.cid}`;
 
     const courtContainer = div(
         {className: 'container mt-4'},

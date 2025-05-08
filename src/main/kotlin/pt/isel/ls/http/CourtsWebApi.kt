@@ -8,24 +8,20 @@ import org.http4k.routing.path
 import pt.isel.ls.domain.Court
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.http.models.ClubOutput
-import pt.isel.ls.http.models.CourtInput
-import pt.isel.ls.http.models.CourtOutput
-import pt.isel.ls.http.models.PaginatedResult
-import pt.isel.ls.http.models.UserOutput
+import pt.isel.ls.http.models.*
 import pt.isel.ls.server.logRequest
 import pt.isel.ls.services.CourtsServices
 
 class CourtsWebApi(private val services: CourtsServices) {
     private fun tryCatch(block: () -> Response): Response {
-        return try {
+        return try{
             block()
         } catch (ex: InvalidInput) {
-            Response(Status.BAD_REQUEST).body(ex.message.toString())
+            Response(Status.BAD_REQUEST)
         } catch (ex: NotFound) {
-            Response(Status.NOT_FOUND).body(ex.message.toString())
+            Response(Status.NOT_FOUND)
         } catch (ex: Exception) {
-            Response(Status.INTERNAL_SERVER_ERROR).body("Internal server error")
+            Response(Status.INTERNAL_SERVER_ERROR)
         }
     }
 
@@ -76,11 +72,10 @@ class CourtsWebApi(private val services: CourtsServices) {
         return CourtOutput(
             this.crid,
             this.name,
-            ClubOutput(
-                this.club.cid,
-                this.club.name,
-                this.club.owner.let { UserOutput(it.uid, it.name, it.token) },
-            ),
+            this.club.cid,
+            this.club.name,
+            this.club.owner.uid,
+            this.club.owner.name
         )
     }
 }
