@@ -65,7 +65,7 @@ function viewClubs(clubs, mainContent) {
 }
 
 function viewClubById(club, mainContent) {
-    const ownerLink = a({className: 'btn btn-link'}, club.owner.uid);
+    const ownerLink = a({className: 'btn btn-link'}, club.owner.name);
     ownerLink.href = `#users/${club.owner.uid}`;
 
     const courtsLink = a({className: 'btn btn-secondary mt-3'}, "View Courts");

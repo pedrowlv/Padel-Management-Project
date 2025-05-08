@@ -1,0 +1,157 @@
+### Create First User
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "UserOne",
+  "email": "userOne@ola.pt"
+}
+
+### Create Second User
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "UserTwo",
+  "email": "userTwo@ola.pt"
+}
+
+### Try to create user with duplicate email
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "ShouldFail",
+  "email": "userOne@ola.pt"
+}
+
+### Create First Club
+POST http://localhost:8080/clubs
+Authorization: 61c54435-fecc-4d29-8463-48bd1f94408a
+Content-Type: application/json
+
+{
+  "name": "ClubOne"
+}
+
+### Create Second Club
+POST http://localhost:8080/clubs
+Authorization: 61c54435-fecc-4d29-8463-48bd1f94408a
+Content-Type: application/json
+
+{
+  "name": "ClubTwo"
+}
+
+### Add Court 1 to First Club
+POST http://localhost:8080/courts
+Authorization: 61c54435-fecc-4d29-8463-48bd1f94408a
+Content-Type: application/json
+
+{
+  "cid": 1,
+  "name": "CourtA"
+}
+
+### Add Court 2 to First Club
+POST http://localhost:8080/courts
+Authorization: 61c54435-fecc-4d29-8463-48bd1f94408a
+Content-Type: application/json
+
+{
+  "cid": 1,
+  "name": "CourtB"
+}
+
+### List all courts of both clubs
+GET http://localhost:8080/courts?cid=2&limit=10&skip=0
+accept: application/json
+
+### List available hours of first court (today)
+GET http://localhost:8080/rentals?date=2025-05-07&crid=1&cid=1
+accept: application/json
+
+### Create rental with invalid date
+POST http://localhost:8080/rentals
+Authorization: da0379bd-8cbb-4f2b-a4f8-bb84ecc1c434
+Content-Type: application/json
+
+{
+  "cid": 1,
+  "crid": 1,
+  "date": "2025-02-30",
+  "startTime": 12,
+  "endTime": 14
+}
+
+### Create rental 1 (today)
+POST http://localhost:8080/rentals
+Authorization: 61c54435-fecc-4d29-8463-48bd1f94408a
+Content-Type: application/json
+
+{
+  "cid": 1,
+  "crid": 1,
+  "date": "2025-05-07",
+  "startTime": 10,
+  "endTime": 12
+}
+
+### Create rental 2 (today)
+POST http://localhost:8080/rentals
+Authorization: 61c54435-fecc-4d29-8463-48bd1f94408a
+Content-Type: application/json
+
+{
+  "cid": 1,
+  "crid": 1,
+  "date": "2025-05-07",
+  "startTime": 14,
+  "endTime": 16
+}
+
+### Create rental 3 (today)
+POST http://localhost:8080/rentals
+Authorization: 61c54435-fecc-4d29-8463-48bd1f94408a
+Content-Type: application/json
+
+{
+  "cid": 1,
+  "crid": 1,
+  "date": "2025-05-07",
+  "startTime": 17,
+  "endTime": 19
+}
+
+### List available hours of first court (after rentals)
+GET http://localhost:8080/rentals?date=2025-05-07&crid=1&cid=1
+accept: application/json
+
+### List rentals of the first court
+GET http://localhost:8080/rentals/courts/1/clubs/1?limit=10&skip=0
+accept: application/json
+
+### Show details of one rental (example: rental ID 7)
+GET http://localhost:8080/rentals/7
+accept: application/json
+
+### List all rentals paginated (page size 2, page 1)
+GET http://localhost:8080/rentals/courts/1/clubs/1?limit=2&skip=0
+accept: application/json
+
+### List all rentals paginated (page 2)
+GET http://localhost:8080/rentals/courts/1/clubs/1?limit=2&skip=2
+accept: application/json
+
+### List all rentals paginated (page 3)
+GET http://localhost:8080/rentals/courts/1/clubs/1?limit=2&skip=4
+accept: application/json
+
+### Remove rental (example: rental ID 7)
+DELETE http://localhost:8080/rentals/1
+Authorization: 61c54435-fecc-4d29-8463-48bd1f94408a
+accept: application/json
+
+### Try to show removed rental
+GET http://localhost:8080/rentals/1
+accept: application/json
