@@ -19,9 +19,15 @@ function fetchUserRentals(uid) {
         .then(res => res.json());
 }
 
+function fetchAvailableHours(crid, cid, date) {
+    return fetch(`${API_BASE_URL}rentals/courts/?date=${date}&crid=${crid}&cid=${cid}`)
+        .then(res => res.json());
+}
+
 export const rentalsData = {
     fetchCourtRentals,
     fetchRentalDetails,
     fetchUserRentals,
+    fetchAvailableHours,
     state
 };

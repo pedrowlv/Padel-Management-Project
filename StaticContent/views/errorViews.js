@@ -1,3 +1,6 @@
+import {div, h2} from "../html/DLS.js";
+
+
 function viewError(mainContent, error) {
     const errorMessage = div(
         {className: 'container mt-4'},

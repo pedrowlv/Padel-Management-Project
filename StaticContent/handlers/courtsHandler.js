@@ -1,6 +1,7 @@
 import {courtsData} from "../data/courtsData.js";
 import {courtViews} from "../views/courtsViews.js";
 import {limit} from "../utils/config.js";
+import {errorViews} from "../views/errorViews.js";
 
 
 async function getClubCourts(mainContent, params){
@@ -10,6 +11,7 @@ async function getClubCourts(mainContent, params){
         courtViews.viewClubCourts(courts, mainContent, clubId);
     } catch(error) {
         console.error("Error fetching courts:", error);
+        errorViews.viewError(mainContent, error.message)
     }
 }
 

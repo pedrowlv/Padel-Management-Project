@@ -1,6 +1,7 @@
 import { clubsData } from "../data/clubsData.js";
 import { clubViews } from "../views/clubsViews.js";
 import { limit } from "../utils/config.js";
+import {errorViews} from "../views/errorViews.js";
 
 async function getClubs(mainContent) {
     try {
@@ -8,6 +9,7 @@ async function getClubs(mainContent) {
         clubViews.viewClubs(clubs, mainContent);
     } catch (error) {
         console.error("Erro ao buscar clubes:", error);
+        errorViews.viewError(mainContent, error.message)
     }
 }
 
@@ -17,11 +19,23 @@ async function getClubById(mainContent, params) {
         clubViews.viewClubById(club, mainContent);
     } catch (error) {
         console.error("Erro ao buscar clube:", error);
+        errorViews.viewError(mainContent, error.message)
+    }
+}
+
+async function getClubsByName(mainContent, params) {
+    try {
+        const clubs = await clubsData.fetchClubsByName(params.name, limit, clubsData.state.skip);
+        clubViews.viewClubsByName(clubs, mainContent);
+    } catch (error) {
+        console.error("Erro ao buscar clubes:", error);
+        errorViews.viewError(mainContent, error.message)
     }
 }
 
 export const clubhandler =  {
     getClubs,
-    getClubById
+    getClubById,
+    getClubsByName
 };
 

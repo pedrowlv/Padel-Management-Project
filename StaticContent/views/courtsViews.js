@@ -1,4 +1,4 @@
-import { h1, ul, li, div, a, button } from "../html/DLS.js";
+import { h1, ul, li, div, a, button, input } from "../html/DLS.js";
 import { courtsData } from "../data/courtsData.js";
 import { limit } from "../utils/config.js";
 import { courtsHandler } from "../handlers/courtsHandler.js";
@@ -59,6 +59,36 @@ function viewCourtDetails(court, mainContent) {
     const rentalsLink = a({className: 'btn btn-primary mt-3'}, "View Rentals");
     rentalsLink.href = `#rentals/courts/${court.crid}/clubs/${court.cid}`;
 
+    const dateInput = input({type: 'date', className: 'form-control'});
+    const confirmBtn = button({className: 'btn btn-success'}, "Confirm");
+
+    const datePickerContainer = div(
+        {className: 'mt-3', style: 'display: none;'},
+        div({className: 'input-group mb-3'},
+            div({className: 'input-group-prepend'},
+                div({className: 'input-group-text'}, "Data:")
+            ),
+            dateInput
+        ),
+        confirmBtn
+    );
+
+    const viewHoursBtn = button({className: 'btn btn-primary mt-3 mx-2'}, "View Available Hours");
+    viewHoursBtn.addEventListener('click', () => {
+        datePickerContainer.style.display = 'block';
+    });
+
+    confirmBtn.addEventListener('click', () => {
+        const selectedDate = dateInput.value;
+        if(selectedDate) {
+            const hash= `#rentals/courts/${court.crid}/clubs/${court.cid}/date/${selectedDate}`;
+            console.log(hash)
+            window.location.hash = hash;
+        } else {
+            alert("Please, select a date.");
+        }
+    });
+
     const courtContainer = div(
         {className: 'container mt-4'},
         h1({className: 'mb-3'}, "Court Details"),
@@ -74,8 +104,10 @@ function viewCourtDetails(court, mainContent) {
                 )
             )
         ),
-        rentalsLink
+        div({className: 'd-flex'}, rentalsLink, viewHoursBtn),
+        datePickerContainer
     );
+
     mainContent.replaceChildren(courtContainer);
 }
 

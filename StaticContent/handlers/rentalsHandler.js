@@ -1,6 +1,7 @@
 import {rentalViews as rentalsViews} from "../views/rentalsViews.js";
 import {rentalsData} from "../data/rentalsData.js";
 import {limit} from "../utils/config.js";
+import {errorViews} from "../views/errorViews.js";
 
 
 async function getCourtRentals(mainContent, params){
@@ -9,6 +10,7 @@ async function getCourtRentals(mainContent, params){
         rentalsViews.viewCourtRentals(rentals, mainContent, params.crid, params.cid);
     } catch(error){
         console.error("Error fetching rentals:", error);
+        errorViews.viewError(mainContent, error.message)
     }
 }
 
@@ -18,6 +20,7 @@ async function getRentalDetails(mainContent, params){
         rentalsViews.viewRentalDetails(rental, mainContent);
     } catch(error){
         console.error("Error fetching rental details:", error);
+        errorViews.viewError(mainContent, error.message)
     }
 }
 
@@ -27,11 +30,22 @@ async function getUserRentals(mainContent, params){
         rentalsViews.viewUserRentals(rentals, mainContent, params.uid);
     } catch(error){
         console.error("Error fetching user rentals:", error);
+        errorViews.viewError(mainContent, error.message)
+    }
+}
+
+async function getAvailableHours(mainContent, params){
+    try{
+        const availableHours = await rentalsData.fetchAvailableHours(params.crid, params.cid, params.date);
+        rentalsViews.viewAvailableHours(availableHours, mainContent, params.crid, params.cid);
+    } catch(error){
+        console.error("Error fetching available hours:", error);
     }
 }
 
 export const rentalsHandler = {
     getCourtRentals,
     getRentalDetails,
-    getUserRentals
+    getUserRentals,
+    getAvailableHours
 }

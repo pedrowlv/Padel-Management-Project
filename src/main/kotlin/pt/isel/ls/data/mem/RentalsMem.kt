@@ -70,7 +70,7 @@ class RentalsMem : RentalsData {
         val returnRentals =
             rentals.filter { it.court.crid == crid }.filter { it.court.club.cid == cid }
         if (date != "") {
-            returnRentals.filter { it.date.date == date }
+            return returnRentals.filter { it.date.date == date }.paginateWithInfo(limit, skip)
         }
         return returnRentals.paginateWithInfo(limit, skip)
     }

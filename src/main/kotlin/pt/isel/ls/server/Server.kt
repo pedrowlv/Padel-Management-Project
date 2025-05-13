@@ -48,8 +48,8 @@ fun main() {
 
     val users = UsersWebApi(UsersServices(UsersMem()))
     //val users = UsersWebApi(UsersServices(UsersPostGres(dataSource)))
-    //val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
-    val clubs = ClubsWebApi(ClubsServices(ClubsPostGres(dataSource)))
+    val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
+    //val clubs = ClubsWebApi(ClubsServices(ClubsPostGres(dataSource)))
     val courts = CourtsWebApi(CourtsServices(CourtsMem()))
     //val courts = CourtsWebApi(CourtsServices(CourtsPostGres(dataSource)))
     val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
@@ -78,11 +78,11 @@ fun main() {
 
     val rentalRoutes =
         routes(
-            "/{rid}" bind GET to rentals::getRentalDetails,
-            "/" bind POST to rentals::createRental,
+            "/courts/" bind GET to rentals::getAvailableHours,
             "/courts/{crid}/clubs/{cid}" bind GET to rentals::getRentalsList,
             "/users/{uid}" bind GET to rentals::getUserRentals,
-            "/" bind GET to rentals::getAvailableHours,
+            "/{rid}" bind GET to rentals::getRentalDetails,
+            "/" bind POST to rentals::createRental,
             "/{rid}" bind DELETE to rentals::deleteRental,
             "/{rid}" bind PUT to rentals::updateRental,
         )

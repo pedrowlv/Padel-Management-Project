@@ -129,8 +129,25 @@ function viewUserRentals(rentals, mainContent, uid) {
     mainContent.replaceChildren(rentalsContainer);
 }
 
+function viewAvailableHours(availableHours, mainContent, crid, cid) {
+    const availableElements = availableHours.map(hour => {
+        return li(
+            {className: 'list-group-item'},
+            div({}, hour)
+        );
+    });
+
+    const availableContainer = div(
+        {className: 'container mt-4'},
+        h1({className: 'mb-3'}, "Available Hours"),
+        ul({className: 'list-group'}, ...availableElements)
+    );
+    mainContent.replaceChildren(availableContainer);
+}
+
 export const rentalViews = {
     viewCourtRentals,
     viewRentalDetails,
-    viewUserRentals
+    viewUserRentals,
+    viewAvailableHours
 };

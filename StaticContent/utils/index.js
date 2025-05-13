@@ -11,14 +11,20 @@ window.addEventListener('hashchange', hashChangeHandler)
 
 function loadHandler(){
     router.addRouteHandler("home", homeHandler.getHome)
+
     router.addRouteHandler("clubs", clubhandler.getClubs)
     router.addRouteHandler("clubs/{cid}", clubhandler.getClubById)
     router.addRouteHandler("clubs/{cid}/courts", courtsHandler.getClubCourts)
+    router.addRouteHandler("clubs/search/", clubhandler.getClubsByName)
+
     router.addRouteHandler("users/{uid}", userHandler.getUser)
+
     router.addRouteHandler("courts/{crid}", courtsHandler.getCourtDetails)
+
+    router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}/date/{date}", rentalsHandler.getAvailableHours)
     router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}", rentalsHandler.getCourtRentals)
-    router.addRouteHandler("rentals/{rid}", rentalsHandler.getRentalDetails)
     router.addRouteHandler("rentals/users/{uid}", rentalsHandler.getUserRentals)
+    router.addRouteHandler("rentals/{rid}", rentalsHandler.getRentalDetails)
 
     router.addDefaultNotFoundRouteHandler(() => window.location.hash = "home")
 

@@ -1,5 +1,6 @@
 import {userViews} from "../views/userViews.js";
 import {usersData} from "../data/usersData.js";
+import {errorViews} from "../views/errorViews.js";
 
 async function getUser(mainContent, params){
     try{
@@ -7,6 +8,7 @@ async function getUser(mainContent, params){
         userViews.viewUser(user, mainContent);
     } catch(error){
         console.error("Error fetching user:", error);
+        errorViews.viewError(mainContent, error.message)
     }
 }
 

@@ -33,7 +33,6 @@ class ClubsServices(private val data: ClubsData) {
         limit: Int,
         skip: Int,
     ): PaginatedResult<Club> {
-        if (name.isEmpty()) throw InvalidInput("Invalid Name")
         return clubsMem.searchClubsByName(name, limit, skip)
     }
 }
