@@ -68,7 +68,7 @@ Content-Type: application/json
 }
 
 ### Get Rentals List
-GET http://localhost:8080/rentals/courts/3/clubs/4?limit=3&skip=0
+GET http://localhost:8080/rentals/courts/1/clubs/1?date=2025-05-08&limit=3&skip=0
 accept: application/json
 
 ### Get Rentals by user

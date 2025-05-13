@@ -53,63 +53,70 @@ function viewClubCourts(courts, mainContent, cid) {
 }
 
 function viewCourtDetails(court, mainContent) {
-    const clubLink = a({className: 'btn btn-link'}, court.cid);
+    let action = null;
+
+    const clubLink = a({ className: 'btn btn-link' }, court.cid);
     clubLink.href = `#clubs/${court.cid}`;
 
-    const rentalsLink = a({className: 'btn btn-primary mt-3'}, "View Rentals");
-    rentalsLink.href = `#rentals/courts/${court.crid}/clubs/${court.cid}`;
+    const viewHoursBtn = button({ className: 'btn btn-primary mt-3 mx-2' }, "View Available Hours");
+    const viewRentalsBtn = button({ className: 'btn btn-secondary mt-3' }, "View Rentals By Date");
 
-    const dateInput = input({type: 'date', className: 'form-control'});
-    const confirmBtn = button({className: 'btn btn-success'}, "Confirm");
+    const dateInput = input({ type: 'date', className: 'form-control' });
+    const confirmBtn = button({ className: 'btn btn-success mt-2' }, "Confirmar");
 
     const datePickerContainer = div(
-        {className: 'mt-3', style: 'display: none;'},
-        div({className: 'input-group mb-3'},
-            div({className: 'input-group-prepend'},
-                div({className: 'input-group-text'}, "Data:")
+        { className: 'mt-3', style: 'display: none;' },
+        div({ className: 'input-group mb-3' },
+            div({ className: 'input-group-prepend' },
+                div({ className: 'input-group-text' }, "Data:")
             ),
             dateInput
         ),
         confirmBtn
     );
 
-    const viewHoursBtn = button({className: 'btn btn-primary mt-3 mx-2'}, "View Available Hours");
     viewHoursBtn.addEventListener('click', () => {
-        datePickerContainer.style.display = 'block';
+        action = 'available';
+        datePickerContainer.style.display = 'flex';
+    });
+    viewRentalsBtn.addEventListener('click', () => {
+        action = 'rentals';
+        datePickerContainer.style.display = 'flex';
     });
 
     confirmBtn.addEventListener('click', () => {
         const selectedDate = dateInput.value;
-        if(selectedDate) {
-            const hash= `#rentals/courts/${court.crid}/clubs/${court.cid}/date/${selectedDate}`;
-            console.log(hash)
-            window.location.hash = hash;
-        } else {
-            alert("Please, select a date.");
+        if (!selectedDate) return alert("Selecione uma data");
+        const { crid, cid } = court;
+        if (action === 'available') {
+            window.location.hash = `#rentals/courts/${crid}/clubs/${cid}/available/${selectedDate}`;
+        } else if (action === 'rentals') {
+            window.location.hash = `#rentals/courts/${crid}/clubs/${cid}/date/${selectedDate}`;
         }
     });
 
     const courtContainer = div(
-        {className: 'container mt-4'},
-        h1({className: 'mb-3'}, "Court Details"),
+        { className: 'container mt-4' },
+        h1({ className: 'mb-3' }, "Court Details"),
         div(
-            {className: 'card'},
-            div({className: 'card-header'}, h1({}, court.name)),
+            { className: 'card' },
+            div({ className: 'card-header' }, h1({}, court.name)),
             div(
-                {className: 'card-body'},
+                { className: 'card-body' },
                 ul(
-                    {className: 'list-group'},
-                    li({className: 'list-group-item'}, `Court ID: ${court.crid}`),
-                    li({className: 'list-group-item'}, 'Club: ', clubLink)
+                    { className: 'list-group' },
+                    li({ className: 'list-group-item' }, `Court ID: ${court.crid}`),
+                    li({ className: 'list-group-item' }, 'Club: ', clubLink)
                 )
             )
         ),
-        div({className: 'd-flex'}, rentalsLink, viewHoursBtn),
+        div({ className: 'd-flex' }, viewHoursBtn, viewRentalsBtn),
         datePickerContainer
     );
 
     mainContent.replaceChildren(courtContainer);
 }
+
 
 export const courtViews = {
     viewClubCourts,

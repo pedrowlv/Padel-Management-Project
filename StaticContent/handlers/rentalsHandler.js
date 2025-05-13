@@ -43,9 +43,20 @@ async function getAvailableHours(mainContent, params){
     }
 }
 
+async function getRentalsByDate(mainContent, params){
+    try{
+        const rentals = await rentalsData.fetchCourtRentalsByDate(params.cid, params.crid, params.date, limit, rentalsData.state.skip);
+        rentalsViews.viewCourtRentals(rentals, mainContent, params.crid, params.cid);
+    } catch(error){
+        console.error("Error fetching rentals by date:", error);
+        errorViews.viewError(mainContent, error.message)
+    }
+}
+
 export const rentalsHandler = {
     getCourtRentals,
     getRentalDetails,
     getUserRentals,
-    getAvailableHours
+    getAvailableHours,
+    getRentalsByDate
 }

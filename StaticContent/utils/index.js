@@ -21,7 +21,8 @@ function loadHandler(){
 
     router.addRouteHandler("courts/{crid}", courtsHandler.getCourtDetails)
 
-    router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}/date/{date}", rentalsHandler.getAvailableHours)
+    router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}/date/{date}", rentalsHandler.getRentalsByDate)
+    router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}/available/{date}", rentalsHandler.getAvailableHours)
     router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}", rentalsHandler.getCourtRentals)
     router.addRouteHandler("rentals/users/{uid}", rentalsHandler.getUserRentals)
     router.addRouteHandler("rentals/{rid}", rentalsHandler.getRentalDetails)
