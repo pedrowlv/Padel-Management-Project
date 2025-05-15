@@ -12,6 +12,7 @@ window.addEventListener('hashchange', hashChangeHandler)
 function loadHandler(){
     router.addRouteHandler("home", homeHandler.getHome)
 
+    router.addRouteHandler("clubs/create/{name}", clubhandler.createClub)
     router.addRouteHandler("clubs", clubhandler.getClubs)
     router.addRouteHandler("clubs/{cid}", clubhandler.getClubById)
     router.addRouteHandler("clubs/{cid}/courts", courtsHandler.getClubCourts)
@@ -20,7 +21,9 @@ function loadHandler(){
     router.addRouteHandler("users/{uid}", userHandler.getUser)
 
     router.addRouteHandler("courts/{crid}", courtsHandler.getCourtDetails)
+    router.addRouteHandler("courts/clubs/{cid}/create/{name}", courtsHandler.createCourt)
 
+    router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}/create/{date}/{startTime}/{endTime}", rentalsHandler.createRental)
     router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}/date/{date}", rentalsHandler.getRentalsByDate)
     router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}/available/{date}", rentalsHandler.getAvailableHours)
     router.addRouteHandler("rentals/courts/{crid}/clubs/{cid}", rentalsHandler.getCourtRentals)

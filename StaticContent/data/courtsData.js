@@ -14,8 +14,20 @@ function fetchCourtById(courtId) {
         .then(res => res.json());
 }
 
+function createCourt(cid, name, token) {
+    return fetch(API_BASE_URL + `courts`, {
+        method: "Post",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": '8a96586e-c389-4712-a854-8263fdd920f5'
+        },
+        body: JSON.stringify({ cid, name })
+    }).then(res => res.json());
+}
+
 export const courtsData = {
     fetchClubCourts,
     fetchCourtById,
+    createCourt,
     state
 };

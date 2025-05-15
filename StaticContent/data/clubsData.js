@@ -19,10 +19,23 @@ function fetchClubsByName(name, limit, skip) {
         .then(res => res.json());
 }
 
+
+function createClub(name, token) {
+    return fetch(API_BASE_URL + `clubs`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": '8a96586e-c389-4712-a854-8263fdd920f5'
+        },
+        body: JSON.stringify({ name })
+    }).then(res => res.json());
+}
+
 export const clubsData = {
     fetchClubs,
     fetchClubById,
     fetchClubsByName,
+    createClub,
     state
 };
 

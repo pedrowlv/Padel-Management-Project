@@ -52,8 +52,8 @@ fun main() {
     //val clubs = ClubsWebApi(ClubsServices(ClubsPostGres(dataSource)))
     val courts = CourtsWebApi(CourtsServices(CourtsMem()))
     //val courts = CourtsWebApi(CourtsServices(CourtsPostGres(dataSource)))
-    //val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
-    val rentals = RentalsWebApi(RentalsServices(RentalsPostGres(dataSource)))
+    val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
+    //val rentals = RentalsWebApi(RentalsServices(RentalsPostGres(dataSource)))
 
     val userRoutes =
         routes(

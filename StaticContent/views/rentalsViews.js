@@ -14,6 +14,64 @@ function viewCourtRentals(rentals, mainContent, crid, cid) {
         );
     });
 
+    const createRentalBtn = button({className: 'btn btn-success mt-3 me-2'}, "Create Rental");
+
+    // Elementos do formulário
+    const dateInput = input({
+        type: 'date',
+        className: 'form-control mb-2',
+        required: true
+    });
+
+    const startTimeInput = input({
+        type: 'number',
+        className: 'form-control mb-2',
+        min: '0',
+        max: '23',
+        placeholder: 'Hora de início (0-23)',
+        required: true
+    });
+
+    const endTimeInput = input({
+        type: 'number',
+        className: 'form-control mb-2',
+        min: '0',
+        max: '23',
+        placeholder: 'Hora de término (0-23)',
+        required: true
+    });
+
+    const submitBtn = button({type: 'submit', className: 'btn btn-primary'}, "Confirmar");
+
+    const createForm = form(
+        {className: 'mt-3'},
+        div({className: 'mb-2'}, label({className: 'form-label'}, "Data:"), dateInput),
+        div({className: 'mb-2'}, label({className: 'form-label'}, "Hora de início:"), startTimeInput),
+        div({className: 'mb-2'}, label({className: 'form-label'}, "Hora de término:"), endTimeInput),
+        submitBtn
+    );
+
+    createForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const date = dateInput.value;
+        const startTime = parseInt(startTimeInput.value);
+        const endTime = parseInt(endTimeInput.value);
+
+        if (!date || !startTime || !endTime) return alert("Preencha todos os campos");
+
+        window.location.hash = `#rentals/create/${crid}/${cid}/${date}/${startTime}/${endTime}`;
+    });
+
+    const formContainer = div(
+        {className: 'card p-3 mt-3', style: 'display:none;'},
+        h4({}, "Nova Reserva"),
+        createForm
+    );
+
+    createRentalBtn.addEventListener('click', () => {
+        formContainer.style.display = formContainer.style.display === 'none' ? 'block' : 'none';
+    });
+
     const next = button({className: 'btn btn-primary mt-3'}, "Next");
     next.addEventListener('click', () => {
         if (rentals.next) {

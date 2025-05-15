@@ -26,9 +26,19 @@ async function getClubById(mainContent, params) {
 async function getClubsByName(mainContent, params) {
     try {
         const clubs = await clubsData.fetchClubsByName(params.name, limit, clubsData.state.skip);
-        clubViews.viewClubsByName(clubs, mainContent);
+        clubViews.viewClubsByName(clubs, mainContent, params.name);
     } catch (error) {
         console.error("Erro ao buscar clubes:", error);
+        errorViews.viewError(mainContent, error.message)
+    }
+}
+
+async function createClub(mainContent, params) {
+    try{
+        const created = await clubsData.createClub(params.name);
+        clubViews.viewClubById(created, mainContent);
+    } catch (error) {
+        console.error("Erro ao criar Clube:", error);
         errorViews.viewError(mainContent, error.message)
     }
 }
@@ -36,6 +46,7 @@ async function getClubsByName(mainContent, params) {
 export const clubhandler =  {
     getClubs,
     getClubById,
-    getClubsByName
+    getClubsByName,
+    createClub
 };
 

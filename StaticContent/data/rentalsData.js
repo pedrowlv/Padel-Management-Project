@@ -29,11 +29,23 @@ function fetchCourtRentalsByDate(crid, cid, date) {
         .then(res => res.json());
 }
 
+function fetchCreateRental(crid, cid, date, startTime, endTime, token) {
+    return fetch(API_BASE_URL + `rentals`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": '8a96586e-c389-4712-a854-8263fdd920f5'
+        },
+        body: JSON.stringify({ crid, cid, date, startTime, endTime })
+    }).then(res => res.json());
+}
+
 export const rentalsData = {
     fetchCourtRentals,
     fetchRentalDetails,
     fetchUserRentals,
     fetchAvailableHours,
     fetchCourtRentalsByDate,
+    fetchCreateRental,
     state
 };

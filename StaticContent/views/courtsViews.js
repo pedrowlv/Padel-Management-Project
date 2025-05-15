@@ -60,9 +60,31 @@ function viewCourtDetails(court, mainContent) {
 
     const viewHoursBtn = button({ className: 'btn btn-primary mt-3 mx-2' }, "View Available Hours");
     const viewRentalsBtn = button({ className: 'btn btn-secondary mt-3' }, "View Rentals By Date");
+    const createRentalBtn = button({ className: 'btn btn-success mt-3 mx-2' }, "Create Rental");
 
     const dateInput = input({ type: 'date', className: 'form-control' });
     const confirmBtn = button({ className: 'btn btn-success mt-2' }, "Confirmar");
+
+    const startTimeInput = input({
+        type: 'number',
+        className: 'form-control mb-2',
+        min: '0',
+        max: '23',
+        placeholder: 'Hora de início (0-23)'
+    });
+
+    const endTimeInput = input({
+        type: 'number',
+        className: 'form-control mb-2',
+        min: '0',
+        max: '23',
+        placeholder: 'Hora de término (0-23)'
+    });
+
+    const allRentalsBtn = button({ className: 'btn btn-info mt-3' }, "View All Rentals");
+    allRentalsBtn.addEventListener('click', () => {
+        window.location.hash = `#rentals/courts/${court.crid}/clubs/${court.cid}`;
+    });
 
     const datePickerContainer = div(
         { className: 'mt-3', style: 'display: none;' },
@@ -75,23 +97,58 @@ function viewCourtDetails(court, mainContent) {
         confirmBtn
     );
 
+    const createRentalContainer = div(
+        { className: 'mt-3', style: 'display: none;' },
+        div({ className: 'card p-3' },
+            h1({ className: 'h4 mb-3' }, "Nova Reserva"),
+            div({ className: 'mb-2' },
+                div({ className: 'input-group-text' }, "Data:"),
+                dateInput
+            ),
+            div({ className: 'mb-2' },
+                div({ className: 'input-group-text' }, "Hora de início:"),
+                startTimeInput
+            ),
+            div({ className: 'mb-2' },
+                div({ className: 'input-group-text' }, "Hora de término:"),
+                endTimeInput
+            ),
+            confirmBtn
+        )
+    );
+
     viewHoursBtn.addEventListener('click', () => {
         action = 'available';
         datePickerContainer.style.display = 'flex';
+        createRentalContainer.style.display = 'none';
     });
+
     viewRentalsBtn.addEventListener('click', () => {
         action = 'rentals';
         datePickerContainer.style.display = 'flex';
+        createRentalContainer.style.display = 'none';
+    });
+
+    createRentalBtn.addEventListener('click', () => {
+        action = 'create';
+        createRentalContainer.style.display = 'block';
+        datePickerContainer.style.display = 'none';
     });
 
     confirmBtn.addEventListener('click', () => {
         const selectedDate = dateInput.value;
         if (!selectedDate) return alert("Selecione uma data");
+
         const { crid, cid } = court;
+
         if (action === 'available') {
             window.location.hash = `#rentals/courts/${crid}/clubs/${cid}/available/${selectedDate}`;
         } else if (action === 'rentals') {
             window.location.hash = `#rentals/courts/${crid}/clubs/${cid}/date/${selectedDate}`;
+        } else if (action === 'create') {
+            const startTime = parseInt(startTimeInput.value);
+            const endTime = parseInt(endTimeInput.value);
+            window.location.hash = `#rentals/courts/${crid}/clubs/${cid}/create/${selectedDate}/${startTime}/${endTime}`;
         }
     });
 
@@ -110,12 +167,14 @@ function viewCourtDetails(court, mainContent) {
                 )
             )
         ),
-        div({ className: 'd-flex' }, viewHoursBtn, viewRentalsBtn),
-        datePickerContainer
+        div({ className: 'd-flex flex-wrap' }, viewHoursBtn, viewRentalsBtn, createRentalBtn, allRentalsBtn),
+        datePickerContainer,
+        createRentalContainer
     );
 
     mainContent.replaceChildren(courtContainer);
 }
+
 
 
 export const courtViews = {

@@ -24,7 +24,18 @@ async function getCourtDetails(mainContent, params){
     }
 }
 
+async function createCourt(mainContent, params){
+    try{
+        const created = await courtsData.createCourt(params.cid, params.name);
+        courtViews.viewCourtDetails(created, mainContent);
+    } catch(error){
+        console.error("Error creating court:", error);
+        errorViews.viewError(mainContent, error.message)
+    }
+}
+
 export const courtsHandler = {
     getClubCourts,
-    getCourtDetails
+    getCourtDetails,
+    createCourt
 }

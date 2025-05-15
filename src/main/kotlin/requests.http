@@ -1,5 +1,5 @@
 ### Get User
-GET http://localhost:8080/users/3
+GET http://localhost:8080/users/2
 accept: application/json
 
 ### Create User
@@ -25,11 +25,11 @@ accept: application/json
 
 ### Create Club
 POST http://localhost:8080/clubs
-Authorization: da0379bd-8cbb-4f2b-a4f8-bb84ecc1c434
+Authorization: 9d2e018e-384b-495e-9024-3f59d9ce8494
 Content-Type: application/json
 
 {
-  "name": "newNotSoSpecial"
+  "name": "batecinco"
 }
 
 ### Get Court By Id
