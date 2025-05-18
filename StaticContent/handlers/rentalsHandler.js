@@ -2,6 +2,7 @@ import {rentalViews as rentalsViews} from "../views/rentalsViews.js";
 import {rentalsData} from "../data/rentalsData.js";
 import {limit} from "../utils/config.js";
 import {errorViews} from "../views/errorViews.js";
+import {homeViews} from "../views/homeViews.js";
 
 
 async function getCourtRentals(mainContent, params){
@@ -56,9 +57,29 @@ async function getRentalsByDate(mainContent, params){
 async function createRental(mainContent, params){
     try{
         const created = await rentalsData.fetchCreateRental(params.crid, params.cid, params.date, params.startTime, params.endTime, params.token);
-        rentalsViews.viewRentalDetails(created, mainContent);
+        rentalsViews.viewCourtDetails(created, mainContent);
     } catch(error){
         console.error("Error creating rental:", error);
+        errorViews.viewError(mainContent, error.message)
+    }
+}
+
+async function deleteRental(mainContent, params){
+    try{
+        await rentalsData.fetchDeleteRental(params.rid);
+        homeViews.viewHome(mainContent)
+    } catch(error){
+        console.error("Error deleting rental:", error);
+        errorViews.viewError(mainContent, error.message)
+    }
+}
+
+async function updateRental(mainContent, params){
+    try{
+        const updated = await rentalsData.fetchUpdateRental(params.rid, params.date, params.startTime, params.endTime);
+        rentalsViews.viewRentalDetails(updated, mainContent);
+    } catch(error){
+        console.error("Error updating rental:", error);
         errorViews.viewError(mainContent, error.message)
     }
 }
@@ -69,5 +90,7 @@ export const rentalsHandler = {
     getUserRentals,
     getAvailableHours,
     getRentalsByDate,
-    createRental
+    createRental,
+    deleteRental,
+    updateRental
 }

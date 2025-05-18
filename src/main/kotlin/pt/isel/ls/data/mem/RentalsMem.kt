@@ -23,9 +23,15 @@ class RentalsMem : RentalsData {
         date: String,
         startTime: Int,
         endTime: Int,
+        excludeRid: Int? = null
     ): Boolean {
-        val rentalsOnDate = rentals.filter { it.court.crid == crid && it.date.date == date }
-        for (rental in rentalsOnDate) {
+        val rentalsToCheck = if (excludeRid != null) {
+            rentals.filter { it.court.crid == crid && it.date.date == date && it.rid != excludeRid }
+        } else {
+            rentals.filter { it.court.crid == crid && it.date.date == date }
+        }
+
+        for (rental in rentalsToCheck) {
             val rentalStart = rental.duration.startTime
             val rentalEnd = rental.duration.endTime
             if (startTime < rentalEnd && endTime > rentalStart) {
@@ -134,7 +140,7 @@ class RentalsMem : RentalsData {
             throw InvalidInput("Invalid time range: start time must be less than end time and within 0-24 hours")
         }
 
-        if (!isCourtAvailable(rental.court.crid, newDate, newStart, newEnd)) {
+        if (!isCourtAvailable(rental.court.crid, newDate, newStart, newEnd, rid)) {
             throw InvalidDate("The new time slot [$newStart-$newEnd] on $newDate is not available for this court")
         }
 

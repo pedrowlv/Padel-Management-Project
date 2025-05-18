@@ -69,3 +69,10 @@ a:hover {
     text-decoration: underline;
     color: white;
 }
+
+.btn-primary:hover {
+    background-color: #0d6efd;
+    color: black;
+    border-color: #000000;
+    opacity: 1;
+}

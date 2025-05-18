@@ -1,4 +1,4 @@
-import { h1, ul, li, div, a, button } from "../html/DLS.js";
+import {h1, ul, li, div, a, button, h4, form, label, input, img} from "../html/DLS.js";
 import { rentalsData } from "../data/rentalsData.js";
 import { limit } from "../utils/config.js";
 import { rentalsHandler } from "../handlers/rentalsHandler.js";
@@ -107,7 +107,89 @@ function viewRentalDetails(rental, mainContent) {
     const courtLink = a({className: 'btn btn-link'}, rental.court);
     courtLink.href = `#courts/${rental.court}`;
 
-    const backButton = a({className: 'btn btn-secondary mt-3'}, "Back to Rentals");
+    const editIcon = button({className: 'btn btn-warning btn-sm me-2'},
+        img({
+            src: 'https://www.freeiconspng.com/thumbs/edit-icon-png/edit-new-icon-22.png',
+            alt: 'Edit',
+            width: 20,
+            height: 20
+        })
+    );
+    const deleteIcon = button({className: 'btn btn-danger btn-sm'},
+        img({
+            src: 'https://cdn-icons-png.freepik.com/512/1345/1345874.png',
+            alt: 'Delete',
+            width: 20,
+            height: 20
+        })
+    );
+
+    const dateInput = input({
+        type: 'date',
+        className: 'form-control mb-2',
+        value: rental.date,
+        required: true
+    });
+
+    const startTimeInput = input({
+        type: 'number',
+        className: 'form-control mb-2',
+        min: '0',
+        max: '23',
+        value: rental.duration.first,
+        placeholder: 'Start Time (0-23)',
+        required: true
+    });
+
+    const endTimeInput = input({
+        type: 'number',
+        className: 'form-control mb-2',
+        min: '0',
+        max: '23',
+        value: rental.duration.second,
+        placeholder: 'Ending Time (0-23)',
+        required: true
+    });
+
+    const submitBtn = button({type: 'submit', className: 'btn btn-primary'}, "Salvar");
+    const cancelBtn = button({type: 'button', className: 'btn btn-secondary ms-2'}, "Cancelar");
+
+    const editForm = form(
+        {className: 'mt-3'},
+        div({className: 'mb-2'}, label({className: 'form-label'}, "Data:"), dateInput),
+        div({className: 'mb-2'}, label({className: 'form-label'}, "Hora de início:"), startTimeInput),
+        div({className: 'mb-2'}, label({className: 'form-label'}, "Hora de término:"), endTimeInput),
+        div({className: 'd-flex'}, submitBtn, cancelBtn)
+    );
+
+    const editFormContainer = div(
+        {className: 'card p-3 mt-3', style: 'display: none;'},
+        h4({}, "Edit Rental"),
+        editForm
+    );
+
+    editIcon.addEventListener('click', () => {
+        editFormContainer.style.display = editFormContainer.style.display === 'none' ? 'block' : 'none';
+    });
+
+    cancelBtn.addEventListener('click', () => {
+        editFormContainer.style.display = 'none';
+    });
+
+    deleteIcon.addEventListener('click', () => {
+            window.location.hash = `#rentals/delete/${rental.rid}`;
+    });
+
+    editForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const date = dateInput.value;
+        const startTime = parseInt(startTimeInput.value);
+        const endTime = parseInt(endTimeInput.value);
+
+        window.location.hash = `#rentals/update/${rental.rid}/${date}/${startTime}/${endTime}`;
+    });
+
+    const backButton = a({className: 'btn btn-secondary mt-3 me-2'}, "Back to Rentals");
     backButton.href = `#rentals/users/${rental.uid}`;
 
     const backToUser = a({className: 'btn btn-secondary mt-3'}, "Back to User");
@@ -118,8 +200,9 @@ function viewRentalDetails(rental, mainContent) {
         h1({className: 'mb-3 text-primary'}, "Rental Details"),
         div(
             {className: 'card shadow'},
-            div({className: 'card-header bg-primary text-white'},
-                h1({className: 'h3 mb-0'}, `Rental #${rental.rid}`)
+            div({className: 'card-header bg-primary text-white d-flex justify-content-between align-items-center'},
+                h1({className: 'h3 mb-0'}, `Rental #${rental.rid}`),
+                div({className: 'd-flex'}, editIcon, deleteIcon)
             ),
             div(
                 {className: 'card-body'},
@@ -133,8 +216,8 @@ function viewRentalDetails(rental, mainContent) {
                 )
             )
         ),
-        backButton,
-        backToUser
+        editFormContainer,
+        div({className: 'd-flex mt-3'}, backButton, backToUser)
     );
     mainContent.replaceChildren(rentalContainer);
 }

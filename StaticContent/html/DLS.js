@@ -118,3 +118,7 @@ export function section(attributesOrChild, ...children) {
 export function article(attributesOrChild, ...children) {
     return createElement("article", attributesOrChild, ...children);
 }
+
+export function h4(attributesOrChild, ...children) {
+    return createElement("h4", attributesOrChild, ...children);
+}

@@ -40,6 +40,28 @@ function fetchCreateRental(crid, cid, date, startTime, endTime, token) {
     }).then(res => res.json());
 }
 
+function fetchDeleteRental(rid) {
+    return fetch(API_BASE_URL + `rentals/${rid}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": '8a96586e-c389-4712-a854-8263fdd920f5'
+        }
+    }).then(res => res.json());
+}
+
+function fetchUpdateRental(rid, newDate, newStartTime, newEndTime) {
+    return fetch(API_BASE_URL + "rentals/" + rid, {
+        method: "PUT",
+        headers: {
+            "Authorization": '8a96586e-c389-4712-a854-8263fdd920f5',
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ newDate: newDate, newStartTime: newStartTime, newEndTime: newEndTime })
+    }).then(res => res.json());
+}
+
 export const rentalsData = {
     fetchCourtRentals,
     fetchRentalDetails,
@@ -47,5 +69,7 @@ export const rentalsData = {
     fetchAvailableHours,
     fetchCourtRentalsByDate,
     fetchCreateRental,
+    fetchDeleteRental,
+    fetchUpdateRental,
     state
 };

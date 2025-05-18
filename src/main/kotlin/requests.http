@@ -1,5 +1,5 @@
 ### Get User
-GET http://localhost:8080/users/2
+GET http://localhost:8080/users/1
 accept: application/json
 
 ### Create User
@@ -76,7 +76,7 @@ GET http://localhost:8080/rentals/users/1?limit=6&skip=0
 accept: application/json
 
 ### Get available rent hours of court
-GET http://localhost:8080/rentals/courts/?date=2025-11-11&crid=1&cid=1
+GET http://localhost:8080/rentals/courts/?date=2025-11-12&crid=1&cid=1
 accept: application/json
 
 ### Delete a Rental
@@ -85,14 +85,14 @@ Authorization: 5a93dac9-9687-4b75-a8e7-b25591ff63e2
 accept: application/json
 
 ### Update a Rental
-PUT http://localhost:8080/rentals/5
-Authorization: da0379bd-8cbb-4f2b-a4f8-bb84ecc1c434
+PUT http://localhost:8080/rentals/1
+Authorization: 8a96586e-c389-4712-a854-8263fdd920f5
 accept: application/json
 Content-Type: application/json
 
 {
-  "newDate": "2025-04-22",
-  "newStartTime": 14,
+  "newDate": "2025-11-12",
+  "newStartTime": 9,
   "newEndTime": 20
 }
 
