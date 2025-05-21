@@ -2,6 +2,7 @@ import { h1, ul, li, div, a, button, input } from "../html/DLS.js";
 import { courtsData } from "../data/courtsData.js";
 import { limit } from "../utils/config.js";
 import { courtsHandler } from "../handlers/courtsHandler.js";
+import {helpers} from "../html/HelperFunctions.js";
 
 function viewClubCourts(courts, mainContent, cid) {
     if (courts.list.length > 0) {
@@ -44,11 +45,20 @@ function viewClubCourts(courts, mainContent, cid) {
         );
         mainContent.replaceChildren(courtsContainer);
     } else {
-        const noCourtsMessage = div(
-            {className: 'alert alert-info mt-4'},
-            "No courts available for this club."
+        const backToClubBtn = a({className: 'btn btn-primary'}, "Back to Club");
+        backToClubBtn.href = `#clubs/${cid}`;
+
+        const createCourtBtn = button({className: 'btn btn-success'}, "Create New Court");
+        createCourtBtn.addEventListener('click', () => {
+            window.location.hash = `#courts/create/${cid}`;
+        });
+
+        const nothingFoundView = helpers.createNothingFoundView(
+            "No courts found associated to this club",
+            [backToClubBtn, createCourtBtn]
         );
-        mainContent.replaceChildren(noCourtsMessage);
+
+        mainContent.replaceChildren(nothingFoundView);
     }
 }
 
