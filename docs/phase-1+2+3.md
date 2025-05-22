@@ -454,7 +454,7 @@ Clicando num clube, campo, etc, o sistema:
 
 1. Carrega a informação correspondente.
 2. Chama a view certa para desenhar.
-3. As views têm links (`<a>`) com `href` especiais como `#clubs/123`, `#courts/456`, etc.
+3. As views têm links (`<a>`, botões, etc.) com `href` especiais como `#clubs/123`, `#courts/456`, etc.
 4. O router lê esses `href`.
 5. Chama os handlers corretos (ex: `clubsHandler`, `courtsHandler`).
 6. O handler vai buscar dados ao servidor/repositório.
