@@ -312,12 +312,12 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 | Ficheiro       | Funções Principais                     | O que fazem                          | Elementos Relacionados           |
 |----------------|-----------------------------------------|--------------------------------------|----------------------------------|
-| `clubViews.js` | `viewClubs`, `viewClubById`, `viewClubsByName`   | Lista clubes, mostra detalhes de um clube, cria clubes | Clubes (`clubs`) e Donos (`users`) |
-| `courtViews.js`| `viewClubCourts`, `viewCourtDetails`    | Lista campos, mostra detalhes de um campo, criar alugueres (escolhendo o dia e hora), ver uma lista de alugueres nesse court, ver os horários disponíveis, criar clubes | Campos (`courts`), Clubes (`clubs`) e Alugueres (`rentals`)|
+| `clubViews.js` | `viewClubs`, `viewClubById`, `viewClubsByName`   | Lista clubes, mostra detalhes de um clube, criar clubes | Clubes (`clubs`) e Donos (`users`) |
+| `courtViews.js`| `viewClubCourts`, `viewCourtDetails`    | Lista campos, mostra detalhes de um campo, criar alugueres (escolhendo o dia e hora), ver uma lista de alugueres nesse court, ver os horários disponíveis, criar campos | Campos (`courts`), Clubes (`clubs`) e Alugueres (`rentals`)|
 | `rentalViews.js`| `viewCourtRentals`, `viewRentalDetails`, `viewUserRentals`, `viewAvailableHours`  | Lista alugueres, mostra detalhes de aluguer. mostra alugueres do utilizador, mostra os horários disponíveis, edita ou apaga alugueres existentes | Alugueres (`rentals`), Campos (`courts`), Utilizadores (`users`) |
-| `homeViews.js` | `viewHome`                             | Mostra a página inicial, ver os clubes disponíveis, pesquisar pelo nome do clube (incluíndo pesquisas parciais do nome)             | Página inicial e Clubes (`clubs`)           |
-| `errorViews.js`| `viewError`                            | Mostra uma mensagem de erro          | Página de erro                   |
-| `userViews.js`| `viewUser`                            | Mostra o ID do utilizador e o seu nome          | Lista de rentals                   |
+| `homeViews.js` | `viewHome`                             | Mostra a página inicial, ver os clubes disponíveis, pesquisar pelo nome do clube (incluíndo pesquisas parciais do nome)             | Página inicial (`home`) e Clubes (`clubs`)           |
+| `errorViews.js`| `viewError`                            | Mostra uma mensagem de erro          | Página de erro(`error`)                    |
+| `userViews.js`| `viewUser`                            | Mostra o ID do utilizador e o seu nome          | Alugueres (`rentals`)                   |
 
 ---
 
@@ -327,8 +327,8 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 ### `viewClubs(clubs, mainContent)`
 - Lista todos os clubes recebidos.
-- Cada clube é um link que leva para os detalhes desse clube (`#clubs/{cid}`).
-- Botões "Next" e "Previous" mudam a lista com base na paginação (`clubsData.state.skip`).
+- Cada clube é um link que leva para os detalhes desse clube.
+- Botões "Next" e "Previous" mudam a lista com base na paginação.
 - Permite criar novos clubes apenas com novos nomes
 
 ### `viewClubById(club, mainContent)`
@@ -348,13 +348,20 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
   - Dono do clube (com link para o utilizador)
   - Botão para ver os campos (View Courts) do clube
   - Botão para voltar à lista de clubes
+
+**Conexões importantes:**
+- Liga clubes a utilizadores (proprietário).
+- Liga clubes aos seus campos.
+- 
 ---
 
 ## 2. `courtViews.js`
 
 ### `viewClubCourts(courts, mainContent, cid)`
 - Lista todos os campos de um clube.
+- Botões "Next" e "Previous" mudam a lista com base na paginação.
 - Cada campo é um link para os detalhes desse campo.
+- Permite criar novos campos com novos nomes
 
 ### `viewCourtDetails(court, mainContent)`
 - Mostra detalhes de um campo:
@@ -375,6 +382,7 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 ### `viewCourtRentals(rentals, mainContent, crid, cid)`
 - Lista todos os alugueres de um certo campo.
+- Cria uma nova reserva
 
 ### `viewRentalDetails(rental, mainContent)`
 - Mostra detalhes de um aluguer:
