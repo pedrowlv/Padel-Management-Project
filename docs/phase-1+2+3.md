@@ -47,10 +47,10 @@ In our Open-API specification, we highlight the following aspects:
 
 ### Request Details
 -> A request is processed by the following components:
-- Router (http_server): Define e direciona as requisições para os handlers apropriados.
-- Web API Layer (http_webApi): Implementa os handlers para processar as requisições HTTP.
-- Service Layer (http_services): Contém a lógica de negócio, como validação de parâmetros e interação com o repositório.
-- Data Layer (http_data): Armazena e recupera dados da memória ou base de dados PostgreSQL.
+- Router (Server): Define e direciona as requisições para os handlers apropriados.
+- Web API Layer (webApi): Implementa os handlers para processar as requisições HTTP.
+- Service Layer (services): Contém a lógica de negócio, como validação de parâmetros e interação com o repositório.
+- Data Layer (data): Armazena e recupera dados da memória ou base de dados PostgreSQL.
 - Logger (http_server.logRequest()): Regista os detalhes das requisições recebidas.
 
 -> The relevant classes/functions used internally in a request include: (for example)
@@ -95,6 +95,7 @@ The following classes were created to help with data access:
   - `getClubs(limit: Int, skip: Int)`: Recupera uma lista de clubes com paginação baseada nos parâmetros `limit` e `skip`.  
   - `getClubById(cid: Int)`: Recupera um clube pelo seu identificador único (`cid`). Se o clube não for encontrado, é lançada uma exceção `NotFound`.  
   - `createClubs(name: String, token: String)`: Cria um novo clube com o nome fornecido e o token de autenticação, gerando um `cid` único. O clube é adicionado à lista em memória e retornado.
+  - `searchClubsByName(name: String, limit: Int, skip: Int)`: Filtra os clube pelo nome.
 
 - **Classe 2: ClubsPostGres**  
   Esta classe fornece um armazenamento baseado em PostgreSQL para a gestão de clubes. Implementa a interface `ClubsData`, com métodos para recuperar e criar clubes a partir de um banco de dados PostgreSQL. A classe conecta ao banco de dados usando JDBC e executa consultas SQL para interagir com a tabela `clubs`.  
@@ -103,6 +104,7 @@ The following classes were created to help with data access:
   - `getClubs(limit: Int, skip: Int)`: Recupera uma lista de clubes do banco de dados PostgreSQL com paginação baseada nos parâmetros `limit` e `skip`.  
   - `getClubById(cid: Int)`: Recupera um clube do banco de dados PostgreSQL pelo seu `cid`. Se o clube for encontrado, os detalhes são retornados como um objeto `Club`. Se nenhum clube for encontrado, é lançada uma exceção `NotFound`.  
   - `createClubs(name: String, token: String)`: Insere um novo clube na tabela `clubs` com o nome fornecido e um token de autenticação. Após a inserção, o clube recém-criado é retornado. Se a criação falhar, uma exceção `InvalidInput` é lançada.
+  - `searchClubsByName(name: String, limit: Int, skip: Int)`: Recupera clubes com o nome (parcial) dado.
 
 - **Classe 3: CourtsMem**  
   Esta classe fornece um armazenamento em memória para a gestão de campos (courts). Implementa a interface `CourtsData`, com métodos para recuperar e criar campos. Os campos são armazenados numa lista mutável e são identificados por um `crid` único.  
@@ -123,7 +125,8 @@ The following classes were created to help with data access:
 - **Classe 5: RentalsMem**  
   Esta classe fornece um armazenamento em memória para a gestão de alugueres. Implementa a interface `RentalsData`, com métodos para recuperar e criar alugueres.  
 
-  **Métodos**:  
+  **Métodos**:
+  -  `isCourtAvailable(crid: Int, date: String, startTime: Int, endTime: Int, excludeRid: Int? = null `: Verifica se o campo está disponível no dia e horas escolhidas.
   - `getRentalDetails(rid: Int)`: Recupera os detalhes de um aluguer pelo seu identificador único (`rid`).  
   - `createRental(input: RentalInput, token: String)`: Cria um novo aluguer com base nos dados fornecidos pelo `RentalInput` e um token de autenticação.  
   - `getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int)`: Recupera uma lista de alugueres para um campo (`crid`) num clube (`cid`) numa data específica, aplicando paginação.  
@@ -352,7 +355,8 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 **Conexões importantes:**
 - Liga clubes a utilizadores (proprietário).
 - Liga clubes aos seus campos.
-- 
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
+
 ---
 
 ## 2. `courtViews.js`
@@ -361,7 +365,7 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 - Lista todos os campos de um clube.
 - Botões "Next" e "Previous" mudam a lista com base na paginação.
 - Cada campo é um link para os detalhes desse campo.
-- Permite criar novos campos com novos nomes
+- Permite criar novos campos com nomes diferentes caso sejam do mesmo clube ou com o mesmo novo caso seja de um clube diferente.
 
 ### `viewCourtDetails(court, mainContent)`
 - Mostra detalhes de um campo:
@@ -375,6 +379,7 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 **Conexões importantes:**
 - Liga campos ao clube a que pertencem.
 - Liga campos aos seus alugueres.
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
 
 ---
 
@@ -400,6 +405,7 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 **Conexões importantes:**
 - Liga alugueres a utilizadores e campos.
 - Liga alugueres aos clubes via campos.
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
 
 ---
 
@@ -426,6 +432,8 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 **Conexões importantes:**
 - Usado por todos os outros views caso ocorra um erro a carregar dados.
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
+
 
 ---
 
@@ -436,6 +444,7 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 **Conexões importantes:**
 - Liga o user aos alugueres.
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
 
 ---
 
