@@ -312,11 +312,12 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 | Ficheiro       | Funções Principais                     | O que fazem                          | Elementos Relacionados           |
 |----------------|-----------------------------------------|--------------------------------------|----------------------------------|
-| `clubViews.js` | `viewClubs`, `viewClubById`             | Lista clubes, mostra detalhes de um clube | Clubes (`clubs`) e Donos (`users`) |
-| `courtViews.js`| `viewClubCourts`, `viewCourtDetails`    | Lista campos, mostra detalhes de um campo | Campos (`courts`) e Clubes (`clubs`) |
-| `rentalViews.js`| `viewCourtRentals`, `viewRentalDetails`, `viewUserRentals` | Lista alugueres, mostra detalhes de aluguer | Alugueres (`rentals`), Campos (`courts`), Utilizadores (`users`) |
-| `homeViews.js` | `viewHome`                             | Mostra a página inicial             | Página inicial apenas            |
+| `clubViews.js` | `viewClubs`, `viewClubById`, `viewClubsByName`   | Lista clubes, mostra detalhes de um clube, cria clubes | Clubes (`clubs`) e Donos (`users`) |
+| `courtViews.js`| `viewClubCourts`, `viewCourtDetails`    | Lista campos, mostra detalhes de um campo, criar alugueres (escolhendo o dia e hora), ver uma lista de alugueres nesse court, ver os horários disponíveis, criar clubes | Campos (`courts`), Clubes (`clubs`) e Alugueres (`rentals`)|
+| `rentalViews.js`| `viewCourtRentals`, `viewRentalDetails`, `viewUserRentals`, `viewAvailableHours`  | Lista alugueres, mostra detalhes de aluguer. mostra alugueres do utilizador, mostra os horários disponíveis, edita ou apaga alugueres existentes | Alugueres (`rentals`), Campos (`courts`), Utilizadores (`users`) |
+| `homeViews.js` | `viewHome`                             | Mostra a página inicial, ver os clubes disponíveis, pesquisar pelo nome do clube (incluíndo pesquisas parciais do nome)             | Página inicial e Clubes (`clubs`)           |
 | `errorViews.js`| `viewError`                            | Mostra uma mensagem de erro          | Página de erro                   |
+| `userViews.js`| `viewUser`                            | Mostra o ID do utilizador e o seu nome          | Lista de rentals                   |
 
 ---
 
@@ -328,6 +329,7 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 - Lista todos os clubes recebidos.
 - Cada clube é um link que leva para os detalhes desse clube (`#clubs/{cid}`).
 - Botões "Next" e "Previous" mudam a lista com base na paginação (`clubsData.state.skip`).
+- Permite criar novos clubes apenas com novos nomes
 
 ### `viewClubById(club, mainContent)`
 - Mostra detalhes de um clube:
@@ -340,11 +342,17 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 - Liga clubes a utilizadores (proprietário).
 - Liga clubes aos seus campos.
 
+### `viewClubsByName(clubs, mainContent, name)`
+- Mostra detalhes de um clube:
+  - ID do clube
+  - Dono do clube (com link para o utilizador)
+  - Botão para ver os campos (View Courts) do clube
+  - Botão para voltar à lista de clubes
 ---
 
 ## 2. `courtViews.js`
 
-### `viewClubCourts(courts, mainContent)`
+### `viewClubCourts(courts, mainContent, cid)`
 - Lista todos os campos de um clube.
 - Cada campo é um link para os detalhes desse campo.
 
@@ -354,6 +362,8 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
   - Nome
   - Link para o clube a que pertence
   - Botão para ver alugueres desse campo
+  - Botão para ver os horários disponíveis
+  - Botão para criar alugueres
 
 **Conexões importantes:**
 - Liga campos ao clube a que pertencem.
@@ -363,7 +373,7 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 ## 3. `rentalViews.js`
 
-### `viewCourtRentals(rentals, mainContent)`
+### `viewCourtRentals(rentals, mainContent, crid, cid)`
 - Lista todos os alugueres de um certo campo.
 
 ### `viewRentalDetails(rental, mainContent)`
@@ -371,9 +381,13 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
   - Utilizador
   - Campo
   - Data, hora de início e fim
+- Permite editar e apagar alugueres existentes com botões
 
-### `viewUserRentals(rentals, mainContent)`
+### `viewUserRentals(rentals, mainContent, uid)`
 - Lista todos os alugueres de um certo utilizador.
+
+### `viewAvailableHours(availableHours, mainContent, crid, cid)`
+- Lista os horários disponíveis para aluguer de um court.
 
 **Conexões importantes:**
 - Liga alugueres a utilizadores e campos.
@@ -389,9 +403,11 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
   - Logo
   - Autores
   - Versão do projeto
+  - Lista de clubes com botão
+  - Pesquisa pelo nome do clube (incluíndo pesquisa parcial do nome)
 
 **Conexões importantes:**
-- Não tem dependências — é estática.
+- Liga a página inicial aos campos.
 
 ---
 
@@ -402,6 +418,16 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 **Conexões importantes:**
 - Usado por todos os outros views caso ocorra um erro a carregar dados.
+
+---
+
+## 5. `userViews.js`
+
+### `viewUser(user, mainContent)`
+- Mostra o ID e o nome do utilizador.
+
+**Conexões importantes:**
+- Liga o user aos alugueres.
 
 ---
 
