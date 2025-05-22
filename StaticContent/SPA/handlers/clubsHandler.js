@@ -3,10 +3,13 @@ import { clubViews } from "../views/clubsViews.js";
 import { limit } from "../utils/config.js";
 import {errorViews} from "../views/errorViews.js";
 
-async function getClubs(mainContent) {
+async function getClubs(mainContent, queryParams) {
     try {
-        const clubs = await clubsData.fetchClubs(limit, clubsData.state.skip);
-        clubViews.viewClubs(clubs, mainContent);
+        const skipValue = queryParams.skip ? parseInt(queryParams.skip) : 0;
+        const limitValue = queryParams.limit ? parseInt(queryParams.limit) : limit;
+
+        const clubs = await clubsData.fetchClubs(limitValue, skipValue);
+        clubViews.viewClubs(clubs, mainContent, limitValue, skipValue);
     } catch (error) {
         console.error("Erro ao buscar clubes:", error);
         errorViews.viewError(mainContent, error.message)

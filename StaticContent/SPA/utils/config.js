@@ -1,3 +1,3 @@
 export const API_BASE_URL = "http://localhost:8080/";
 
-export const limit = 4;
+export const limit = 2;

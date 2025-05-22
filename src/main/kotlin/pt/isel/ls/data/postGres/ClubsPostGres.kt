@@ -43,7 +43,6 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
         token: String,
     ): Club {
         dataSource.connection.use {
-            // User pelo token
             val userStm = it.prepareStatement("SELECT uid, name, email, token FROM users WHERE token = ?")
             userStm.setString(1, token)
             val userRs = userStm.executeQuery()
@@ -58,13 +57,11 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
                     userRs.getString("token"),
                 )
 
-            // Verificar se já existe um clube com o mesmo nome
             val clubCheckStm = it.prepareStatement("SELECT cid FROM clubs WHERE name = ?")
             clubCheckStm.setString(1, name)
             val clubCheckRs = clubCheckStm.executeQuery()
             if (clubCheckRs.next()) throw InvalidInput("Club name '$name' is already taken")
 
-            // Inserir clube
             val stm = it.prepareStatement("INSERT INTO clubs (name, owner) VALUES (?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS)
             stm.setString(1, name)
             stm.setInt(2, user.uid)

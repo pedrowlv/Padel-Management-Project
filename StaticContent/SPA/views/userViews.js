@@ -1,6 +1,6 @@
 import {h1, ul, div, li, a} from "../html/DLS.js";
 
-function viewUser(user, maincontent) {
+function viewUser(user, mainContent) {
     const rentalsLink = a({className: 'btn btn-primary mt-3'}, "View Rentals");
     rentalsLink.href = `#rentals/users/${user.uid}`;
 
@@ -15,13 +15,12 @@ function viewUser(user, maincontent) {
                     {className: 'list-group'},
                     li({className: 'list-group-item'}, `User ID: ${user.uid}`),
                     li({className: 'list-group-item'}, `Name: ${user.name}`),
-                    li({className: 'list-group-item'}, `Token: ${user.token}`)
                 )
             )
         ),
         rentalsLink
     );
-    maincontent.replaceChildren(userDetails);
+    mainContent.replaceChildren(userDetails);
 }
 
 export const userViews = {

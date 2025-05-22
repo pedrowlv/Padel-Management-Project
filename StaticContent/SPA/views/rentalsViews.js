@@ -2,9 +2,14 @@ import {h1, ul, li, div, a, button, h4, form, label, input, img} from "../html/D
 import { rentalsData } from "../data/rentalsData.js";
 import { limit } from "../utils/config.js";
 import { rentalsHandler } from "../handlers/rentalsHandler.js";
+import {helpers} from "../html/HelperFunctions.js";
 
 
 function viewCourtRentals(rentals, mainContent, crid, cid) {
+
+    const backToCourt = a({className: 'btn btn-secondary mt-3'}, "Back to Court");
+    backToCourt.href = `#courts/${crid}`;
+
     if (rentals.list.length > 0) {
         const rentalElements = rentals.list.map(rental => {
             const rentalLink = a({className: 'btn btn-link'}, rental.rid);
@@ -31,9 +36,6 @@ function viewCourtRentals(rentals, mainContent, crid, cid) {
             }
         });
 
-        const backToCourt = a({className: 'btn btn-secondary mt-3'}, "Back to Court");
-        backToCourt.href = `#courts/${crid}`;
-
         const rentalsContainer = div(
             {className: 'container mt-4'},
             h1({className: 'mb-3'}, "Rentals"),
@@ -42,87 +44,12 @@ function viewCourtRentals(rentals, mainContent, crid, cid) {
         );
         mainContent.replaceChildren(rentalsContainer);
     } else {
-        const backToCourt = a({className: 'btn btn-primary mt-3 me-2'}, "Voltar para Quadra");
-        backToCourt.href = `#courts/${crid}`;
-
-        const createRentalBtn = button({className: 'btn btn-success mt-3'}, "Criar Nova Reserva");
-        createRentalBtn.addEventListener('click', () => {
-            // Modal para criar uma nova reserva
-            const dateInput = input({
-                type: 'date',
-                className: 'form-control mb-2',
-                required: true
-            });
-
-            const startTimeInput = input({
-                type: 'number',
-                className: 'form-control mb-2',
-                min: '0',
-                max: '23',
-                placeholder: 'Hora de início (0-23)',
-                required: true
-            });
-
-            const endTimeInput = input({
-                type: 'number',
-                className: 'form-control mb-2',
-                min: '0',
-                max: '23',
-                placeholder: 'Hora de término (0-23)',
-                required: true
-            });
-
-            const submitBtn = button({type: 'submit', className: 'btn btn-primary'}, "Confirmar");
-
-            const createForm = form(
-                {className: 'mt-3'},
-                div({className: 'mb-2'}, label({className: 'form-label'}, "Data:"), dateInput),
-                div({className: 'mb-2'}, label({className: 'form-label'}, "Hora de início:"), startTimeInput),
-                div({className: 'mb-2'}, label({className: 'form-label'}, "Hora de término:"), endTimeInput),
-                submitBtn
-            );
-
-            createForm.addEventListener('submit', e => {
-                e.preventDefault();
-                const date = dateInput.value;
-                const startTime = parseInt(startTimeInput.value);
-                const endTime = parseInt(endTimeInput.value);
-
-                if (!date || isNaN(startTime) || isNaN(endTime)) return alert("Preencha todos os campos");
-
-                window.location.hash = `#rentals/create/${crid}/${cid}/${date}/${startTime}/${endTime}`;
-            });
-
-            const formContainer = div(
-                {className: 'card p-3 mt-3'},
-                h4({}, "Nova Reserva"),
-                createForm
-            );
-
-            const noRentalsContainer = document.querySelector('.no-rentals-container');
-            const formDiv = noRentalsContainer.querySelector('.form-container');
-            formDiv.replaceChildren(formContainer);
-        });
-
-        const noRentalsContainer = div(
-            {className: 'container mt-4 text-center no-rentals-container'},
-            div(
-                {className: 'card shadow p-4'},
-                h1({className: 'mb-3 text-primary'}, "Nenhuma reserva encontrada"),
-                div(
-                    {className: 'alert alert-info mb-4'},
-                    "Esta quadra ainda não possui reservas cadastradas."
-                ),
-                div(
-                    {className: 'd-flex justify-content-center gap-3'},
-                    backToCourt,
-                    createRentalBtn
-                ),
-                div({className: 'form-container mt-3'})
-            )
+        const nothingFoundView = helpers.createNothingFoundView(
+            "No rentals found",
+            [backToCourt]
         );
 
-        mainContent.replaceChildren(noRentalsContainer);
+        mainContent.replaceChildren(nothingFoundView);
     }
 }
 

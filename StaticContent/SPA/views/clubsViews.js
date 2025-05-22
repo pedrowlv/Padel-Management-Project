@@ -4,7 +4,7 @@ import { limit } from "../utils/config.js";
 import { clubhandler } from "../handlers/clubsHandler.js";
 import {helpers} from "../html/HelperFunctions.js";
 
-function viewClubs(clubs, mainContent) {
+function viewClubs(clubs, mainContent, limit, skip) {
     const createClubBtn = button({ className: 'btn btn-success' }, "Create New Club");
     createClubBtn.addEventListener('click', () => {
         const nameInput = input({
@@ -58,7 +58,7 @@ function viewClubs(clubs, mainContent) {
                         ),
                         div(
                             { className: 'mt-auto' },
-                            a({ className: 'btn btn-link', href: `#clubs/${club.cid}` }, 'Ver Clube')
+                            a({ className: 'btn btn-link', href: `#clubs/${club.cid}` }, 'View Club')
                         )
                     )
                 )
@@ -68,16 +68,16 @@ function viewClubs(clubs, mainContent) {
         const next = button({ className: 'btn btn-primary mt-3 w-100' }, 'Next');
         next.addEventListener('click', () => {
             if (clubs.next) {
-                clubsData.state.skip += limit;
-                clubhandler.getClubs(mainContent);
+                const newSkip = skip + limit;
+                window.location.hash = `#clubs?limit=${limit}&skip=${newSkip}`;
             }
         });
 
         const previous = button({ className: 'btn btn-primary mt-3 w-100' }, 'Previous');
         previous.addEventListener('click', () => {
             if (clubs.previous) {
-                clubsData.state.skip -= limit;
-                clubhandler.getClubs(mainContent);
+                const newSkip = skip - limit;
+                window.location.hash = `#clubs?limit=${limit}&skip=${newSkip}`;
             }
         });
 
@@ -157,7 +157,7 @@ function viewClubById(club, mainContent) {
 
 function viewClubsByName(clubs, mainContent, name) {
     const savedName = name
-    const title = h1({ className: 'mb-3 text-primary' }, 'Search Clubs');
+    const title = h1({className: 'mb-3 text-primary'}, 'Search Clubs');
     const searchInput = input({
         type: 'text',
         className: 'form-control mb-3',
@@ -168,65 +168,84 @@ function viewClubsByName(clubs, mainContent, name) {
         if (e.key === 'Enter') {
             clubsData.state.skip = 0;
             const term = searchInput.value.trim();
-            if (term) clubhandler.getClubsByName(mainContent, { name: term });
+            if (term) clubhandler.getClubsByName(mainContent, {name: term});
         }
     });
 
-    const clubCards = (clubs.list).map(club =>
-        div(
-            { className: 'col-md-3 mb-4 d-flex' },
+    if (clubs.list.length > 0) {
+        const clubCards = (clubs.list).map(club =>
             div(
-                { className: 'card shadow flex-fill rounded', style: 'min-width:200px;min-height:300px;' },
+                {className: 'col-md-3 mb-4 d-flex'},
                 div(
-                    { className: 'card-header text-white text-center', style: 'background-color:#c9f6b0;' },
-                    h1({ className: 'card-title display-6 mb-0' }, club.name)
-                ),
-                div(
-                    { className: 'card-body d-flex flex-column justify-content-center text-center p-2' },
-                    img({
-                        src: 'https://img.freepik.com/free-vector/padel-court-artificial-grass_24911-115966.jpg',
-                        alt: `${club.name} image`,
-                        className: 'img-fluid rounded mb-3',
-                        style: 'max-height:150px;object-fit:cover;'
-                    }),
-                    a({ className: 'btn btn-link mt-auto', href: `#clubs/${club.cid}` }, 'View Club')
+                    {className: 'card shadow flex-fill rounded', style: 'min-width:200px;min-height:300px;'},
+                    div(
+                        {className: 'card-header text-white text-center', style: 'background-color:#c9f6b0;'},
+                        h1({className: 'card-title display-6 mb-0'}, club.name)
+                    ),
+                    div(
+                        {className: 'card-body d-flex flex-column justify-content-center text-center p-2'},
+                        img({
+                            src: 'https://img.freepik.com/free-vector/padel-court-artificial-grass_24911-115966.jpg',
+                            alt: `${club.name} image`,
+                            className: 'img-fluid rounded mb-3',
+                            style: 'max-height:150px;object-fit:cover;'
+                        }),
+                        a({className: 'btn btn-link mt-auto', href: `#clubs/${club.cid}`}, 'View Club')
+                    )
                 )
             )
-        )
-    );
-    const resultsRow = div({ className: 'row justify-content-center' }, ...clubCards);
+        );
 
-    const prevBtn = button({ className: `btn btn-primary w-100${!clubs?.previous ? ' d-none' : ''}` }, 'Previous');
-    const nextBtn = button({ className: `btn btn-primary w-100${!clubs?.next ? ' d-none' : ''}` }, 'Next');
 
-    prevBtn.addEventListener('click', () => {
-        if (clubs.previous) {
-            clubsData.state.skip -= limit;
-            clubhandler.getClubsByName(mainContent, { name: savedName });
-        }
-    });
-    nextBtn.addEventListener('click', () => {
-        if (clubs.next) {
-            clubsData.state.skip += limit;
-            clubhandler.getClubsByName(mainContent, { name: savedName });
-        }
-    });
-    const pagination = div(
-        { className: 'd-flex justify-content-center align-items-center mt-3' },
-        div({ className: 'mx-2', style: 'width:200px;' }, prevBtn),
-        div({ className: 'mx-2', style: 'width:200px;' }, nextBtn)
-    );
+        const resultsRow = div({className: 'row justify-content-center'}, ...clubCards);
 
-    mainContent.replaceChildren(
-        div(
-            { className: 'container mt-4' },
-            title,
-            searchInput,
-            resultsRow,
-            pagination,
+        const prevBtn = button({className: `btn btn-primary w-100${!clubs?.previous ? ' d-none' : ''}`}, 'Previous');
+        const nextBtn = button({className: `btn btn-primary w-100${!clubs?.next ? ' d-none' : ''}`}, 'Next');
 
-        )
-    );
+        prevBtn.addEventListener('click', () => {
+            if (clubs.previous) {
+                clubsData.state.skip -= limit;
+                clubhandler.getClubsByName(mainContent, {name: savedName});
+            }
+        });
+        nextBtn.addEventListener('click', () => {
+            if (clubs.next) {
+                clubsData.state.skip += limit;
+                clubhandler.getClubsByName(mainContent, {name: savedName});
+            }
+        });
+        const pagination = div(
+            {className: 'd-flex justify-content-center align-items-center mt-3'},
+            div({className: 'mx-2', style: 'width:200px;'}, prevBtn),
+            div({className: 'mx-2', style: 'width:200px;'}, nextBtn)
+        );
+
+        mainContent.replaceChildren(
+            div(
+                {className: 'container mt-3'},
+                title,
+                searchInput,
+                resultsRow,
+                pagination,
+            )
+        );
+    } else {
+        const nothingFoundView = helpers.createNothingFoundView(
+            "No clubs were found",
+        );
+
+        const formContainer = div({className: 'form-container mt-3'});
+        nothingFoundView.querySelector('.card').appendChild(formContainer);
+
+        mainContent.replaceChildren(
+            div(
+                {className: 'container mt-3'},
+                title,
+                searchInput,
+                nothingFoundView
+            )
+        );
+    }
 }
 
 

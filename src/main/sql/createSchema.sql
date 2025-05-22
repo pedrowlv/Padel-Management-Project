@@ -5,7 +5,7 @@ drop table if exists rentals;
 
 CREATE TABLE users (
     uid SERIAL PRIMARY KEY,
-    name VARCHAR(80) NOT NULL,
+    name VARCHAR(80) NOT NULL UNIQUE ,
     email VARCHAR(255) NOT NULL UNIQUE,
     token VARCHAR(255) NOT NULL
 );

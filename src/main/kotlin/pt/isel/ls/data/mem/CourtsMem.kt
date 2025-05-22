@@ -39,6 +39,9 @@ class CourtsMem : CourtsData {
         val club = clubs.find { it.cid == input.cid }
         val user = users.find { it.token == token }
         if (club == null || user == null) throw NotFound("Club or User not found")
+        if (courts.any { it.name == input.name && it.club.cid == input.cid }) {
+            throw NotFound("Court already exists")
+        }
         val nextCid = (courts.maxOfOrNull { it.crid } ?: 0) + 1
         val newCourt = Court(nextCid, input.name, club)
         courts.add(newCourt)

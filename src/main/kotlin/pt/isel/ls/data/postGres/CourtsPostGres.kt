@@ -107,7 +107,6 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
                     userRs.getString("token"),
                 )
 
-            // Verificar se o clube existe e se pertence ao user
             val clubStmt = it.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner = ?")
             clubStmt.setInt(1, input.cid)
             clubStmt.setInt(2, userFound.uid)
@@ -116,7 +115,16 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
 
             val club = Club(clubRs.getInt("cid"), clubRs.getString("name"), userFound)
 
-            //  Criar um novo Court
+
+            val nameCheckStm = it.prepareStatement("SELECT crid FROM courts WHERE name = ? AND club = ?")
+            nameCheckStm.setString(1, input.name)
+            nameCheckStm.setInt(2, club.cid)
+            val nameCheckRs = nameCheckStm.executeQuery()
+
+            if (nameCheckRs.next()) {
+                throw InvalidInput("Court Name already exists")
+            }
+
             val insertStmt =
                 it.prepareStatement(
                     "INSERT INTO courts (name, club) VALUES (?, ?)",

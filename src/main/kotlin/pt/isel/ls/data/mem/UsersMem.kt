@@ -25,7 +25,7 @@ class UsersMem : UsersData {
         name: String,
         email: Email,
     ): User {
-        if (users.any { it.email == email }) throw InvalidInput("User already exists")
+        if (users.any { it.email == email || it.name == name }) throw InvalidInput("User already exists")
         val nextUid = (users.maxOfOrNull { it.uid } ?: 0) + 1
         val newUser = User(nextUid, name, email, Uuid.random().toString())
         users.add(newUser)

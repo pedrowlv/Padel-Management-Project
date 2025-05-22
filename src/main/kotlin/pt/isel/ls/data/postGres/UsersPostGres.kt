@@ -40,6 +40,14 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
                 throw InvalidInput("User with email already exists")
             }
 
+            val nameCheckStm = it.prepareStatement("SELECT uid FROM users WHERE name = ?")
+            nameCheckStm.setString(1, name)
+            val nameCheckRs = nameCheckStm.executeQuery()
+
+            if (nameCheckRs.next()) {
+                throw InvalidInput("Username already exists")
+            }
+
             val stm =
                 it.prepareStatement(
                     "INSERT INTO users (name, email, token) VALUES (?, ?, ?)",

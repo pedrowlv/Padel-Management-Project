@@ -84,7 +84,6 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         token: String,
     ): Rental {
         dataSource.connection.use {
-            // Retrieve user by token
             val userStm = it.prepareStatement("SELECT uid, name, email FROM users WHERE token = ?")
             userStm.setString(1, token)
             val userRs = userStm.executeQuery()
@@ -99,7 +98,6 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     token,
                 )
 
-            // Retrieve court by crid
             val courtStm =
                 it.prepareStatement(
                     """SELECT cr.crid, cr.name, c.cid, c.name AS club_name,
@@ -150,7 +148,6 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
 
             if (checkRs.next()) throw InvalidDate("The selected hours are not available")
 
-            // Insert new rental
             val insertStm =
                 it.prepareStatement(
                     "INSERT INTO rentals (date, starttime, endtime, user_id, court_id) VALUES (?, ?, ?, ?, ?)",

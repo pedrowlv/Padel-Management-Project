@@ -19,7 +19,7 @@ function createCourt(cid, name, token) {
         method: "Post",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": '8a96586e-c389-4712-a854-8263fdd920f5'
+            "Authorization": '61c54435-fecc-4d29-8463-48bd1f94408a'
         },
         body: JSON.stringify({ cid, name })
     }).then(res => res.json());

@@ -38,10 +38,18 @@ function loadHandler(){
 }
 
 function hashChangeHandler(){
-
     const mainContent = document.getElementById("mainContent")
-    const path =  window.location.hash.replace("#", "")
+    const path = window.location.hash.replace("#", "")
 
-    const handler = router.getRouteHandler(path)
-    handler(mainContent)
+    const [normalPath, query]= path.split("?")
+    const queryParams = {}
+    if(query){
+        query.split('&').forEach(param => {
+            const [key, value] = param.split('=');
+            queryParams[key] = value;
+        });
+    }
+
+    const handler = router.getRouteHandler(normalPath)
+    handler(mainContent, queryParams)
 }

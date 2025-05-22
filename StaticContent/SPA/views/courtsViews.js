@@ -1,10 +1,47 @@
-import { h1, ul, li, div, a, button, input } from "../html/DLS.js";
+import {h1, ul, li, div, a, button, input, form} from "../html/DLS.js";
 import { courtsData } from "../data/courtsData.js";
 import { limit } from "../utils/config.js";
 import { courtsHandler } from "../handlers/courtsHandler.js";
 import {helpers} from "../html/HelperFunctions.js";
 
 function viewClubCourts(courts, mainContent, cid) {
+
+    const backToClubBtn = a({className: 'btn btn-success mt-3'}, "Back to Club");
+    backToClubBtn.href = `#clubs/${cid}`;
+
+    const createCourtBtn = button({className: 'btn btn-success mt-3'}, "Create Court");
+
+    const nameInput = input({
+        type: 'text',
+        className: 'form-control mb-2',
+        placeholder: 'Court Name',
+        required: true
+    });
+
+    const submitBtn = button({type: 'submit', className: 'btn btn-primary'}, "Confirm");
+
+    const createForm = form(
+        {className: 'mt-3'},
+        div({className: 'mb-2'}, nameInput),
+        submitBtn
+    );
+
+    createForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        if (!name) return alert("Insert Court Name");
+        window.location.hash = `#courts/clubs/${cid}/create/${name}`;
+    });
+
+    const formContainer = div(
+        {className: 'court-form-container card p-3 mt-3', style: 'display: none;'},
+        createForm
+    );
+
+    createCourtBtn.addEventListener('click', () => {
+        formContainer.style.display = formContainer.style.display === 'none' ? 'block' : 'none';
+    });
+
     if (courts.list.length > 0) {
         const courtElements = courts.list.map(court => {
             const courtLink = a({className: 'btn btn-link'}, court.crid);
@@ -41,24 +78,25 @@ function viewClubCourts(courts, mainContent, cid) {
             ul({className: 'list-group'}, ...courtElements),
             previous,
             next,
-            backToClubDetails
+            backToClubDetails,
+            createCourtBtn,
+            formContainer
         );
         mainContent.replaceChildren(courtsContainer);
     } else {
-        const backToClubBtn = a({className: 'btn btn-primary'}, "Back to Club");
-        backToClubBtn.href = `#clubs/${cid}`;
-
-        const createCourtBtn = button({className: 'btn btn-success'}, "Create New Court");
-        createCourtBtn.addEventListener('click', () => {
-            window.location.hash = `#courts/create/${cid}`;
-        });
 
         const nothingFoundView = helpers.createNothingFoundView(
             "No courts found associated to this club",
             [backToClubBtn, createCourtBtn]
         );
 
-        mainContent.replaceChildren(nothingFoundView);
+        mainContent.replaceChildren(
+            div(
+                {className: 'container mt-4'},
+                nothingFoundView,
+                formContainer
+            )
+        );
     }
 }
 
@@ -73,14 +111,14 @@ function viewCourtDetails(court, mainContent) {
     const createRentalBtn = button({ className: 'btn btn-success mt-3 mx-2' }, "Create Rental");
 
     const dateInput = input({ type: 'date', className: 'form-control' });
-    const confirmBtn = button({ className: 'btn btn-success mt-2' }, "Confirmar");
+    const confirmBtn = button({ className: 'btn btn-success mt-2' }, "Confirm");
 
     const startTimeInput = input({
         type: 'number',
         className: 'form-control mb-2',
         min: '0',
         max: '23',
-        placeholder: 'Hora de início (0-23)'
+        placeholder: 'Start Time (0-23)'
     });
 
     const endTimeInput = input({
@@ -88,7 +126,7 @@ function viewCourtDetails(court, mainContent) {
         className: 'form-control mb-2',
         min: '0',
         max: '23',
-        placeholder: 'Hora de término (0-23)'
+        placeholder: 'End Time (0-23)'
     });
 
     const allRentalsBtn = button({ className: 'btn btn-info mt-3' }, "View All Rentals");
@@ -110,17 +148,17 @@ function viewCourtDetails(court, mainContent) {
     const createRentalContainer = div(
         { className: 'mt-3', style: 'display: none;' },
         div({ className: 'card p-3' },
-            h1({ className: 'h4 mb-3' }, "Nova Reserva"),
+            h1({ className: 'h4 mb-3' }, "Create New Rental"),
             div({ className: 'mb-2' },
-                div({ className: 'input-group-text' }, "Data:"),
+                div({ className: 'input-group-text' }, "Date:"),
                 dateInput
             ),
             div({ className: 'mb-2' },
-                div({ className: 'input-group-text' }, "Hora de início:"),
+                div({ className: 'input-group-text' }, "Start Time:"),
                 startTimeInput
             ),
             div({ className: 'mb-2' },
-                div({ className: 'input-group-text' }, "Hora de término:"),
+                div({ className: 'input-group-text' }, "End Time:"),
                 endTimeInput
             ),
             confirmBtn
@@ -147,7 +185,7 @@ function viewCourtDetails(court, mainContent) {
 
     confirmBtn.addEventListener('click', () => {
         const selectedDate = dateInput.value;
-        if (!selectedDate) return alert("Selecione uma data");
+        if (!selectedDate) return alert("Select a date");
 
         const { crid, cid } = court;
 
