@@ -473,7 +473,7 @@ Clicando num clube, campo, etc, o sistema:
    
 
 - Improvements to be made in the next phase:
-  - Colocar o código das conections todo num ficheiro para não repetir código.
+  - Mais testes.
     
 
 
