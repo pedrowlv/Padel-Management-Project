@@ -315,8 +315,8 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 | Ficheiro       | Funções Principais                     | O que fazem                          | Elementos Relacionados           |
 |----------------|-----------------------------------------|--------------------------------------|----------------------------------|
-| `clubViews.js` | `viewClubs`, `viewClubById`, `viewClubsByName`   | Lista clubes, mostra detalhes de um clube, criar clubes | Clubes (`clubs`) e Donos (`users`) |
-| `courtViews.js`| `viewClubCourts`, `viewCourtDetails`    | Lista campos, mostra detalhes de um campo, criar alugueres (escolhendo o dia e hora), ver uma lista de alugueres nesse court, ver os horários disponíveis, criar campos | Campos (`courts`), Clubes (`clubs`) e Alugueres (`rentals`)|
+| `clubViews.js` | `viewClubs`, `viewClubById`, `viewClubsByName`   | Lista clubes, mostra detalhes de um clube, cria clubes | Clubes (`clubs`) e Donos (`users`) |
+| `courtViews.js`| `viewClubCourts`, `viewCourtDetails`    | Lista campos, mostra detalhes de um campo, cria alugueres (escolhendo o dia e hora), ver uma lista de alugueres nesse court, ver os horários disponíveis, cria campos | Campos (`courts`), Clubes (`clubs`) e Alugueres (`rentals`)|
 | `rentalViews.js`| `viewCourtRentals`, `viewRentalDetails`, `viewUserRentals`, `viewAvailableHours`  | Lista alugueres, mostra detalhes de aluguer. mostra alugueres do utilizador, mostra os horários disponíveis, edita ou apaga alugueres existentes | Alugueres (`rentals`), Campos (`courts`), Utilizadores (`users`) |
 | `homeViews.js` | `viewHome`                             | Mostra a página inicial, ver os clubes disponíveis, pesquisar pelo nome do clube (incluíndo pesquisas parciais do nome)             | Página inicial (`home`) e Clubes (`clubs`)           |
 | `errorViews.js`| `viewError`                            | Mostra uma mensagem de erro          | Página de erro(`error`)                    |
