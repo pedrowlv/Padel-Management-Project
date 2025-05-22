@@ -328,7 +328,7 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 ## 1. `clubViews.js`
 
-### `viewClubs(clubs, mainContent)`
+### `viewClubs(clubs, mainContent, limit, skip)`
 - Lista todos os clubes recebidos.
 - Cada clube é um link que leva para os detalhes desse clube.
 - Botões "Next" e "Previous" mudam a lista com base na paginação.
