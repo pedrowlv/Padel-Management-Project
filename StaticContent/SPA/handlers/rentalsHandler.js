@@ -57,7 +57,7 @@ async function getRentalsByDate(mainContent, params){
 async function createRental(mainContent, params){
     try{
         const created = await rentalsData.fetchCreateRental(params.crid, params.cid, params.date, params.startTime, params.endTime, params.token);
-        rentalsViews.viewCourtDetails(created, mainContent);
+        rentalsViews.viewRentalDetails(created, mainContent);
     } catch(error){
         console.error("Error creating rental:", error);
         errorViews.viewError(mainContent, error.message)

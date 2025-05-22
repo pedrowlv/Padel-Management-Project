@@ -5,16 +5,16 @@ import { clubhandler } from "../handlers/clubsHandler.js";
 import {helpers} from "../html/HelperFunctions.js";
 
 function viewClubs(clubs, mainContent) {
-    const createClubBtn = button({ className: 'btn btn-success' }, "Criar Novo Clube");
+    const createClubBtn = button({ className: 'btn btn-success' }, "Create New Club");
     createClubBtn.addEventListener('click', () => {
         const nameInput = input({
             type: 'text',
             className: 'form-control mb-2',
             required: true,
-            placeholder: 'Nome do clube'
+            placeholder: 'Club Name'
         });
 
-        const submitBtn = button({ type: 'submit', className: 'btn btn-primary' }, "Confirmar");
+        const submitBtn = button({ type: 'submit', className: 'btn btn-primary' }, "Confirm");
 
         const createForm = form(
             { className: 'mt-3' },
@@ -25,7 +25,7 @@ function viewClubs(clubs, mainContent) {
         createForm.addEventListener('submit', e => {
             e.preventDefault();
             const name = nameInput.value.trim();
-            if (!name) return alert("Preencha o nome do clube");
+            if (!name) return alert("New Club Name");
             window.location.hash = `#clubs/create/${name}`;
         });
 
@@ -35,7 +35,7 @@ function viewClubs(clubs, mainContent) {
         }
     });
 
-    if (clubs.list && clubs.list.length > 0) {
+    if (clubs.list.length > 0) {
         const clubElements = clubs.list.map(club => {
             return div(
                 { className: 'col-md-3 mb-3 d-flex' },
@@ -84,7 +84,7 @@ function viewClubs(clubs, mainContent) {
         mainContent.replaceChildren(
             div(
                 { className: 'container mt-4' },
-                h1({ className: 'text-primary mb-3' }, 'Clubes'),
+                h1({ className: 'text-primary mb-3' }, 'Clubs'),
                 div({ className: 'row justify-content-center' }, ...clubElements),
                 div(
                     { className: 'd-flex justify-content-center align-items-center mt-3' },
@@ -124,32 +124,6 @@ function viewClubs(clubs, mainContent) {
 }
 
 function viewClubById(club, mainContent) {
-    const createBtn = button({ className: 'btn btn-info mt-3 ms-2' }, "Novo Clube");
-    const nameInput = input({
-        type: 'text',
-        className: 'form-control mb-2',
-        placeholder: 'Nome do novo clube'
-    });
-    const submitBtn = button({ className: 'btn btn-success' }, "Criar");
-    const createForm = form(
-        { className: 'w-100' },
-        nameInput,
-        submitBtn
-    );
-    createForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const name = nameInput.value.trim();
-        if (!name) return alert("Missing name for the club");
-        window.location.hash = `clubs/create/${name}`;
-    });
-    const formContainer = div(
-        { className: 'container mt-2', style: 'display:none;' },
-        createForm
-    );
-    createBtn.addEventListener('click', () => {
-        formContainer.style.display = formContainer.style.display === 'none' ? 'block' : 'none';
-    });
-
     mainContent.replaceChildren(
         div(
             { className: 'container mt-4' },
@@ -175,9 +149,7 @@ function viewClubById(club, mainContent) {
                 { className: 'd-flex' },
                 a({ className: 'btn btn-primary mt-3 me-2', href: `#clubs` }, "Back to Clubs"),
                 a({ className: 'btn btn-secondary mt-3 me-2', href: `#clubs/${club.cid}/courts` }, "View Courts"),
-                createBtn
             ),
-            formContainer
         )
     );
 }
@@ -185,11 +157,11 @@ function viewClubById(club, mainContent) {
 
 function viewClubsByName(clubs, mainContent, name) {
     const savedName = name
-    const title = h1({ className: 'mb-3 text-primary' }, 'Buscar Clubes');
+    const title = h1({ className: 'mb-3 text-primary' }, 'Search Clubs');
     const searchInput = input({
         type: 'text',
         className: 'form-control mb-3',
-        placeholder: 'Digite o nome do clube...',
+        placeholder: 'Type in the club name',
         value: clubs?.searchTerm || ''
     });
     searchInput.addEventListener('keydown', e => {
@@ -217,7 +189,7 @@ function viewClubsByName(clubs, mainContent, name) {
                         className: 'img-fluid rounded mb-3',
                         style: 'max-height:150px;object-fit:cover;'
                     }),
-                    a({ className: 'btn btn-link mt-auto', href: `#clubs/${club.cid}` }, 'Ver Clube')
+                    a({ className: 'btn btn-link mt-auto', href: `#clubs/${club.cid}` }, 'View Club')
                 )
             )
         )

@@ -46,14 +46,14 @@ fun logRequest(request: Request) {
 fun main() {
     val dataSource: DataSource = PGSimpleDataSource().apply { setURL(System.getenv("JDBC_DATABASE_URL")) }
 
-    val users = UsersWebApi(UsersServices(UsersMem()))
-    //val users = UsersWebApi(UsersServices(UsersPostGres(dataSource)))
-    val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
-    //val clubs = ClubsWebApi(ClubsServices(ClubsPostGres(dataSource)))
-    val courts = CourtsWebApi(CourtsServices(CourtsMem()))
-    //val courts = CourtsWebApi(CourtsServices(CourtsPostGres(dataSource)))
-    val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
-    //val rentals = RentalsWebApi(RentalsServices(RentalsPostGres(dataSource)))
+    //val users = UsersWebApi(UsersServices(UsersMem()))
+    val users = UsersWebApi(UsersServices(UsersPostGres(dataSource)))
+    //val clubs = ClubsWebApi(ClubsServices(ClubsMem()))
+    val clubs = ClubsWebApi(ClubsServices(ClubsPostGres(dataSource)))
+    //val courts = CourtsWebApi(CourtsServices(CourtsMem()))
+    val courts = CourtsWebApi(CourtsServices(CourtsPostGres(dataSource)))
+    //val rentals = RentalsWebApi(RentalsServices(RentalsMem()))
+    val rentals = RentalsWebApi(RentalsServices(RentalsPostGres(dataSource)))
 
     val userRoutes =
         routes(
@@ -93,7 +93,7 @@ fun main() {
             "clubs" bind clubRoutes,
             "courts" bind courtRoutes,
             "rentals" bind rentalRoutes,
-            singlePageApp(ResourceLoader.Directory("StaticContent")),
+            singlePageApp(ResourceLoader.Directory("StaticContent/SPA")),
         )
 
     val jettyServer = app.asServer(Jetty(8080)).start()
