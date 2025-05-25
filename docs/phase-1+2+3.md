@@ -47,10 +47,10 @@ In our Open-API specification, we highlight the following aspects:
 
 ### Request Details
 -> A request is processed by the following components:
-- Router (http_server): Define e direciona as requisições para os handlers apropriados.
-- Web API Layer (http_webApi): Implementa os handlers para processar as requisições HTTP.
-- Service Layer (http_services): Contém a lógica de negócio, como validação de parâmetros e interação com o repositório.
-- Data Layer (http_data): Armazena e recupera dados da memória ou base de dados PostgreSQL.
+- Router (Server): Define e direciona as requisições para os handlers apropriados.
+- Web API Layer (webApi): Implementa os handlers para processar as requisições HTTP.
+- Service Layer (services): Contém a lógica de negócio, como validação de parâmetros e interação com o repositório.
+- Data Layer (data): Armazena e recupera dados da memória ou base de dados PostgreSQL.
 - Logger (http_server.logRequest()): Regista os detalhes das requisições recebidas.
 
 -> The relevant classes/functions used internally in a request include: (for example)
@@ -95,6 +95,7 @@ The following classes were created to help with data access:
   - `getClubs(limit: Int, skip: Int)`: Recupera uma lista de clubes com paginação baseada nos parâmetros `limit` e `skip`.  
   - `getClubById(cid: Int)`: Recupera um clube pelo seu identificador único (`cid`). Se o clube não for encontrado, é lançada uma exceção `NotFound`.  
   - `createClubs(name: String, token: String)`: Cria um novo clube com o nome fornecido e o token de autenticação, gerando um `cid` único. O clube é adicionado à lista em memória e retornado.
+  - `searchClubsByName(name: String, limit: Int, skip: Int)`: Filtra os clube pelo nome.
 
 - **Classe 2: ClubsPostGres**  
   Esta classe fornece um armazenamento baseado em PostgreSQL para a gestão de clubes. Implementa a interface `ClubsData`, com métodos para recuperar e criar clubes a partir de um banco de dados PostgreSQL. A classe conecta ao banco de dados usando JDBC e executa consultas SQL para interagir com a tabela `clubs`.  
@@ -103,6 +104,7 @@ The following classes were created to help with data access:
   - `getClubs(limit: Int, skip: Int)`: Recupera uma lista de clubes do banco de dados PostgreSQL com paginação baseada nos parâmetros `limit` e `skip`.  
   - `getClubById(cid: Int)`: Recupera um clube do banco de dados PostgreSQL pelo seu `cid`. Se o clube for encontrado, os detalhes são retornados como um objeto `Club`. Se nenhum clube for encontrado, é lançada uma exceção `NotFound`.  
   - `createClubs(name: String, token: String)`: Insere um novo clube na tabela `clubs` com o nome fornecido e um token de autenticação. Após a inserção, o clube recém-criado é retornado. Se a criação falhar, uma exceção `InvalidInput` é lançada.
+  - `searchClubsByName(name: String, limit: Int, skip: Int)`: Recupera clubes com o nome (parcial) dado.
 
 - **Classe 3: CourtsMem**  
   Esta classe fornece um armazenamento em memória para a gestão de campos (courts). Implementa a interface `CourtsData`, com métodos para recuperar e criar campos. Os campos são armazenados numa lista mutável e são identificados por um `crid` único.  
@@ -123,7 +125,8 @@ The following classes were created to help with data access:
 - **Classe 5: RentalsMem**  
   Esta classe fornece um armazenamento em memória para a gestão de alugueres. Implementa a interface `RentalsData`, com métodos para recuperar e criar alugueres.  
 
-  **Métodos**:  
+  **Métodos**:
+  -  `isCourtAvailable(crid: Int, date: String, startTime: Int, endTime: Int, excludeRid: Int? = null `: Verifica se o campo está disponível no dia e horas escolhidas.
   - `getRentalDetails(rid: Int)`: Recupera os detalhes de um aluguer pelo seu identificador único (`rid`).  
   - `createRental(input: RentalInput, token: String)`: Cria um novo aluguer com base nos dados fornecidos pelo `RentalInput` e um token de autenticação.  
   - `getRentalsList(date: String, crid: Int, cid: Int, limit: Int, skip: Int)`: Recupera uma lista de alugueres para um campo (`crid`) num clube (`cid`) numa data específica, aplicando paginação.  
@@ -312,11 +315,12 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 | Ficheiro       | Funções Principais                     | O que fazem                          | Elementos Relacionados           |
 |----------------|-----------------------------------------|--------------------------------------|----------------------------------|
-| `clubViews.js` | `viewClubs`, `viewClubById`             | Lista clubes, mostra detalhes de um clube | Clubes (`clubs`) e Donos (`users`) |
-| `courtViews.js`| `viewClubCourts`, `viewCourtDetails`    | Lista campos, mostra detalhes de um campo | Campos (`courts`) e Clubes (`clubs`) |
-| `rentalViews.js`| `viewCourtRentals`, `viewRentalDetails`, `viewUserRentals` | Lista alugueres, mostra detalhes de aluguer | Alugueres (`rentals`), Campos (`courts`), Utilizadores (`users`) |
-| `homeViews.js` | `viewHome`                             | Mostra a página inicial             | Página inicial apenas            |
-| `errorViews.js`| `viewError`                            | Mostra uma mensagem de erro          | Página de erro                   |
+| `clubViews.js` | `viewClubs`, `viewClubById`, `viewClubsByName`   | Lista clubes, mostra detalhes de um clube, cria clubes | Clubes (`clubs`) e Donos (`users`) |
+| `courtViews.js`| `viewClubCourts`, `viewCourtDetails`    | Lista campos, mostra detalhes de um campo, cria alugueres (escolhendo o dia e hora), ver uma lista de alugueres nesse court, ver os horários disponíveis, cria campos | Campos (`courts`), Clubes (`clubs`) e Alugueres (`rentals`)|
+| `rentalViews.js`| `viewCourtRentals`, `viewRentalDetails`, `viewUserRentals`, `viewAvailableHours`  | Lista alugueres, mostra detalhes de aluguer. mostra alugueres do utilizador, mostra os horários disponíveis, edita ou apaga alugueres existentes | Alugueres (`rentals`), Campos (`courts`), Utilizadores (`users`) |
+| `homeViews.js` | `viewHome`                             | Mostra a página inicial, ver os clubes disponíveis, pesquisar pelo nome do clube (incluíndo pesquisas parciais do nome)             | Página inicial (`home`) e Clubes (`clubs`)           |
+| `errorViews.js`| `viewError`                            | Mostra uma mensagem de erro          | Página de erro(`error`)                    |
+| `userViews.js`| `viewUser`                            | Mostra o ID do utilizador e o seu nome          | Alugueres (`rentals`)                   |
 
 ---
 
@@ -324,10 +328,11 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 ## 1. `clubViews.js`
 
-### `viewClubs(clubs, mainContent)`
+### `viewClubs(clubs, mainContent, limit, skip)`
 - Lista todos os clubes recebidos.
-- Cada clube é um link que leva para os detalhes desse clube (`#clubs/{cid}`).
-- Botões "Next" e "Previous" mudam a lista com base na paginação (`clubsData.state.skip`).
+- Cada clube é um link que leva para os detalhes desse clube.
+- Botões "Next" e "Previous" mudam a lista com base na paginação.
+- Permite criar novos clubes apenas com novos nomes
 
 ### `viewClubById(club, mainContent)`
 - Mostra detalhes de um clube:
@@ -340,13 +345,27 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 - Liga clubes a utilizadores (proprietário).
 - Liga clubes aos seus campos.
 
+### `viewClubsByName(clubs, mainContent, name)`
+- Mostra detalhes de um clube:
+  - ID do clube
+  - Dono do clube (com link para o utilizador)
+  - Botão para ver os campos (View Courts) do clube
+  - Botão para voltar à lista de clubes
+
+**Conexões importantes:**
+- Liga clubes a utilizadores (proprietário).
+- Liga clubes aos seus campos.
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
+
 ---
 
 ## 2. `courtViews.js`
 
-### `viewClubCourts(courts, mainContent)`
+### `viewClubCourts(courts, mainContent, cid)`
 - Lista todos os campos de um clube.
+- Botões "Next" e "Previous" mudam a lista com base na paginação.
 - Cada campo é um link para os detalhes desse campo.
+- Permite criar novos campos com nomes diferentes caso sejam do mesmo clube ou com o mesmo novo caso seja de um clube diferente.
 
 ### `viewCourtDetails(court, mainContent)`
 - Mostra detalhes de um campo:
@@ -354,30 +373,39 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
   - Nome
   - Link para o clube a que pertence
   - Botão para ver alugueres desse campo
+  - Botão para ver os horários disponíveis
+  - Botão para criar alugueres
 
 **Conexões importantes:**
 - Liga campos ao clube a que pertencem.
 - Liga campos aos seus alugueres.
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
 
 ---
 
 ## 3. `rentalViews.js`
 
-### `viewCourtRentals(rentals, mainContent)`
+### `viewCourtRentals(rentals, mainContent, crid, cid)`
 - Lista todos os alugueres de um certo campo.
+- Cria uma nova reserva
 
 ### `viewRentalDetails(rental, mainContent)`
 - Mostra detalhes de um aluguer:
   - Utilizador
   - Campo
   - Data, hora de início e fim
+- Permite editar e apagar alugueres existentes com botões
 
-### `viewUserRentals(rentals, mainContent)`
+### `viewUserRentals(rentals, mainContent, uid)`
 - Lista todos os alugueres de um certo utilizador.
+
+### `viewAvailableHours(availableHours, mainContent, crid, cid)`
+- Lista os horários disponíveis para aluguer de um court.
 
 **Conexões importantes:**
 - Liga alugueres a utilizadores e campos.
 - Liga alugueres aos clubes via campos.
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
 
 ---
 
@@ -389,9 +417,11 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
   - Logo
   - Autores
   - Versão do projeto
+  - Lista de clubes com botão
+  - Pesquisa pelo nome do clube (incluíndo pesquisa parcial do nome)
 
 **Conexões importantes:**
-- Não tem dependências — é estática.
+- Liga a página inicial aos campos.
 
 ---
 
@@ -402,6 +432,19 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 **Conexões importantes:**
 - Usado por todos os outros views caso ocorra um erro a carregar dados.
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
+
+
+---
+
+## 5. `userViews.js`
+
+### `viewUser(user, mainContent)`
+- Mostra o ID e o nome do utilizador.
+
+**Conexões importantes:**
+- Liga o user aos alugueres.
+- Liga a home e à pesquisa pelo nome (parcial) do clube.
 
 ---
 
@@ -411,7 +454,7 @@ Clicando num clube, campo, etc, o sistema:
 
 1. Carrega a informação correspondente.
 2. Chama a view certa para desenhar.
-3. As views têm links (`<a>`) com `href` especiais como `#clubs/123`, `#courts/456`, etc.
+3. As views têm links (`<a>`, botões, etc.) com `href` especiais como `#clubs/123`, `#courts/456`, etc.
 4. O router lê esses `href`.
 5. Chama os handlers corretos (ex: `clubsHandler`, `courtsHandler`).
 6. O handler vai buscar dados ao servidor/repositório.
@@ -430,7 +473,7 @@ Clicando num clube, campo, etc, o sistema:
    
 
 - Improvements to be made in the next phase:
-  - Colocar o código das conections todo num ficheiro para não repetir código.
+  - Mais testes.
     
 
 
