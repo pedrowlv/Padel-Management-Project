@@ -38,18 +38,18 @@ function loadHandler(){
 }
 
 function hashChangeHandler(){
-    const mainContent = document.getElementById("mainContent")
-    const path = window.location.hash.replace("#", "")
+    const mainContent = document.getElementById("mainContent");
+    const path = window.location.hash.replace("#", "");
 
-    const [normalPath, query]= path.split("?")
-    const queryParams = {}
-    if(query){
+    const [normalPath, query] = path.split("?");
+    const queryParams = {};
+    if (query) {
         query.split('&').forEach(param => {
             const [key, value] = param.split('=');
-            queryParams[key] = value;
+            queryParams[key] = decodeURIComponent(value);
         });
     }
 
-    const handler = router.getRouteHandler(normalPath)
-    handler(mainContent, queryParams)
+    const routeInvoker = router.getRouteHandler(normalPath, queryParams);
+    routeInvoker(mainContent);
 }

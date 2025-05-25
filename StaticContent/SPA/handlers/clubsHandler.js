@@ -3,10 +3,10 @@ import { clubViews } from "../views/clubsViews.js";
 import { limit } from "../utils/config.js";
 import {errorViews} from "../views/errorViews.js";
 
-async function getClubs(mainContent, queryParams) {
+async function getClubs(mainContent, params, queryParams) {
     try {
-        const skipValue = queryParams.skip ? parseInt(queryParams.skip) : 0;
-        const limitValue = queryParams.limit ? parseInt(queryParams.limit) : limit;
+        const skipValue = queryParams?.skip ? parseInt(queryParams.skip) : 0;
+        const limitValue = queryParams?.limit ? parseInt(queryParams.limit) : limit;
 
         const clubs = await clubsData.fetchClubs(limitValue, skipValue);
         clubViews.viewClubs(clubs, mainContent, limitValue, skipValue);
@@ -26,15 +26,20 @@ async function getClubById(mainContent, params) {
     }
 }
 
-async function getClubsByName(mainContent, params) {
+async function getClubsByName(mainContent, params, queryParams) { // 'params' será {} para a rota 'clubs/search/'
     try {
-        const clubs = await clubsData.fetchClubsByName(params.name, limit, clubsData.state.skip);
-        clubViews.viewClubsByName(clubs, mainContent, params.name);
+        const skipValue = queryParams?.skip ? parseInt(queryParams.skip) : 0;
+        const limitValue = queryParams?.limit ? parseInt(queryParams.limit) : limit;
+        const clubName = queryParams?.name
+
+        const clubs = await clubsData.fetchClubsByName(clubName, limitValue, skipValue);
+        clubViews.viewClubsByName(clubs, mainContent, clubName, limitValue, skipValue);
     } catch (error) {
-        console.error("Erro ao buscar clubes:", error);
+        console.error("Erro ao buscar clubes por nome:", error);
         errorViews.viewError(mainContent, error.message)
     }
 }
+
 
 async function createClub(mainContent, params) {
     try{

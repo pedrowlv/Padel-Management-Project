@@ -1,7 +1,5 @@
 import {ul, li, div, h1, a, button, img, input, form} from "../html/DLS.js";
 import { clubsData } from "../data/clubsData.js";
-import { limit } from "../utils/config.js";
-import { clubhandler } from "../handlers/clubsHandler.js";
 import {helpers} from "../html/HelperFunctions.js";
 
 function viewClubs(clubs, mainContent, limit, skip) {
@@ -155,7 +153,7 @@ function viewClubById(club, mainContent) {
 }
 
 
-function viewClubsByName(clubs, mainContent, name) {
+function viewClubsByName(clubs, mainContent, name, limit, skip) {
     const savedName = name
     const title = h1({className: 'mb-3 text-primary'}, 'Search Clubs');
     const searchInput = input({
@@ -166,9 +164,8 @@ function viewClubsByName(clubs, mainContent, name) {
     });
     searchInput.addEventListener('keydown', e => {
         if (e.key === 'Enter') {
-            clubsData.state.skip = 0;
             const term = searchInput.value.trim();
-            if (term) clubhandler.getClubsByName(mainContent, {name: term});
+            if (term) window.location.href = `#clubs/search/?name=${term}`;
         }
     });
 
@@ -204,14 +201,14 @@ function viewClubsByName(clubs, mainContent, name) {
 
         prevBtn.addEventListener('click', () => {
             if (clubs.previous) {
-                clubsData.state.skip -= limit;
-                clubhandler.getClubsByName(mainContent, {name: savedName});
+                const newSkip = clubsData.state.skip - limit;
+                window.location.href = `#clubs/search/?name=${savedName}&limit=${limit}&skip=${newSkip}`;
             }
         });
         nextBtn.addEventListener('click', () => {
             if (clubs.next) {
-                clubsData.state.skip += limit;
-                clubhandler.getClubsByName(mainContent, {name: savedName});
+                const newSkip = clubsData.state.skip + limit;
+                window.location.href = `#clubs/search/?name=${savedName}&limit=${limit}&skip=${newSkip}`;
             }
         });
         const pagination = div(

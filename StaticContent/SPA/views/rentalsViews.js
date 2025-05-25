@@ -1,11 +1,8 @@
 import {h1, ul, li, div, a, button, h4, form, label, input, img} from "../html/DLS.js";
-import { rentalsData } from "../data/rentalsData.js";
-import { limit } from "../utils/config.js";
-import { rentalsHandler } from "../handlers/rentalsHandler.js";
 import {helpers} from "../html/HelperFunctions.js";
 
 
-function viewCourtRentals(rentals, mainContent, crid, cid) {
+function viewCourtRentals(rentals, mainContent, crid, cid, limit, skip) {
 
     const backToCourt = a({className: 'btn btn-secondary mt-3'}, "Back to Court");
     backToCourt.href = `#courts/${crid}`;
@@ -23,16 +20,16 @@ function viewCourtRentals(rentals, mainContent, crid, cid) {
         const next = button({className: 'btn btn-primary mt-3'}, "Next");
         next.addEventListener('click', () => {
             if (rentals.next) {
-                rentalsData.state.skip += limit;
-                rentalsHandler.getCourtRentals(mainContent, { crid, cid });
+                const newSkip = skip + limit;
+                window.location.href = `#rentals/courts/${crid}/clubs/${cid}?skip=${newSkip}&limit=${limit}`;
             }
         });
 
         const previous = button({className: 'btn btn-primary mt-3'}, "Previous");
         previous.addEventListener('click', () => {
             if (rentals.previous) {
-                rentalsData.state.skip -= limit;
-                rentalsHandler.getCourtRentals(mainContent, { crid, cid });
+                const newSkip = skip - limit;
+                window.location.href = `#rentals/courts/${crid}/clubs/${cid}?skip=${newSkip}&limit=${limit}`;
             }
         });
 
@@ -175,7 +172,7 @@ function viewRentalDetails(rental, mainContent) {
     mainContent.replaceChildren(rentalContainer);
 }
 
-function viewUserRentals(rentals, mainContent, uid) {
+function viewUserRentals(rentals, mainContent, uid, limit, skip) {
     if (rentals.list.length > 0) {
         const rentalElements = rentals.list.map(rental => {
             const rentalLink = a({className: 'btn btn-link'}, rental.rid);
@@ -197,16 +194,16 @@ function viewUserRentals(rentals, mainContent, uid) {
         const next = button({className: 'btn btn-primary mt-3'}, "Next");
         next.addEventListener('click', () => {
             if (rentals.next) {
-                rentalsData.state.skip += limit;
-                rentalsHandler.getUserRentals(mainContent);
+                const newSkip = skip + limit;
+                window.location.href = `#rentals/users/${uid}?skip=${newSkip}&limit=${limit}`;
             }
         });
 
         const previous = button({className: 'btn btn-primary mt-3'}, "Previous");
         previous.addEventListener('click', () => {
             if (rentals.previous) {
-                rentalsData.state.skip -= limit;
-                rentalsHandler.getUserRentals(mainContent);
+                const newSkip = skip - limit;
+                window.location.href = `#rentals/users/${uid}?skip=${newSkip}&limit=${limit}`;
             }
         });
 
@@ -223,48 +220,76 @@ function viewUserRentals(rentals, mainContent, uid) {
         );
         mainContent.replaceChildren(rentalsContainer);
     } else {
-        const backToUser = a({className: 'btn btn-primary mt-3 me-2'}, "Voltar para Perfil");
+        const backToUser = a({className: 'btn btn-primary mt-3 me-2'}, "Back to User");
         backToUser.href = `#users/${uid}`;
 
-        const exploreClubsBtn = button({className: 'btn btn-success mt-3'}, "Explorar Clubes");
-        exploreClubsBtn.addEventListener('click', () => {
-            window.location.hash = '#clubs';
-        });
-
-        const noRentalsContainer = div(
-            {className: 'container mt-4 text-center no-user-rentals-container'},
-            div(
-                {className: 'card shadow p-4'},
-                h1({className: 'mb-3 text-primary'}, "Nenhuma reserva encontrada"),
-                div(
-                    {className: 'alert alert-info mb-4'},
-                    "Este usuário ainda não realizou nenhuma reserva."
-                ),
-                div(
-                    {className: 'd-flex justify-content-center gap-3'},
-                    backToUser,
-                    exploreClubsBtn
-                )
-            )
+        const nothingFoundView = helpers.createNothingFoundView(
+            "No clubs were found",
+            [backToUser]
         );
-
-        mainContent.replaceChildren(noRentalsContainer);
+        mainContent.replaceChildren(nothingFoundView);
     }
 }
 
-function viewAvailableHours(availableHours, mainContent, crid, cid) {
-    const availableElements = availableHours.map(hour => {
-        return li(
-            {className: 'list-group-item'},
-            div({}, hour)
+function viewAvailableHours(availableHours, mainContent, crid, cid, date) {
+    const backToCourt = a({className: 'btn btn-secondary mt-3'}, "Voltar ao Court");
+    backToCourt.href = `#courts/${crid}`;
+
+    availableHours.sort((a, b) => a - b);
+
+    const findContinuousRanges = (hours) => {
+        const ranges = [];
+        if (hours.length === 0) return ranges;
+
+        let start = hours[0];
+        let end = hours[0];
+
+        for (let i = 1; i < hours.length; i++) {
+            if (hours[i] === end + 1) {
+                end = hours[i];
+            } else {
+                ranges.push({ start, end: end + 1 });
+                start = hours[i];
+                end = hours[i];
+            }
+        }
+        ranges.push({ start, end: end + 1 });
+        return ranges;
+    };
+
+    const ranges = findContinuousRanges(availableHours);
+
+    const rangeItems = ranges.map(range => {
+        const rangeText = `${range.start}:00 - ${range.end}:00`;
+        const hoursCount = range.end - range.start;
+
+        return div(
+            {className: 'card mb-2 shadow-sm'},
+            div(
+                {className: 'card-body py-2'},
+                div(
+                    {className: 'd-flex justify-content-between align-items-center'},
+                    div(
+                        {},
+                        h4({className: 'mb-1'}, rangeText),
+                        div({className: 'text-muted small'}, `${hoursCount} ${hoursCount > 1 ? 'horas' : 'hora'} consecutiva${hoursCount > 1 ? 's' : ''}`)
+                    )
+                )
+            )
         );
     });
 
     const availableContainer = div(
         {className: 'container mt-4'},
-        h1({className: 'mb-3'}, "Available Hours"),
-        ul({className: 'list-group'}, ...availableElements)
+        div(
+            {className: 'd-flex justify-content-between align-items-center mb-3'},
+            h1({className: 'mb-0'}, "Available Hours"),
+            backToCourt
+        ),
+        ...rangeItems,
+        div({className: 'text-center mt-3'}, backToCourt)
     );
+
     mainContent.replaceChildren(availableContainer);
 }
 

@@ -4,7 +4,7 @@ import { limit } from "../utils/config.js";
 import { courtsHandler } from "../handlers/courtsHandler.js";
 import {helpers} from "../html/HelperFunctions.js";
 
-function viewClubCourts(courts, mainContent, cid) {
+function viewClubCourts(courts, mainContent, cid, limit, skip) {
 
     const backToClubBtn = a({className: 'btn btn-success mt-3'}, "Back to Club");
     backToClubBtn.href = `#clubs/${cid}`;
@@ -56,8 +56,8 @@ function viewClubCourts(courts, mainContent, cid) {
         const next = button({className: 'btn btn-primary mt-3'}, "Next");
         next.addEventListener('click', () => {
             if (courts.next) {
-                courtsData.state.skip += limit;
-                courtsHandler.getClubCourts(mainContent, {cid});
+                const newSkip = skip + limit;
+                window.location.href = `#clubs/${cid}/courts?skip=${newSkip}&limit=${limit}`;
             }
         });
 
@@ -110,9 +110,12 @@ function viewCourtDetails(court, mainContent) {
     const viewRentalsBtn = button({ className: 'btn btn-secondary mt-3' }, "View Rentals By Date");
     const createRentalBtn = button({ className: 'btn btn-success mt-3 mx-2' }, "Create Rental");
 
-    const dateInput = input({ type: 'date', className: 'form-control' });
-    const confirmBtn = button({ className: 'btn btn-success mt-2' }, "Confirm");
+    // Elementos para datePickerContainer
+    const dateInputPicker = input({ type: 'date', className: 'form-control' });
+    const confirmBtnPicker = button({ className: 'btn btn-success mt-2' }, "Confirm");
 
+    // Elementos para createRentalContainer
+    const dateInputRental = input({ type: 'date', className: 'form-control' });
     const startTimeInput = input({
         type: 'number',
         className: 'form-control mb-2',
@@ -120,7 +123,6 @@ function viewCourtDetails(court, mainContent) {
         max: '23',
         placeholder: 'Start Time (0-23)'
     });
-
     const endTimeInput = input({
         type: 'number',
         className: 'form-control mb-2',
@@ -128,11 +130,7 @@ function viewCourtDetails(court, mainContent) {
         max: '23',
         placeholder: 'End Time (0-23)'
     });
-
-    const allRentalsBtn = button({ className: 'btn btn-info mt-3' }, "View All Rentals");
-    allRentalsBtn.addEventListener('click', () => {
-        window.location.hash = `#rentals/courts/${court.crid}/clubs/${court.cid}`;
-    });
+    const confirmBtnRental = button({ className: 'btn btn-success mt-2' }, "Confirm");
 
     const datePickerContainer = div(
         { className: 'mt-3', style: 'display: none;' },
@@ -140,9 +138,9 @@ function viewCourtDetails(court, mainContent) {
             div({ className: 'input-group-prepend' },
                 div({ className: 'input-group-text' }, "Data:")
             ),
-            dateInput
+            dateInputPicker
         ),
-        confirmBtn
+        confirmBtnPicker
     );
 
     const createRentalContainer = div(
@@ -150,30 +148,35 @@ function viewCourtDetails(court, mainContent) {
         div({ className: 'card p-3' },
             h1({ className: 'h4 mb-3' }, "Create New Rental"),
             div({ className: 'mb-2' },
-                div({ className: 'input-group-text' }, "Date:"),
-                dateInput
+                div({}, "Date:"),
+                dateInputRental
             ),
             div({ className: 'mb-2' },
-                div({ className: 'input-group-text' }, "Start Time:"),
+                div({}, "Start Time:"),
                 startTimeInput
             ),
             div({ className: 'mb-2' },
-                div({ className: 'input-group-text' }, "End Time:"),
+                div({}, "End Time:"),
                 endTimeInput
             ),
-            confirmBtn
+            confirmBtnRental
         )
     );
 
+    const allRentalsBtn = button({ className: 'btn btn-info mt-3' }, "View All Rentals");
+    allRentalsBtn.addEventListener('click', () => {
+        window.location.hash = `#rentals/courts/${court.crid}/clubs/${court.cid}`;
+    });
+
     viewHoursBtn.addEventListener('click', () => {
         action = 'available';
-        datePickerContainer.style.display = 'flex';
+        datePickerContainer.style.display = 'block';
         createRentalContainer.style.display = 'none';
     });
 
     viewRentalsBtn.addEventListener('click', () => {
         action = 'rentals';
-        datePickerContainer.style.display = 'flex';
+        datePickerContainer.style.display = 'block';
         createRentalContainer.style.display = 'none';
     });
 
@@ -183,8 +186,8 @@ function viewCourtDetails(court, mainContent) {
         datePickerContainer.style.display = 'none';
     });
 
-    confirmBtn.addEventListener('click', () => {
-        const selectedDate = dateInput.value;
+    confirmBtnPicker.addEventListener('click', () => {
+        const selectedDate = dateInputPicker.value;
         if (!selectedDate) return alert("Select a date");
 
         const { crid, cid } = court;
@@ -193,11 +196,22 @@ function viewCourtDetails(court, mainContent) {
             window.location.hash = `#rentals/courts/${crid}/clubs/${cid}/available/${selectedDate}`;
         } else if (action === 'rentals') {
             window.location.hash = `#rentals/courts/${crid}/clubs/${cid}/date/${selectedDate}`;
-        } else if (action === 'create') {
-            const startTime = parseInt(startTimeInput.value);
-            const endTime = parseInt(endTimeInput.value);
-            window.location.hash = `#rentals/courts/${crid}/clubs/${cid}/create/${selectedDate}/${startTime}/${endTime}`;
         }
+    });
+
+    confirmBtnRental.addEventListener('click', () => {
+        const selectedDate = dateInputRental.value;
+        if (!selectedDate) return alert("Select a date");
+
+        const startTime = parseInt(startTimeInput.value);
+        const endTime = parseInt(endTimeInput.value);
+
+        if (isNaN(startTime) || isNaN(endTime) || startTime >= endTime) {
+            return alert("Please enter valid start and end times");
+        }
+
+        const { crid, cid } = court;
+        window.location.hash = `#rentals/courts/${crid}/clubs/${cid}/create/${selectedDate}/${startTime}/${endTime}`;
     });
 
     const courtContainer = div(
@@ -222,7 +236,6 @@ function viewCourtDetails(court, mainContent) {
 
     mainContent.replaceChildren(courtContainer);
 }
-
 
 
 export const courtViews = {

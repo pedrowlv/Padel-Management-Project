@@ -5,10 +5,13 @@ import {errorViews} from "../views/errorViews.js";
 import {homeViews} from "../views/homeViews.js";
 
 
-async function getCourtRentals(mainContent, params){
+async function getCourtRentals(mainContent, params, queryParams){
     try{
-        const rentals = await rentalsData.fetchCourtRentals(params.cid, params.crid, limit, rentalsData.state.skip);
-        rentalsViews.viewCourtRentals(rentals, mainContent, params.crid, params.cid);
+        const skipValue = queryParams?.skip ? parseInt(queryParams.skip) : 0;
+        const limitValue = queryParams?.limit ? parseInt(queryParams.limit) : limit;
+
+        const rentals = await rentalsData.fetchCourtRentals(params.cid, params.crid, limitValue, skipValue);
+        rentalsViews.viewCourtRentals(rentals, mainContent, params.crid, params.cid, limitValue, skipValue);
     } catch(error){
         console.error("Error fetching rentals:", error);
         errorViews.viewError(mainContent, error.message)
@@ -25,10 +28,13 @@ async function getRentalDetails(mainContent, params){
     }
 }
 
-async function getUserRentals(mainContent, params){
+async function getUserRentals(mainContent, params, queryParams){
     try{
-        const rentals = await rentalsData.fetchUserRentals(params.uid, limit, rentalsData.state.skip);
-        rentalsViews.viewUserRentals(rentals, mainContent, params.uid);
+        const skipValue = queryParams?.skip ? parseInt(queryParams.skip) : 0;
+        const limitValue = queryParams?.limit ? parseInt(queryParams.limit) : limit;
+
+        const rentals = await rentalsData.fetchUserRentals(params.uid, limitValue, skipValue);
+        rentalsViews.viewUserRentals(rentals, mainContent, params.uid, limitValue, skipValue);
     } catch(error){
         console.error("Error fetching user rentals:", error);
         errorViews.viewError(mainContent, error.message)
@@ -44,10 +50,13 @@ async function getAvailableHours(mainContent, params){
     }
 }
 
-async function getRentalsByDate(mainContent, params){
+async function getRentalsByDate(mainContent, params, queryParams){
     try{
-        const rentals = await rentalsData.fetchCourtRentalsByDate(params.cid, params.crid, params.date, limit, rentalsData.state.skip);
-        rentalsViews.viewCourtRentals(rentals, mainContent, params.crid, params.cid);
+        const skipValue = queryParams?.skip ? parseInt(queryParams.skip) : 0;
+        const limitValue = queryParams?.limit ? parseInt(queryParams.limit) : limit;
+
+        const rentals = await rentalsData.fetchCourtRentalsByDate(params.cid, params.crid, params.date, limitValue, skipValue);
+        rentalsViews.viewCourtRentals(rentals, mainContent, params.crid, params.cid, limitValue, skipValue);
     } catch(error){
         console.error("Error fetching rentals by date:", error);
         errorViews.viewError(mainContent, error.message)

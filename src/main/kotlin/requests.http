@@ -7,8 +7,8 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "UserOne",
-  "email": "userOne@ola.pt"
+  "name": "Userthree",
+  "email": "userthree@ola.pt"
 }
 
 ### Get Clubs
@@ -25,11 +25,11 @@ accept: application/json
 
 ### Create Club
 POST http://localhost:8080/clubs
-Authorization: 9d2e018e-384b-495e-9024-3f59d9ce8494
+Authorization: b4087e9c-7845-4207-843f-e7905be9986e
 Content-Type: application/json
 
 {
-  "name": "batecinco"
+  "name": "batealguns"
 }
 
 ### Get Court By Id
@@ -42,12 +42,12 @@ accept: application/json
 
 ### Create Court
 POST http://localhost:8080/courts
-Authorization: 5a93dac9-9687-4b75-a8e7-b25591ff63e2
+Authorization: b4087e9c-7845-4207-843f-e7905be9986e
 Content-Type: application/json
 
 {
-  "cid": 1,
-  "name": "newsthird"
+  "cid": 7,
+  "name": "newsome"
 }
 
 ### Get Rental by id

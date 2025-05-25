@@ -4,11 +4,14 @@ import {limit} from "../utils/config.js";
 import {errorViews} from "../views/errorViews.js";
 
 
-async function getClubCourts(mainContent, params){
+async function getClubCourts(mainContent, params, queryParams){
     try{
+        const skipValue = queryParams?.skip ? parseInt(queryParams.skip) : 0;
+        const limitValue = queryParams?.limit ? parseInt(queryParams.limit) : limit;
+
         const clubId = params.cid;
-        const courts = await courtsData.fetchClubCourts(params.cid, limit, courtsData.state.skip);
-        courtViews.viewClubCourts(courts, mainContent, clubId);
+        const courts = await courtsData.fetchClubCourts(params.cid, limitValue, skipValue);
+        courtViews.viewClubCourts(courts, mainContent, clubId, limitValue, skipValue);
     } catch(error) {
         console.error("Error fetching courts:", error);
         errorViews.viewError(mainContent, error.message)

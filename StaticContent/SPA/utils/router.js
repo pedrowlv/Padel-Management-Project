@@ -4,32 +4,58 @@ let notFoundRouteHandler = () => { throw "Route handler for unknown routes not d
 
 function addRouteHandler(pathTemplate, handler) {
     const paramNames = [];
-    const regexPath = pathTemplate.replace(/{([^}]+)}/g, (_, paramName) => {
-        paramNames.push(paramName);
-        return "([^/]+)";
-    });
-    const regex = new RegExp(`^${regexPath}$`);
-    routes.push({ regex, handler, paramNames });
+    const templateSegments = pathTemplate.split("/");
+    const routePathParts = [];
+
+    for (const segment of templateSegments) {
+        if (segment.startsWith("{") && segment.endsWith("}")) {
+            const paramName = segment.substring(1, segment.length - 1);
+            paramNames.push(paramName);
+            routePathParts.push(null);
+        } else {
+            routePathParts.push(segment);
+        }
+    }
+    routes.push({ pathParts: routePathParts, handler, paramNames });
 }
 
 function addDefaultNotFoundRouteHandler(notFoundRH) {
     notFoundRouteHandler = notFoundRH;
 }
 
-function getRouteHandler(path) {
+function getRouteHandler(path, queryParams) {
+    const currentPathParts = path.split("/");
+
     for (const route of routes) {
-        const match = path.match(route.regex);
-        if (match) {
-            const params = {};
-            route.paramNames.forEach((name, index) => {
-                params[name] = match[index + 1];
-            });
-            console.log("Matched route:", route);
-            console.log("Handler:", route.handler);
-            return (mainContent) => route.handler(mainContent, params);
+        if (route.pathParts.length !== currentPathParts.length) {
+            continue;
+        }
+
+        const extractedParams = {};
+        let paramIndex = 0;
+        let match = true;
+
+        for (let i = 0; i < route.pathParts.length; i++) {
+            if (route.pathParts[i] === null) {
+                if (paramIndex < route.paramNames.length) {
+                    extractedParams[route.paramNames[paramIndex]] = decodeURIComponent(currentPathParts[i]);
+                    paramIndex++;
+                } else {
+                    match = false;
+                    break;
+                }
+            } else if (route.pathParts[i] !== currentPathParts[i]) {
+                match = false;
+                break;
+            }
+        }
+
+        if (match && paramIndex === route.paramNames.length) {
+            return (mainContent) => route.handler(mainContent, extractedParams, queryParams);
         }
     }
-    return notFoundRouteHandler;
+
+    return notFoundRouteHandler
 }
 
 const router = {
