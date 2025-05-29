@@ -30,6 +30,7 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
                         rs.getString("user_name"),
                         Email(rs.getString("email")),
                         rs.getString("token"),
+                        rs.getString("password")
                     )
                 Club(rs.getInt("cid"), rs.getString("name"), user)
             } else {
@@ -55,6 +56,7 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
                     userRs.getString("name"),
                     Email(userRs.getString("email")),
                     userRs.getString("token"),
+                    userRs.getString("password")
                 )
 
             val clubCheckStm = it.prepareStatement("SELECT cid FROM clubs WHERE name = ?")
@@ -101,6 +103,7 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
                         rs.getString("user_name"),
                         Email(rs.getString("email")),
                         rs.getString("token"),
+                        rs.getString("password")
                     )
                 clubs.add(Club(rs.getInt("cid"), rs.getString("name"), user))
             }
@@ -142,7 +145,8 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
                     rs.getInt("uid"),
                     rs.getString("user_name"),
                     Email(rs.getString("email")),
-                    rs.getString("token")
+                    rs.getString("token"),
+                    rs.getString("password")
                 )
                 clubs.add(Club(rs.getInt("cid"), rs.getString("name"), user))
             }

@@ -7,9 +7,14 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "Userthree",
-  "email": "userthree@ola.pt"
+  "name": "creator",
+  "email": "creator@ola.pt",
+  "password": "creator"
 }
+
+### Match User
+GET http://localhost:8080/users/?name=creator&password=creator
+accept: application/json
 
 ### Get Clubs
 GET http://localhost:8080/clubs/?limit=2&skip=0

@@ -7,7 +7,8 @@ CREATE TABLE users (
     uid SERIAL PRIMARY KEY,
     name VARCHAR(80) NOT NULL UNIQUE ,
     email VARCHAR(255) NOT NULL UNIQUE,
-    token VARCHAR(255) NOT NULL
+    token VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE clubs (

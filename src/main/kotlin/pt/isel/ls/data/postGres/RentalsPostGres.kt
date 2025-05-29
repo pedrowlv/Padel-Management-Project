@@ -24,6 +24,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 rs.getString("user_name"),
                 Email(rs.getString("email")),
                 rs.getString("token"),
+                rs.getString("password")
             )
         return user
     }
@@ -96,6 +97,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     userRs.getString("name"),
                     Email(userRs.getString("email")),
                     token,
+                    userRs.getString("password")
                 )
 
             val courtStm =
@@ -117,6 +119,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     courtRs.getString("owner_name"),
                     Email(courtRs.getString("owner_email")),
                     courtRs.getString("token"),
+                    courtRs.getString("password")
                 )
 
             val club =
@@ -473,6 +476,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                         detailsRs.getString("user_name"),
                         Email(detailsRs.getString("email")),
                         detailsRs.getString("token"),
+                        detailsRs.getString("password")
                     )
                 val club =
                     Club(

@@ -17,12 +17,21 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")
     implementation("org.slf4j:slf4j-simple:2.0.9") // for logging
     implementation("org.postgresql:postgresql:42.+")
+    implementation("org.mindrot:jbcrypt:0.4")
     testImplementation(kotlin("test"))
 }
 
 tasks.register<Copy>("copyRuntimeDependencies") {
     into("build/libs")
     from(configurations.runtimeClasspath)
+}
+
+tasks.named<Jar>("jar") {
+    dependsOn("copyRuntimeDependencies")
+    manifest {
+        attributes["Main-Class"] = "pt.isel.ls.http.ServerKt"
+        attributes["Class-Path"] = configurations.runtimeClasspath.get().joinToString(" ") { it.name }
+    }
 }
 
 application {

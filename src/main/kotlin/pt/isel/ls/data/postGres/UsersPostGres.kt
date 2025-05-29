@@ -1,5 +1,6 @@
 package pt.isel.ls.data.postGres
 
+import org.mindrot.jbcrypt.BCrypt
 import pt.isel.ls.data.UsersData
 import pt.isel.ls.domain.Email
 import pt.isel.ls.domain.User
@@ -16,7 +17,7 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
             stm.setInt(1, uid)
             val rs = stm.executeQuery()
             if (rs.next()) {
-                return User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"))
+                return User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"), rs.getString("password"))
             } else {
                 throw NotFound("Users not found")
             }
@@ -27,6 +28,7 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
     override fun createUser(
         name: String,
         email: Email,
+        password: String
     ): User {
         val nextUid = Uuid.random().toString()
 
@@ -50,20 +52,44 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
 
             val stm =
                 it.prepareStatement(
-                    "INSERT INTO users (name, email, token) VALUES (?, ?, ?)",
+                    "INSERT INTO users (name, email, token, password) VALUES (?, ?, ?, ?)",
                     java.sql.Statement.RETURN_GENERATED_KEYS,
                 )
             stm.setString(1, name)
             stm.setString(2, email.email)
             stm.setString(3, nextUid)
+            stm.setString(4, BCrypt.hashpw(password, BCrypt.gensalt()))
+
             stm.executeUpdate()
             val rs = stm.generatedKeys
 
             return if (rs.next()) {
-                User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"))
+                User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"), rs.getString("password"))
             } else {
                 it.rollback()
                 throw InvalidInput("User creation failed")
+            }
+        }
+    }
+
+    override fun matchUser(
+        name: String,
+        password: String
+    ): User {
+        dataSource.connection.use {
+            val stm = it.prepareStatement("SELECT * FROM users WHERE name = ?")
+            stm.setString(1, name)
+            val rs = stm.executeQuery()
+
+            if (rs.next()) {
+                val user = User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"), rs.getString("password"))
+                if (BCrypt.checkpw(password, user.password)) {
+                    return user
+                } else {
+                    throw NotFound("Invalid password")
+                }
+            } else {
+                throw NotFound("User not found")
             }
         }
     }

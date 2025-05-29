@@ -101,14 +101,14 @@ function viewRentalDetails(rental, mainContent) {
         required: true
     });
 
-    const submitBtn = button({type: 'submit', className: 'btn btn-primary'}, "Salvar");
-    const cancelBtn = button({type: 'button', className: 'btn btn-secondary ms-2'}, "Cancelar");
+    const submitBtn = button({type: 'submit', className: 'btn btn-primary'}, "Save");
+    const cancelBtn = button({type: 'button', className: 'btn btn-secondary ms-2'}, "Cancel");
 
     const editForm = form(
         {className: 'mt-3'},
-        div({className: 'mb-2'}, label({className: 'form-label'}, "Data:"), dateInput),
-        div({className: 'mb-2'}, label({className: 'form-label'}, "Hora de início:"), startTimeInput),
-        div({className: 'mb-2'}, label({className: 'form-label'}, "Hora de término:"), endTimeInput),
+        div({className: 'mb-2'}, label({className: 'form-label'}, "Date:"), dateInput),
+        div({className: 'mb-2'}, label({className: 'form-label'}, "Start Time:"), startTimeInput),
+        div({className: 'mb-2'}, label({className: 'form-label'}, "End Time:"), endTimeInput),
         div({className: 'd-flex'}, submitBtn, cancelBtn)
     );
 
@@ -183,11 +183,7 @@ function viewUserRentals(rentals, mainContent, uid, limit, skip) {
 
             return li(
                 {className: 'list-group-item'},
-                div({className: 'fw-bold'}, 'Rental ID: ', rentalLink),
-                div({className: 'mt-2'}, `Court: `, courtLink),
-                div({}, `Date: ${rental.date}`),
-                div({}, "Starting Time: ", rental.duration.first),
-                div({}, "End Time: ", rental.duration.second)
+                div({className: 'fw-bold'}, 'Rental ID: ', rentalLink)
             );
         });
 

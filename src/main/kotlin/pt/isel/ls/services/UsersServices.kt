@@ -15,9 +15,16 @@ class UsersServices(private val mem: UsersData) {
     }
 
     fun sCreateUser(input: UserInput): User {
-        if (input.name.isNullOrEmpty() || input.email.isNullOrEmpty()) {
+        if (input.name.isEmpty() || input.email.isEmpty() || input.password.isEmpty()) {
             throw InvalidInput("wrong name or email")
         }
-        return mem.createUser(input.name, Email(input.email))
+        return mem.createUser(input.name, Email(input.email), input.password)
+    }
+
+    fun sMatchUser(name: String, password: String): User {
+        if (name.isEmpty() || password.isEmpty()) {
+            throw InvalidInput("Invalid input")
+        }
+        return mem.matchUser(name, password)
     }
 }

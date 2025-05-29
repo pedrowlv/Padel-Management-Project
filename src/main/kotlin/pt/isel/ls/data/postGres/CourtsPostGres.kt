@@ -32,6 +32,7 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
                         rs.getString("user_name"),
                         Email(rs.getString("email")),
                         rs.getString("token"),
+                        rs.getString("password")
                     )
                 val club = Club(rs.getInt("cid"), rs.getString("club_name"), owner)
                 Court(rs.getInt("crid"), rs.getString("name"), club)
@@ -68,6 +69,7 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
                         rs.getString("user_name"),
                         Email(rs.getString("email")),
                         rs.getString("token"),
+                        rs.getString("password")
                     )
                 val club = Club(rs.getInt("cid"), rs.getString("club_name"), owner)
                 courts.add(Court(rs.getInt("crid"), rs.getString("name"), club))
@@ -105,6 +107,7 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
                     userRs.getString("name"),
                     Email(userRs.getString("email")),
                     userRs.getString("token"),
+                    userRs.getString("password")
                 )
 
             val clubStmt = it.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner = ?")

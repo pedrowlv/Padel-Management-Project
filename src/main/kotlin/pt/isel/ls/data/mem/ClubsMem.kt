@@ -16,10 +16,10 @@ class ClubsMem : ClubsData {
     @OptIn(ExperimentalUuidApi::class)
     val clubs =
         mutableListOf(
-            Club(1, "PadleUnited", User(1, "Alice", Email("alicetest@gmail.com"), Uuid.random().toString())),
-            Club(2, "batetres", User(2, "somosDois", Email("firsttest@gmail.com"), Uuid.random().toString())),
-            Club(3, "batedois", User(2, "adeus", Email("secondteste@gmail.com"), Uuid.random().toString())),
-            Club(4, "bateum", User(2, "ola", Email("thirdtest@gmail.com"), Uuid.random().toString())),
+            Club(1, "PadleUnited", User(1, "Alice", Email("alicetest@gmail.com"), Uuid.random().toString(), "1234")),
+            Club(2, "batetres", User(2, "somosDois", Email("firsttest@gmail.com"), Uuid.random().toString(), "12444")),
+            Club(3, "batedois", User(2, "adeus", Email("secondteste@gmail.com"), Uuid.random().toString(), "1200")),
+            Club(4, "bateum", User(2, "ola", Email("thirdtest@gmail.com"), Uuid.random().toString(), "1233")),
         )
 
     override fun getClubs(

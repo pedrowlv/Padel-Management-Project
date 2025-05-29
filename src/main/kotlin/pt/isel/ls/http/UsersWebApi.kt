@@ -9,6 +9,7 @@ import org.http4k.routing.path
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
 import pt.isel.ls.http.models.UserInput
+import pt.isel.ls.http.models.UserMatchOutput
 import pt.isel.ls.http.models.UserOutput
 import pt.isel.ls.server.logRequest
 import pt.isel.ls.services.UsersServices
@@ -46,6 +47,18 @@ class UsersWebApi(private val services: UsersServices) {
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(UserOutput(output.uid, output.name, output.token)))
+        }
+    }
+
+    fun matchUser(request: Request): Response {
+        logRequest(request)
+        return tryCatch {
+            val name = request.query("name") ?: throw InvalidInput("Name is required")
+            val password = request.query("password") ?: throw InvalidInput("Password is required")
+            val user = services.sMatchUser(name, password)
+            Response(OK)
+                .header("Content-Type", "application/json")
+                .body(Json.encodeToString(UserMatchOutput(user.uid, user.token)))
         }
     }
 }

@@ -59,6 +59,7 @@ fun main() {
         routes(
             "/{number}" bind GET to users::getUser,
             "/" bind POST to users::createUser,
+            "/" bind GET to users::matchUser,
         )
 
     val clubRoutes =
