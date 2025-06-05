@@ -3,6 +3,7 @@ import {helpers} from "../html/HelperFunctions.js";
 
 
 function viewCourtRentals(rentals, mainContent, crid, cid, limit, skip) {
+    helpers.checkLogin()
 
     const backToCourt = a({className: 'btn btn-secondary mt-3'}, "Back to Court");
     backToCourt.href = `#courts/${crid}`;
@@ -51,10 +52,12 @@ function viewCourtRentals(rentals, mainContent, crid, cid, limit, skip) {
 }
 
 function viewRentalDetails(rental, mainContent) {
-    const userLink = a({className: 'btn btn-link'}, rental.uid);
+    helpers.checkLogin()
+
+    const userLink = a({className: 'btn btn-link'}, rental.userName);
     userLink.href = `#users/${rental.uid}`;
 
-    const courtLink = a({className: 'btn btn-link'}, rental.court);
+    const courtLink = a({className: 'btn btn-link'}, rental.courtName);
     courtLink.href = `#courts/${rental.court}`;
 
     const editIcon = button({className: 'btn btn-warning btn-sm me-2'},
@@ -173,12 +176,14 @@ function viewRentalDetails(rental, mainContent) {
 }
 
 function viewUserRentals(rentals, mainContent, uid, limit, skip) {
+    helpers.checkLogin()
+
     if (rentals.list.length > 0) {
         const rentalElements = rentals.list.map(rental => {
             const rentalLink = a({className: 'btn btn-link'}, rental.rid);
             rentalLink.href = `#rentals/${rental.rid}`;
 
-            const courtLink = a({className: 'btn btn-link'}, rental.court);
+            const courtLink = a({className: 'btn btn-link'}, rental.courtName);
             courtLink.href = `#courts/${rental.court}`;
 
             return li(
@@ -228,7 +233,7 @@ function viewUserRentals(rentals, mainContent, uid, limit, skip) {
 }
 
 function viewAvailableHours(availableHours, mainContent, crid, cid, date) {
-    const backToCourt = a({className: 'btn btn-secondary mt-3'}, "Voltar ao Court");
+    const backToCourt = a({className: 'btn btn-secondary mt-3'}, "Back to Court");
     backToCourt.href = `#courts/${crid}`;
 
     availableHours.sort((a, b) => a - b);
@@ -268,7 +273,7 @@ function viewAvailableHours(availableHours, mainContent, crid, cid, date) {
                     div(
                         {},
                         h4({className: 'mb-1'}, rangeText),
-                        div({className: 'text-muted small'}, `${hoursCount} ${hoursCount > 1 ? 'horas' : 'hora'} consecutiva${hoursCount > 1 ? 's' : ''}`)
+                        div({className: 'text-muted small'}, `${hoursCount} ${hoursCount > 1 ? 'Consecutive' : 'hora'} hour${hoursCount > 1 ? 's' : ''}`)
                     )
                 )
             )

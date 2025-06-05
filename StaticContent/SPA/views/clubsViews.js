@@ -3,6 +3,8 @@ import { clubsData } from "../data/clubsData.js";
 import {helpers} from "../html/HelperFunctions.js";
 
 function viewClubs(clubs, mainContent, limit, skip) {
+    helpers.checkLogin()
+
     const createClubBtn = button({ className: 'btn btn-success' }, "Create New Club");
     createClubBtn.addEventListener('click', () => {
         const nameInput = input({
@@ -122,6 +124,8 @@ function viewClubs(clubs, mainContent, limit, skip) {
 }
 
 function viewClubById(club, mainContent) {
+    helpers.checkLogin()
+
     mainContent.replaceChildren(
         div(
             { className: 'container mt-4' },
@@ -154,6 +158,8 @@ function viewClubById(club, mainContent) {
 
 
 function viewClubsByName(clubs, mainContent, name, limit, skip) {
+    helpers.checkLogin()
+
     const savedName = name
     const title = h1({className: 'mb-3 text-primary'}, 'Search Clubs');
     const searchInput = input({

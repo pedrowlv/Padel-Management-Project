@@ -16,11 +16,11 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
         dataSource.connection.use {
             val stmt =
                 it.prepareStatement(
-                    "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token " +
-                        "FROM courts cr " +
-                        "JOIN clubs c ON cr.club = c.cid " +
-                        "JOIN users u ON c.owner = u.uid " +
-                        "WHERE cr.crid = ?",
+                    "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token, u.password " +
+                            "FROM courts cr " +
+                            "JOIN clubs c ON cr.club = c.cid " +
+                            "JOIN users u ON c.owner = u.uid " +
+                            "WHERE cr.crid = ?",
                 )
             stmt.setInt(1, crid)
             val rs = stmt.executeQuery()
@@ -50,7 +50,7 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
         dataSource.connection.use { connection ->
             val stmt =
                 connection.prepareStatement(
-                    """SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token
+                    """SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token, u.password
                FROM courts cr
                JOIN clubs c ON cr.club = c.cid
                JOIN users u ON c.owner = u.uid
@@ -96,7 +96,8 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
         token: String,
     ): Court {
         dataSource.connection.use {
-            val userStmt = it.prepareStatement("SELECT * FROM users WHERE token = ?")
+            // Corrigindo a consulta SQL para selecionar explicitamente todas as colunas necessárias
+            val userStmt = it.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
             userStmt.setString(1, token)
             val userRs = userStmt.executeQuery()
             if (!userRs.next()) throw NotFound("User not found")

@@ -1,10 +1,10 @@
 import {h1, ul, li, div, a, button, input, form} from "../html/DLS.js";
 import { courtsData } from "../data/courtsData.js";
-import { limit } from "../utils/config.js";
 import { courtsHandler } from "../handlers/courtsHandler.js";
 import {helpers} from "../html/HelperFunctions.js";
 
 function viewClubCourts(courts, mainContent, cid, limit, skip) {
+    helpers.checkLogin()
 
     const backToClubBtn = a({className: 'btn btn-success mt-3'}, "Back to Club");
     backToClubBtn.href = `#clubs/${cid}`;
@@ -44,7 +44,7 @@ function viewClubCourts(courts, mainContent, cid, limit, skip) {
 
     if (courts.list.length > 0) {
         const courtElements = courts.list.map(court => {
-            const courtLink = a({className: 'btn btn-link'}, court.crid);
+            const courtLink = a({className: 'btn btn-link'}, court.name);
             courtLink.href = `#courts/${court.crid}`;
             return li(
                 {className: 'list-group-item d-flex justify-content-between align-items-center'},
@@ -102,19 +102,18 @@ function viewClubCourts(courts, mainContent, cid, limit, skip) {
 
 function viewCourtDetails(court, mainContent) {
     let action = null;
+    helpers.checkLogin()
 
-    const clubLink = a({ className: 'btn btn-link' }, court.cid);
+    const clubLink = a({ className: 'btn btn-link' }, court.clubName);
     clubLink.href = `#clubs/${court.cid}`;
 
     const viewHoursBtn = button({ className: 'btn btn-primary mt-3 mx-2' }, "View Available Hours");
     const viewRentalsBtn = button({ className: 'btn btn-secondary mt-3' }, "View Rentals By Date");
     const createRentalBtn = button({ className: 'btn btn-success mt-3 mx-2' }, "Create Rental");
 
-    // Elementos para datePickerContainer
     const dateInputPicker = input({ type: 'date', className: 'form-control' });
     const confirmBtnPicker = button({ className: 'btn btn-success mt-2' }, "Confirm");
 
-    // Elementos para createRentalContainer
     const dateInputRental = input({ type: 'date', className: 'form-control' });
     const startTimeInput = input({
         type: 'number',

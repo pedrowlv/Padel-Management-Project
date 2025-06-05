@@ -55,7 +55,7 @@ async function getRentalsByDate(mainContent, params, queryParams){
         const skipValue = queryParams?.skip ? parseInt(queryParams.skip) : 0;
         const limitValue = queryParams?.limit ? parseInt(queryParams.limit) : limit;
 
-        const rentals = await rentalsData.fetchCourtRentalsByDate(params.cid, params.crid, params.date, limitValue, skipValue);
+        const rentals = await rentalsData.fetchCourtRentalsByDate(params.crid, params.cid, params.date, limitValue, skipValue);
         rentalsViews.viewCourtRentals(rentals, mainContent, params.crid, params.cid, limitValue, skipValue);
     } catch(error){
         console.error("Error fetching rentals by date:", error);

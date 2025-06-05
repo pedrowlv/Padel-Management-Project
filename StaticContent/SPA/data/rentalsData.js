@@ -1,4 +1,4 @@
-import {API_BASE_URL, limit} from "../utils/config.js";
+import {API_BASE_URL, globalToken, limit} from "../utils/config.js";
 
 
 function fetchCourtRentals(cid, crid, limit, skip) {
@@ -31,7 +31,7 @@ function fetchCreateRental(crid, cid, date, startTime, endTime, token) {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": '61c54435-fecc-4d29-8463-48bd1f94408a'
+            "Authorization": globalToken
         },
         body: JSON.stringify({ crid, cid, date, startTime, endTime })
     }).then(res => res.json());
@@ -42,7 +42,7 @@ function fetchDeleteRental(rid) {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": '61c54435-fecc-4d29-8463-48bd1f94408a'
+            "Authorization": globalToken
         }
     }).then(res => res.json());
 }
@@ -51,7 +51,7 @@ function fetchUpdateRental(rid, newDate, newStartTime, newEndTime) {
     return fetch(API_BASE_URL + "rentals/" + rid, {
         method: "PUT",
         headers: {
-            "Authorization": '61c54435-fecc-4d29-8463-48bd1f94408a',
+            "Authorization": globalToken,
             "Accept": "application/json",
             "Content-Type": "application/json",
         },

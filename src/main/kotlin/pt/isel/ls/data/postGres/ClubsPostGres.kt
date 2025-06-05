@@ -14,7 +14,7 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
         dataSource.connection.use {
             val stm =
                 it.prepareStatement(
-                    """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
+                    """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token, u.password
                    FROM clubs c
                    JOIN users u ON c.owner = u.uid
                    WHERE c.cid = ?""",
@@ -44,7 +44,7 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
         token: String,
     ): Club {
         dataSource.connection.use {
-            val userStm = it.prepareStatement("SELECT uid, name, email, token FROM users WHERE token = ?")
+            val userStm = it.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
             userStm.setString(1, token)
             val userRs = userStm.executeQuery()
 
@@ -86,7 +86,7 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
         dataSource.connection.use { connection ->
             val stm =
                 connection.prepareStatement(
-                    """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
+                    """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token, u.password
                FROM clubs c
                JOIN users u ON c.owner = u.uid
                LIMIT ? OFFSET ?""",
@@ -127,7 +127,7 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
     ): PaginatedResult<Club> {
         dataSource.connection.use { connection ->
             val stm = connection.prepareStatement(
-                """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token
+                """SELECT c.cid, c.name, u.uid, u.name as user_name, u.email, u.token, u.password
                FROM clubs c
                JOIN users u ON c.owner = u.uid
                WHERE c.name LIKE ?

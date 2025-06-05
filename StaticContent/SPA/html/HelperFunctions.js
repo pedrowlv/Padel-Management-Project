@@ -1,4 +1,5 @@
-import {div, h1, img} from "./DLS.js";
+import {a, div, h1, img} from "./DLS.js";
+import {globalToken, setGlobalToken} from "../utils/config.js";
 
 function createNothingFoundView(message, actionButtons = []) {
     return div(
@@ -24,6 +25,36 @@ function createNothingFoundView(message, actionButtons = []) {
     );
 }
 
+function checkLogin() {
+    const token = sessionStorage.getItem('token');
+
+    const button = a({
+        className: 'nav-link',
+        href: token ? '#' : '#login',
+        style: 'cursor: pointer; color: black; font-weight: bold; transition: color 0.3s ease; font-size: 1.25rem;',
+        onmouseover: 'this.style.color="white"; this.style.textDecoration="underline";',
+        onmouseout: 'this.style.color="black"; this.style.textDecoration="none";'
+    }, token ? 'Logout' : 'Login');
+
+    if (token) {
+        button.addEventListener('click', () => {
+            sessionStorage.removeItem('token');
+            setGlobalToken(null);
+            window.location.hash = '#home';
+        });
+    }
+
+    const divider = div({
+        style: 'height: 24px; width: 1px; background-color: rgba(0,0,0,0.2); margin-left: 10px;'
+    });
+
+    const loginContainer = document.getElementById('login-container');
+    if (loginContainer) {
+        loginContainer.replaceChildren(button, divider);
+    }
+}
+
 export const helpers = {
-    createNothingFoundView
+    createNothingFoundView,
+    checkLogin
 }

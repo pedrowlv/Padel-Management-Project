@@ -12,6 +12,20 @@ async function getUser(mainContent, params){
     }
 }
 
+async function createUser(mainContent){
+    try{
+        const userData = JSON.parse(sessionStorage.getItem("userData"));
+        const { name, email, password } = userData;
+        const user = await usersData.createUser(name, email , password);
+        sessionStorage.removeItem('userData');
+        userViews.viewCreateUser(mainContent, user);
+    } catch(error){
+        console.error("Error creating user:", error);
+        errorViews.viewError(mainContent, error.message)
+    }
+}
+
 export const userHandler = {
-    getUser
+    getUser,
+    createUser
 }

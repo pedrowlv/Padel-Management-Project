@@ -1,5 +1,5 @@
 ### Get User
-GET http://localhost:8080/users/1
+GET http://localhost:8080/users/2
 accept: application/json
 
 ### Create User
@@ -7,13 +7,13 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "creator",
-  "email": "creator@ola.pt",
-  "password": "creator"
+  "name": "admin",
+  "email": "admin@ola.pt",
+  "password": "admin"
 }
 
 ### Match User
-GET http://localhost:8080/users/?name=creator&password=creator
+GET http://localhost:8080/users/?name=admin&password=admin
 accept: application/json
 
 ### Get Clubs
@@ -21,20 +21,20 @@ GET http://localhost:8080/clubs/?limit=2&skip=0
 accept: application/json
 
 ### Search Clubs By Name
-GET http://localhost:8080/clubs/search?name=Club&limit=10&skip=0
+GET http://localhost:8080/clubs/search?name=away&limit=10&skip=0
 accept: application/json
 
 ### Get club
-GET http://localhost:8080/clubs/4
+GET http://localhost:8080/clubs/2
 accept: application/json
 
 ### Create Club
 POST http://localhost:8080/clubs
-Authorization: b4087e9c-7845-4207-843f-e7905be9986e
+Authorization: e219d067-b5fc-41d7-804b-09429a17f938
 Content-Type: application/json
 
 {
-  "name": "batealguns"
+  "name": "notaway"
 }
 
 ### Get Court By Id
@@ -73,7 +73,7 @@ Content-Type: application/json
 }
 
 ### Get Rentals List
-GET http://localhost:8080/rentals/courts/1/clubs/1?date=2025-05-08&limit=3&skip=0
+GET http://localhost:8080/rentals/courts/2/clubs/4?date=2025-06-18&limit=3&skip=0
 accept: application/json
 
 ### Get Rentals by user

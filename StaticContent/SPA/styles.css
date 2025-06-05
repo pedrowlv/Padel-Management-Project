@@ -76,3 +76,19 @@ a:hover {
     border-color: #000000;
     opacity: 1;
 }
+
+.login-button {
+    background-color: #b7e89d;
+    color: #333;
+    border: 1px solid #95d878;
+    font-weight: 500;
+    padding: 6px 12px;
+    transition: all 0.2s ease;
+}
+
+.login-button:hover {
+    background-color: #95d878;
+    color: #000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-decoration: none;
+}

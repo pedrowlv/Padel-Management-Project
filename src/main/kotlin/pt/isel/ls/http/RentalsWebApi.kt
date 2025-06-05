@@ -146,5 +146,6 @@ class RentalsWebApi(private val services: RentalsServices) {
             Pair(input.duration.startTime, input.duration.endTime),
             input.user.uid,
             input.user.name,
-            input.court.crid)
+            input.court.crid,
+            input.court.name)
 }

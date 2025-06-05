@@ -4,6 +4,7 @@ import {userHandler} from "../handlers/usesrHandler.js";
 import {courtsHandler} from "../handlers/courtsHandler.js";
 import {rentalsHandler} from "../handlers/rentalsHandler.js";
 import {homeHandler} from "../handlers/homeHandler.js";
+import {loginHandler} from "../handlers/loginHandler.js";
 
 
 window.addEventListener('load', loadHandler)
@@ -11,6 +12,9 @@ window.addEventListener('hashchange', hashChangeHandler)
 
 function loadHandler(){
     router.addRouteHandler("home", homeHandler.getHome)
+    router.addRouteHandler("login", loginHandler.getLogin)
+    router.addRouteHandler("afterlogin", loginHandler.afterLogin)
+    router.addRouteHandler("signup", loginHandler.getSignUp)
 
     router.addRouteHandler("clubs/create/{name}", clubhandler.createClub)
     router.addRouteHandler("clubs", clubhandler.getClubs)
@@ -18,6 +22,7 @@ function loadHandler(){
     router.addRouteHandler("clubs/{cid}/courts", courtsHandler.getClubCourts)
     router.addRouteHandler("clubs/search/", clubhandler.getClubsByName)
 
+    router.addRouteHandler("users/create", userHandler.createUser)
     router.addRouteHandler("users/{uid}", userHandler.getUser)
 
     router.addRouteHandler("courts/{crid}", courtsHandler.getCourtDetails)

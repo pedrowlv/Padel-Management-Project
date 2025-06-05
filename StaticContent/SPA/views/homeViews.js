@@ -1,6 +1,10 @@
 import { h1, div, img, p, a } from "../html/DLS.js";
+import {helpers} from "../html/HelperFunctions.js";
 
 function viewHome(mainContent) {
+
+    helpers.checkLogin()
+
     const title = h1({ className: "display-4 text-center" }, "ISEL Padel Management App");
 
     const image = img({
@@ -10,7 +14,7 @@ function viewHome(mainContent) {
     });
 
     const madeBy = p({ style: "text-align:center; margin:10px 0;" }, "Made by: Pedro Monteiro, Ruben Duarte");
-    const version = p({ style: "text-align:center; margin:10px 0;" }, "V 1.0.2");
+    const version = p({ style: "text-align:center; margin:10px 0;" }, "V 1.0.0");
 
     const footer = div({}, madeBy, version);
 

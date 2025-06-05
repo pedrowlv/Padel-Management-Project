@@ -1,4 +1,4 @@
-import {API_BASE_URL} from "../utils/config.js";
+import {API_BASE_URL, globalToken} from "../utils/config.js";
 
 function fetchClubCourts(clubId, limit, skip) {
     return fetch(`${API_BASE_URL}courts?cid=${clubId}&limit=${limit}&skip=${skip}`)
@@ -10,12 +10,12 @@ function fetchCourtById(courtId) {
         .then(res => res.json());
 }
 
-function createCourt(cid, name, token) {
+function createCourt(cid, name) {
     return fetch(API_BASE_URL + `courts`, {
         method: "Post",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": '61c54435-fecc-4d29-8463-48bd1f94408a'
+            "Authorization": globalToken
         },
         body: JSON.stringify({ cid, name })
     }).then(res => res.json());

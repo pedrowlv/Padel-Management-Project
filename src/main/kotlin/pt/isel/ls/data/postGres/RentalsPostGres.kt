@@ -34,7 +34,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
             val stm =
                 it.prepareStatement(
                     """SELECT r.rid, r.date, r.starttime, r.endtime,
-                           u.uid, u.name AS user_name, u.email, u.token,
+                           u.uid, u.name AS user_name, u.email, u.token, u.password,
                            cr.crid, cr.name AS court_name,
                            c.cid, c.name AS club_name
                    FROM rentals r
@@ -85,7 +85,8 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         token: String,
     ): Rental {
         dataSource.connection.use {
-            val userStm = it.prepareStatement("SELECT uid, name, email FROM users WHERE token = ?")
+            // Corrigido: incluído o campo token na seleção
+            val userStm = it.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
             userStm.setString(1, token)
             val userRs = userStm.executeQuery()
 
@@ -100,14 +101,15 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     userRs.getString("password")
                 )
 
+            // Corrigido: incluído o campo password na seleção
             val courtStm =
                 it.prepareStatement(
                     """SELECT cr.crid, cr.name, c.cid, c.name AS club_name,
-                   u.uid AS owner_uid, u.name AS owner_name, u.email AS owner_email, u.token
-                   FROM courts cr
-                   JOIN clubs c ON cr.club = c.cid
-                   JOIN users u ON c.owner = u.uid
-                   WHERE cr.crid = ?""",
+               u.uid AS owner_uid, u.name AS owner_name, u.email AS owner_email, u.token, u.password
+               FROM courts cr
+               JOIN clubs c ON cr.club = c.cid
+               JOIN users u ON c.owner = u.uid
+               WHERE cr.crid = ?""",
                 )
             courtStm.setInt(1, input.crid)
             val courtRs = courtStm.executeQuery()
@@ -119,9 +121,10 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     courtRs.getString("owner_name"),
                     Email(courtRs.getString("owner_email")),
                     courtRs.getString("token"),
-                    courtRs.getString("password")
+                    courtRs.getString("password") // Adicionado o campo password
                 )
 
+            // O restante do método permanece o mesmo
             val club =
                 Club(
                     courtRs.getInt("cid"),
@@ -140,13 +143,13 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
             val checkStm =
                 it.prepareStatement(
                     """SELECT 1 FROM rentals
-                    WHERE court_id = ? AND date = ? AND
-                    NOT (endtime <= ? OR starttime >= ?)""",
+                WHERE court_id = ? AND date = ? AND
+                NOT (endtime <= ? OR starttime >= ?)""",
                 )
             checkStm.setInt(1, input.crid)
             checkStm.setString(2, input.date)
-            checkStm.setInt(3, input.endTime)
-            checkStm.setInt(4, input.startTime)
+            checkStm.setInt(3, input.startTime)
+            checkStm.setInt(4, input.endTime)
             val checkRs = checkStm.executeQuery()
 
             if (checkRs.next()) throw InvalidDate("The selected hours are not available")
@@ -190,7 +193,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
             val query =
                 """
                 SELECT r.rid, r.date, r.starttime, r.endtime,
-                       u.uid, u.name AS user_name, u.email, u.token,
+                       u.uid, u.name AS user_name, u.email, u.token, u.password,
                        cr.crid, cr.name AS court_name,
                        c.cid, c.name AS club_name
                 FROM rentals r
@@ -263,7 +266,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
             val query =
                 """
                 SELECT r.rid, r.date, r.starttime, r.endtime,
-                       u.uid, u.name AS user_name, u.email, u.token,
+                       u.uid, u.name AS user_name, u.email, u.token, u.password,
                        cr.crid, cr.name AS court_name,
                        c.cid, c.name AS club_name
                 FROM rentals r
@@ -456,7 +459,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 val detailsStmt =
                     conn.prepareStatement(
                         """SELECT r.rid, r.date, r.starttime, r.endtime,
-                          u.uid, u.name AS user_name, u.email, u.token,
+                          u.uid, u.name AS user_name, u.email, u.token, u.password,
                           cr.crid, cr.name AS court_name,
                           c.cid, c.name AS club_name
                    FROM rentals r
