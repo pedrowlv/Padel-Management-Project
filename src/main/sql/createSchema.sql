@@ -1,7 +1,9 @@
-drop table if exists users;
-drop table if exists clubs;
-drop table if exists courts;
 drop table if exists rentals;
+drop table if exists courts;
+drop table if exists clubs;
+drop table if exists users;
+
+
 
 CREATE TABLE users (
     uid SERIAL PRIMARY KEY,

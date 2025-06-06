@@ -28,7 +28,7 @@ async function afterLogin(mainContent){
         sessionStorage.removeItem('loginData');
         sessionStorage.setItem('token', user.token);
         setGlobalToken(user.token)
-        loginViews.viewAfterLogin(mainContent)
+        loginViews.viewAfterLogin(mainContent, name)
     } catch(error) {
         console.error("Error after login:", error);
         errorViews.viewError(mainContent, error.message)
