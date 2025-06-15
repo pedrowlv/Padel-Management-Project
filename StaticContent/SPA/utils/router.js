@@ -51,7 +51,9 @@ function getRouteHandler(path, queryParams) {
         }
 
         if (match && paramIndex === route.paramNames.length) {
-            return (mainContent) => route.handler(mainContent, extractedParams, queryParams);
+            const wrapper = (mainContent) => route.handler(mainContent, extractedParams, queryParams);
+            wrapper.originalHandler = route.handler;
+            return wrapper;
         }
     }
 

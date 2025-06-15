@@ -1,4 +1,0 @@
-const handlers = {
-    getUser,
-    createUser
-}

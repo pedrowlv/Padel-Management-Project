@@ -7,6 +7,6 @@
   },
   "type": "module",
   "scripts": {
-    "test": "mocha --require ./StaticContent/SPA/testsViews/setup.js StaticContent/SPA/testsViews/**/*.test.js"
+    "test": "mocha --require StaticContent/tests/viewTests/setup.js StaticContent/SPA/testsViews/**/*.test.js"
   }
 }
