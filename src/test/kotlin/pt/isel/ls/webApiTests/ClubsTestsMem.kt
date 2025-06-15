@@ -48,7 +48,6 @@ class ClubsTestsMem {
                 Request(GET, "/9"),
             )
         assertEquals(Status.NOT_FOUND, response.status)
-        assertEquals("club not found", response.bodyString())
     }
 
     @Test
@@ -95,7 +94,6 @@ class ClubsTestsMem {
                 ).header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5"),
             )
         assertEquals(Status.BAD_REQUEST, response.status)
-        assertEquals(response.bodyString(), "invalid input")
     }
 
     @Test

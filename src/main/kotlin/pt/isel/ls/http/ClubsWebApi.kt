@@ -7,7 +7,10 @@ import org.http4k.core.Status
 import org.http4k.routing.path
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.http.models.*
+import pt.isel.ls.http.models.ClubInput
+import pt.isel.ls.http.models.ClubOutput
+import pt.isel.ls.http.models.PaginatedResult
+import pt.isel.ls.http.models.UserResponse
 import pt.isel.ls.server.logRequest
 import pt.isel.ls.services.ClubsServices
 

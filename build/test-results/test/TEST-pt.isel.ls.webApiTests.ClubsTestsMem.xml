@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="pt.isel.ls.webApiTests.ClubsTestsMem" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-06-14T20:50:09" hostname="DESKTOP-MNODHVQ" time="0.237">
+<testsuite name="pt.isel.ls.webApiTests.ClubsTestsMem" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-06-15T18:36:00" hostname="WLV" time="0.815">
   <properties/>
-  <testcase name="search clubs by name" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.237"/>
-  <system-out><![CDATA[[Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=30db1610-9698-4d47-a7c1-5717a9bdfe5b, password=1234))]
-]]></system-out>
-  <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=GET, uri=/search?name=padle, content-type=null accept=null
+  <testcase name="get all clubs" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.236"/>
+  <testcase name="get a club by id" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.118"/>
+  <testcase name="cannot create club" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.12"/>
+  <testcase name="search clubs by name" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.123"/>
+  <testcase name="cannot get club" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.111"/>
+  <testcase name="Club created" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.107"/>
+  <system-out><![CDATA[[Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=404cd5c9-0f89-4095-a456-7dbffb3ca92b, password=1234)), Club(cid=2, name=batetres, owner=User(uid=2, name=somosDois, email=Email(email=firsttest@gmail.com), token=a425477c-c256-4367-be76-fa7a8f2118fd, password=12444))]
+[Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=90724932-6d42-400c-aede-4ed355e0d92a, password=1234))]
+{"cid":5,"name":"testeeeeee","owner":{"uid":1,"name":"Alice"}}]]></system-out>
+  <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=GET, uri=/?skip=0, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/1, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/search?name=padle, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/9, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
 ]]></system-err>
 </testsuite>

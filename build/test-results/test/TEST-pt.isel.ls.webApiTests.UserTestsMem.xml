@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.isel.ls.webApiTests.UserTestsMem" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-06-15T18:36:06" hostname="WLV" time="0.636">
+  <properties/>
+  <testcase name="matchUser works" classname="pt.isel.ls.webApiTests.UserTestsMem" time="0.155"/>
+  <testcase name="cannot create user" classname="pt.isel.ls.webApiTests.UserTestsMem" time="0.101"/>
+  <testcase name="cannot get a user" classname="pt.isel.ls.webApiTests.UserTestsMem" time="0.104"/>
+  <testcase name="User created" classname="pt.isel.ls.webApiTests.UserTestsMem" time="0.163"/>
+  <testcase name="get a user" classname="pt.isel.ls.webApiTests.UserTestsMem" time="0.113"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=GET, uri=/?name=Alice&password=1234, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/9, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
+[Test worker] INFO PadleServer - incoming request: method=GET, uri=/1, content-type=null accept=null
+]]></system-err>
+</testsuite>

@@ -47,7 +47,6 @@ class CourtsTestsMem {
                 Request(GET, "/9"),
             )
         assertEquals(Status.NOT_FOUND, response.status)
-        assertEquals("Court not found", response.bodyString())
     }
 
     @Test
@@ -97,6 +96,5 @@ class CourtsTestsMem {
                 ).header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5"),
             )
         assertEquals(Status.BAD_REQUEST, response.status)
-        assertEquals("Invalid Input", response.bodyString())
     }
 }

@@ -1,5 +1,5 @@
 ### Get User
-GET http://localhost:8080/users/2
+GET http://localhost:9000/users/2
 accept: application/json
 
 ### Create User
@@ -56,7 +56,7 @@ Content-Type: application/json
 }
 
 ### Get Rental by id
-GET http://localhost:8080/rentals/1
+GET http://localhost:9000/rentals/1
 accept: application/json
 
 ### Create Rental

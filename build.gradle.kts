@@ -29,7 +29,7 @@ tasks.register<Copy>("copyRuntimeDependencies") {
 tasks.named<Jar>("jar") {
     dependsOn("copyRuntimeDependencies")
     manifest {
-        attributes["Main-Class"] = "pt.isel.ls.http.ServerKt"
+        attributes["Main-Class"] = "pt.isel.ls.server.ServerKt"
         attributes["Class-Path"] = configurations.runtimeClasspath.get().joinToString(" ") { it.name }
     }
 }

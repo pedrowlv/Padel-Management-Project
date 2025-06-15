@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
-Main-Class: pt.isel.ls.http.ServerKt
+Main-Class: pt.isel.ls.server.ServerKt
 Class-Path: http4k-server-jetty-6.1.0.1.jar http4k-realtime-core-6.1.0.1
  .jar http4k-core-6.1.0.1.jar kotlinx-datetime-jvm-0.6.2.jar kotlinx-ser
  ialization-core-jvm-1.8.0.jar kotlinx-serialization-json-jvm-1.8.0.jar 

@@ -53,6 +53,6 @@ class ClubTests {
                 Club(12, "No Owner Club", User(1, "", Email("pedrols@gmail.com"), Uuid.random().toString(), "1234"))
             }
 
-        assertEquals("Club owner cannot be null", exception.message)
+        assertEquals("User name must not be empty and have at least 2 characters", exception.message)
     }
 }

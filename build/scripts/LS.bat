@@ -19,7 +19,7 @@
 @if "%DEBUG%"=="" @echo off
 @rem ##########################################################################
 @rem
-@rem  Presentation startup script for Windows
+@rem  LS startup script for Windows
 @rem
 @rem ##########################################################################
 
@@ -35,7 +35,7 @@ set APP_HOME=%DIRNAME%..
 @rem Resolve any "." and ".." in APP_HOME to make it shorter.
 for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
 
-@rem Add default JVM options here. You can also use JAVA_OPTS and PRESENTATION_OPTS to pass JVM options to this script.
+@rem Add default JVM options here. You can also use JAVA_OPTS and LS_OPTS to pass JVM options to this script.
 set DEFAULT_JVM_OPTS=
 
 @rem Find java.exe
@@ -70,22 +70,22 @@ goto fail
 :execute
 @rem Setup the command line
 
-set CLASSPATH=%APP_HOME%\lib\Presentation.jar;%APP_HOME%\lib\http4k-server-jetty-6.1.0.1.jar;%APP_HOME%\lib\http4k-realtime-core-6.1.0.1.jar;%APP_HOME%\lib\http4k-core-6.1.0.1.jar;%APP_HOME%\lib\kotlinx-datetime-jvm-0.6.2.jar;%APP_HOME%\lib\kotlinx-serialization-core-jvm-1.8.0.jar;%APP_HOME%\lib\kotlinx-serialization-json-jvm-1.8.0.jar;%APP_HOME%\lib\kotlin-stdlib-2.1.10.jar;%APP_HOME%\lib\slf4j-simple-2.0.9.jar;%APP_HOME%\lib\postgresql-42.7.5.jar;%APP_HOME%\lib\annotations-13.0.jar;%APP_HOME%\lib\jetty-websocket-jetty-server-12.0.16.jar;%APP_HOME%\lib\jetty-websocket-core-server-12.0.16.jar;%APP_HOME%\lib\jetty-server-12.0.16.jar;%APP_HOME%\lib\jetty-websocket-jetty-common-12.0.16.jar;%APP_HOME%\lib\jetty-websocket-core-common-12.0.16.jar;%APP_HOME%\lib\jetty-http-12.0.16.jar;%APP_HOME%\lib\jetty-io-12.0.16.jar;%APP_HOME%\lib\jetty-util-12.0.16.jar;%APP_HOME%\lib\slf4j-api-2.0.16.jar;%APP_HOME%\lib\checker-qual-3.48.3.jar;%APP_HOME%\lib\jetty-websocket-jetty-api-12.0.16.jar
+set CLASSPATH=%APP_HOME%\lib\LS.jar;%APP_HOME%\lib\http4k-server-jetty-6.1.0.1.jar;%APP_HOME%\lib\http4k-realtime-core-6.1.0.1.jar;%APP_HOME%\lib\http4k-core-6.1.0.1.jar;%APP_HOME%\lib\kotlinx-datetime-jvm-0.6.2.jar;%APP_HOME%\lib\kotlinx-serialization-core-jvm-1.8.0.jar;%APP_HOME%\lib\kotlinx-serialization-json-jvm-1.8.0.jar;%APP_HOME%\lib\kotlin-stdlib-2.1.10.jar;%APP_HOME%\lib\slf4j-simple-2.0.9.jar;%APP_HOME%\lib\postgresql-42.7.7.jar;%APP_HOME%\lib\jbcrypt-0.4.jar;%APP_HOME%\lib\annotations-13.0.jar;%APP_HOME%\lib\jetty-websocket-jetty-server-12.0.16.jar;%APP_HOME%\lib\jetty-websocket-core-server-12.0.16.jar;%APP_HOME%\lib\jetty-server-12.0.16.jar;%APP_HOME%\lib\jetty-websocket-jetty-common-12.0.16.jar;%APP_HOME%\lib\jetty-websocket-core-common-12.0.16.jar;%APP_HOME%\lib\jetty-http-12.0.16.jar;%APP_HOME%\lib\jetty-io-12.0.16.jar;%APP_HOME%\lib\jetty-util-12.0.16.jar;%APP_HOME%\lib\slf4j-api-2.0.16.jar;%APP_HOME%\lib\checker-qual-3.49.3.jar;%APP_HOME%\lib\jetty-websocket-jetty-api-12.0.16.jar
 
 
-@rem Execute Presentation
-"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %PRESENTATION_OPTS%  -classpath "%CLASSPATH%" pt.isel.ls.server.ServerKt %*
+@rem Execute LS
+"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %LS_OPTS%  -classpath "%CLASSPATH%" pt.isel.ls.server.ServerKt %*
 
 :end
 @rem End local scope for the variables with windows NT shell
 if %ERRORLEVEL% equ 0 goto mainEnd
 
 :fail
-rem Set variable PRESENTATION_EXIT_CONSOLE if you need the _script_ return code instead of
+rem Set variable LS_EXIT_CONSOLE if you need the _script_ return code instead of
 rem the _cmd.exe /c_ return code!
 set EXIT_CODE=%ERRORLEVEL%
 if %EXIT_CODE% equ 0 set EXIT_CODE=1
-if not ""=="%PRESENTATION_EXIT_CONSOLE%" exit %EXIT_CODE%
+if not ""=="%LS_EXIT_CONSOLE%" exit %EXIT_CODE%
 exit /b %EXIT_CODE%
 
 :mainEnd

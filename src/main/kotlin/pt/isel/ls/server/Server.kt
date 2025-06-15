@@ -93,8 +93,9 @@ fun main() {
             singlePageApp(ResourceLoader.Directory("StaticContent/SPA")),
         )
 
-    val jettyServer = app.asServer(Jetty(8080)).start()
-    logger.info("server started listening")
+    val port = System.getenv("PORT")?.toIntOrNull() ?: 9000
+    val jettyServer = app.asServer(Jetty(port)).start()
+    logger.info("server started listening on port $port")
     logger.info("ta nice")
 
     readln()
