@@ -9,3 +9,5 @@ ALTER SEQUENCE clubs_cid_seq RESTART WITH 1;
 
 DELETE FROM users;
 ALTER SEQUENCE users_uid_seq RESTART WITH 1;
+
+
