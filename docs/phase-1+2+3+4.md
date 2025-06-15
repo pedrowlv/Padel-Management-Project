@@ -1,7 +1,7 @@
-# Phase 1
+# ISEL Padel Management App hosted on Render
 
 ## Introduction
-This document contains the relevant design and implementation aspects of LS project's first phase.
+This document contains the relevant design and implementation aspects of LS project's phases.
 
 ## Modeling the Database
 
@@ -152,14 +152,16 @@ The following classes were created to help with data access:
 
   **Métodos**:  
   - `getUsers(uid: Int)`: Recupera um user pelo seu identificador único (`uid`).  
-  - `createUser(name: String, email: Email)`: Cria um novo user com o nome e o e-mail fornecidos.
+  - `createUser(name: String, email: Email, password: String)`: Cria um novo user com o nome, o e-mail e a palavra-passe fornecidos. Gera um uid sequencial e um token aleatório. A palavra-passe é guardada após ser encriptada com BCrypt. Lança exceção se já existir um utilizador com o mesmo nome ou e-mail.
+  - `matchUser(name: String, password: String)`: Procura um utilizador pelo nome e verifica se a palavra-passe corresponde à armazenada (encriptada). Lança exceção se não existir correspondência.
 
 - **Classe 8: UsersPostGres**  
   Esta classe fornece um armazenamento baseado em PostgreSQL para a gestão de users.  
 
   **Métodos**:  
   - `getUsers(uid: Int)`: Recupera um user do banco de dados PostgreSQL pelo seu `uid`.  
-  - `createUser(name: String, email: Email)`: Insere um novo user na tabela `users` com o nome e e-mail fornecidos. Após a inserção, o user recém-criado é retornado.
+  - `createUser(name: String, email: Email, password: String)`: Insere um novo user na tabela `users` com o nome, email, token e palavra-passe (encriptatada com `BCrypt`). Valida se o nome ou email já existem
+  - `matchUser(name: String, password: String)`: Procura um utilizador pelo nome na base de dados e verifica se a palavra-passe fornecida corresponde à versão encriptada. Lança exceção se não houver correspondência.
 
 
 Some non-trivial SQL statements include:
@@ -320,7 +322,8 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 | `rentalViews.js`| `viewCourtRentals`, `viewRentalDetails`, `viewUserRentals`, `viewAvailableHours`  | Lista alugueres, mostra detalhes de aluguer. mostra alugueres do utilizador, mostra os horários disponíveis, edita ou apaga alugueres existentes | Alugueres (`rentals`), Campos (`courts`), Utilizadores (`users`) |
 | `homeViews.js` | `viewHome`                             | Mostra a página inicial, ver os clubes disponíveis, pesquisar pelo nome do clube (incluíndo pesquisas parciais do nome)             | Página inicial (`home`) e Clubes (`clubs`)           |
 | `errorViews.js`| `viewError`                            | Mostra uma mensagem de erro          | Página de erro(`error`)                    |
-| `userViews.js`| `viewUser`                            | Mostra o ID do utilizador e o seu nome          | Alugueres (`rentals`)                   |
+| `userViews.js`| `viewUser`, `viewCreateUser`                            | Mostra o ID e nome do utilizador, confirma criação do utilizador após signup          | Utilizadores (`users`) e Alugueres (`rentals`)                   |
+| `loginViews.js`| `viewLogin`, `viewSignup`, `viewAfterLogin`                            | Mostra o formulário de login, registo e ecrã de login bem-sucedido          | Sessão (`sessionStorage`), Utilizadores (`users`)                   |
 
 ---
 
@@ -437,15 +440,76 @@ Cada um dos ficheiros trata da visualização (views) de um tipo de entidade dif
 
 ---
 
-## 5. `userViews.js`
+## 6. `userViews.js`
 
 ### `viewUser(user, mainContent)`
-- Mostra o ID e o nome do utilizador.
+- Mostra os detalhes de um utilizador:
+  - ID do utilizador
+  - Nome
+  - Botão para ver todos os alugueres feitos por este utilizador 
+
+### `viewCreateUser(mainContent, user)`
+- Mostra uma mensagem de sucesso após o registo de um novo utilizador.
+- Exibe o nome do utilizador com um ícone de sucesso.
 
 **Conexões importantes:**
-- Liga o user aos alugueres.
-- Liga a home e à pesquisa pelo nome (parcial) do clube.
+- Liga utilizadores aos alugueres.
+- Está ligado ao processo de registo (signup).
+- Mostra feedback visual após criação de conta.
 
+---
+
+# Como estão interligadas
+
+Clicando num clube, campo, etc, o sistema:
+
+1. Carrega a informação correspondente.
+2. Chama a view certa para desenhar.
+3. As views têm links (`<a>`, botões, etc.) com `href` especiais como `#clubs/123`, `#courts/456`, etc.
+4. O router lê esses `href`.
+5. Chama os handlers corretos (ex: `clubsHandler`, `courtsHandler`).
+6. O handler vai buscar dados ao servidor/repositório.
+7. Chama a função da view correspondente.
+8. A view desenha no `mainContent`.
+9. Se houver erro → `viewError` é chamado.
+
+---
+
+## 7. `loginViews.js`
+
+### `viewLogin(mainContent)`
+- Mostra o formulário de login com:
+  - Campo de username
+  - Campo de password
+  - Botão de login
+  - Link para "Sign up"
+- Valida se os campos estão preenchidos.
+- Guarda os dados no `sessionStorage`.
+
+**Conexões importantes:**
+- Início de sessão para aceder ao sistema.
+- Liga ao ecrã `viewAfterLogin` e ao `Sign up`.
+
+### `viewSignUp(mainContent)`
+- Mostra o formulário de registo com:
+  - Username, Email, Password e Confirm Password
+- Valida campos e verifica se as passwords coincidem.
+- Guarda os dados no `sessionStorage`.
+
+**Conexões importantes:**
+- Liga ao processo de criação de utilizadores.
+- Ligação com `users`.
+
+### `viewAfterLogin(mainContent, username)`
+- Mostra um ecrã de sucesso após o login:
+  - Mensagem de boas-vindas com o nome do utilizador
+  - Ícone de sucesso
+  - Botão de login
+
+**Conexões importantes:**
+- Depende da informação guardada na sessão.
+- Confirma o login antes de prosseguir para outras página.
+  
 ---
 
 # Como estão interligadas
@@ -473,7 +537,3 @@ Clicando num clube, campo, etc, o sistema:
    
 
 - Improvements to be made in the next phase:
-  - Mais testes.
-    
-
-
