@@ -13,7 +13,6 @@ class UserTests {
     @OptIn(ExperimentalUuidApi::class)
     val usersForTest = mutableListOf(User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString(), "1234"))
 
-    @OptIn(ExperimentalUuidApi::class)
     @Test
     fun `User is created successfully`() {
         // Arrange
@@ -32,10 +31,10 @@ class UserTests {
 
     @OptIn(ExperimentalUuidApi::class)
     @Test
-    fun `Username can only be written with letters`() {
+    fun `Username can only be written with letters and numbers`() {
         // Arrange
         val uid = 1
-        val invalidName = "pedro123" // Invalid name with numbers
+        val invalidName = "pedro123!" // Invalid name with numbers
         val email = Email("pedrols@gmail.com")
         val token = Uuid.random().toString()
 
@@ -45,7 +44,7 @@ class UserTests {
                 User(uid, invalidName, email, token, "1234")
             }
 
-        assertEquals("User name can only contain letters and spaces", exception.message)
+        assertEquals("User name can contain letters, numbers and spaces", exception.message)
     }
 
     @OptIn(ExperimentalUuidApi::class)

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="pt.isel.ls.EmailTests" tests="3" skipped="0" failures="0" errors="0" timestamp="2025-06-15T18:36:00" hostname="WLV" time="0.003">
+<testsuite name="pt.isel.ls.EmailTests" tests="3" skipped="0" failures="0" errors="0" timestamp="2025-06-15T20:20:13" hostname="WLV" time="0.001">
   <properties/>
   <testcase name="Email must follow a format" classname="pt.isel.ls.EmailTests" time="0.001"/>
-  <testcase name="Email is created successfully" classname="pt.isel.ls.EmailTests" time="0.001"/>
-  <testcase name="Email must not be empty" classname="pt.isel.ls.EmailTests" time="0.001"/>
+  <testcase name="Email is created successfully" classname="pt.isel.ls.EmailTests" time="0.0"/>
+  <testcase name="Email must not be empty" classname="pt.isel.ls.EmailTests" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
