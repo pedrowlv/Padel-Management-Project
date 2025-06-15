@@ -12,7 +12,7 @@ import kotlin.uuid.Uuid
 class UsersMem : UsersData {
     val users =
         mutableListOf(
-            User(1, "Alice", Email("aliceForTest@gmail.com"), "8a96586e-c389-4712-a854-8263fdd920f5", "1234"),
+            User(1, "Alice", Email("aliceForTest@gmail.com"), "8a96586e-c389-4712-a854-8263fdd920f5", BCrypt.hashpw("1234", BCrypt.gensalt())),
         )
 
     override fun getUsers(uid: Int): User {

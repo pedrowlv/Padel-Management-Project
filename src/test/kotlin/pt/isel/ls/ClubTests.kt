@@ -17,7 +17,7 @@ class ClubTests {
         // Arrange
         val cid = 10
         val clubName = "Clube de Tenis de Liboa"
-        val owner = User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString())
+        val owner = User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString(), "1234")
 
         // Act
         val club = Club(cid, clubName, owner)
@@ -33,7 +33,7 @@ class ClubTests {
     @Test
     fun `Club name cannot be empty`() {
         // Arrange
-        val owner = User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString())
+        val owner = User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString(), "1234")
 
         // Act & Assert
         val exception =
@@ -43,15 +43,16 @@ class ClubTests {
 
         assertEquals("Club name must not be blank", exception.message)
     }
-}
-/*    @Test
+
+   @OptIn(ExperimentalUuidApi::class)
+   @Test
     fun `Club must have an owner`() {
         // Act & Assert
         val exception = assertFailsWith<IllegalArgumentException> {
-            Club(12, "No Owner Club", null)
+            Club(12, "No Owner Club", User(1, "", Email("pedrols@gmail.com"), Uuid.random().toString(), "1234"))
         }
 
         assertEquals("Club owner cannot be null", exception.message)
     }
 }
-*/
+

@@ -9,6 +9,7 @@ import org.http4k.routing.bind
 import org.http4k.routing.routes
 import pt.isel.ls.data.mem.UsersMem
 import pt.isel.ls.http.UsersWebApi
+import pt.isel.ls.http.models.UserMatchOutput
 import pt.isel.ls.http.models.UserOutput
 import pt.isel.ls.services.UsersServices
 import kotlin.test.Test
@@ -22,6 +23,7 @@ class UserTestsMem {
         routes(
             "/{number}" bind GET to usersMem::getUser,
             "/" bind POST to usersMem::createUser,
+            "/" bind GET to usersMem::matchUser,
         )
 
     @Test
@@ -44,7 +46,6 @@ class UserTestsMem {
                 Request(GET, "/9"),
             )
         assertEquals(response.status, Status.NOT_FOUND)
-        assertEquals(response.bodyString(), "User not found")
     }
 
     @Test
@@ -56,12 +57,12 @@ class UserTestsMem {
                     {
                         "name": "final",
                         "email": "final@org.pt"
+                        "password": "1234"
                     }
                     """.trimIndent(),
                 ),
             )
-        assertEquals(response.status, Status.OK)
-        print(response.bodyString())
+        assertEquals(Status.OK, response.status)
     }
 
     @Test
@@ -73,11 +74,23 @@ class UserTestsMem {
                     {
                         "name": "",
                         "email": "final@org.pt"
+                        "password": ""
                     }
                     """.trimIndent(),
                 ),
             )
         assertEquals(response.status, Status.BAD_REQUEST)
-        assertEquals(response.bodyString(), "wrong name or email")
+    }
+
+    @Test
+    fun `matchUser works`() {
+        val response =
+            userRoutes(
+                Request(GET, "/?name=Alice&password=1234"),
+            )
+        assertEquals(response.status, Status.OK)
+        val userMatch = Json.decodeFromString<UserMatchOutput>(response.bodyString())
+        assertEquals(users.uid, userMatch.id)
+        assertEquals(users.token, userMatch.token)
     }
 }

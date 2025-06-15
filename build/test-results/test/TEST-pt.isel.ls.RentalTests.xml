@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="pt.isel.ls.RentalTests" tests="3" skipped="0" failures="0" errors="0" timestamp="2025-05-07T11:22:02" hostname="WLV" time="0.014">
-  <properties/>
-  <testcase name="Rental must have a valid duration" classname="pt.isel.ls.RentalTests" time="0.002"/>
-  <testcase name="Rental is created successfully" classname="pt.isel.ls.RentalTests" time="0.008"/>
-  <testcase name="Rental must have a valid date" classname="pt.isel.ls.RentalTests" time="0.003"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

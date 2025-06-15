@@ -11,13 +11,13 @@ import kotlin.uuid.Uuid
 
 class UserTests {
     @OptIn(ExperimentalUuidApi::class)
-    val usersForTest = mutableListOf(User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString()))
+    val usersForTest = mutableListOf(User(1, "Pedro", Email("pedrols@gmail.com"), Uuid.random().toString(), "1234"))
 
     @OptIn(ExperimentalUuidApi::class)
     @Test
     fun `User is created successfully`() {
         // Arrange
-        val test = usersForTest[0].let { User(it.uid, it.name, it.email, it.token) }
+        val test = usersForTest[0].let { User(it.uid, it.name, it.email, it.token, it.password) }
 
         // Act
         val user = usersForTest[0]
@@ -42,7 +42,7 @@ class UserTests {
         // Act & Assert
         val exception =
             assertFailsWith<IllegalArgumentException> {
-                User(uid, invalidName, email, token)
+                User(uid, invalidName, email, token, "1234")
             }
 
         assertEquals("User name can only contain letters and spaces", exception.message)
@@ -60,7 +60,7 @@ class UserTests {
         // Act & Assert
         val exception =
             assertFailsWith<IllegalArgumentException> {
-                User(uid, invalidName, email, token)
+                User(uid, invalidName, email, token, "1234")
             }
 
         assertEquals("User name must not be empty and have at least 2 characters", exception.message)
@@ -77,7 +77,7 @@ class UserTests {
         // Act & Assert
         val exception =
             assertFailsWith<IllegalArgumentException> {
-                User(uid, name, email, emptyToken)
+                User(uid, name, email, emptyToken, "1234")
             }
 
         assertEquals("Token must not be empty", exception.message)

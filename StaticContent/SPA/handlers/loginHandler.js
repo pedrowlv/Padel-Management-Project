@@ -1,7 +1,7 @@
 import {loginViews} from "../views/loginViews.js";
 import {errorViews} from "../views/errorViews.js";
 import {usersData} from "../data/usersData.js";
-import {globalToken, setGlobalToken} from "../utils/config.js";
+import {setGlobalToken} from "../utils/config.js";
 
 async function getLogin(mainContent){
     try{

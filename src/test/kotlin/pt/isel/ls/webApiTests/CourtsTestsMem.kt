@@ -36,8 +36,8 @@ class CourtsTestsMem {
         val std = Json.decodeFromString<CourtOutput>(response.bodyString())
         assertEquals(court.crid, std.crid)
         assertEquals(court.name, std.name)
-        assertEquals(court.club.cid, std.club.cid)
-        assertEquals(court.club.owner.uid, std.club.owner.uid)
+        assertEquals(court.club.cid, std.cid)
+        assertEquals(court.club.owner.uid, std.ownerUid)
     }
 
     @Test
@@ -61,8 +61,8 @@ class CourtsTestsMem {
         assertEquals(2, std.list.size)
         assertEquals(court.crid, std.list[0].crid)
         assertEquals(court.name, std.list[0].name)
-        assertEquals(court.club.cid, std.list[0].club.cid)
-        assertEquals(court.club.owner.uid, std.list[0].club.owner.uid)
+        assertEquals(court.club.cid, std.list[0].cid)
+        assertEquals(court.club.owner.uid, std.list[0].ownerUid)
     }
 
     @Test

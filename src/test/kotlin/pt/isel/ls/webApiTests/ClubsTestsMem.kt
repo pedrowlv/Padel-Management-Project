@@ -19,17 +19,19 @@ class ClubsTestsMem {
     private val clubsMem = ClubsWebApi(ClubsServices(ClubsMem()))
     private val clubs = ClubsMem().clubs[0]
 
-    val userRoutes =
+    val clubRoutes =
         routes(
+            "/search" bind GET to clubsMem::searchClubsByName,
             "/" bind GET to clubsMem::getClubs,
             "/" bind POST to clubsMem::createClubs,
-            "/{cid}" bind GET to clubsMem::getClubById,
+            "/{cid}" bind GET to clubsMem::getClubById
+
         )
 
     @Test
     fun `get a club by id`() {
         val response =
-            userRoutes(
+            clubRoutes(
                 Request(GET, "/1"),
             )
         assertEquals(response.status, Status.OK)
@@ -43,7 +45,7 @@ class ClubsTestsMem {
     @Test
     fun `cannot get club`() {
         val response =
-            userRoutes(
+            clubRoutes(
                 Request(GET, "/9"),
             )
         assertEquals(Status.NOT_FOUND, response.status)
@@ -53,7 +55,7 @@ class ClubsTestsMem {
     @Test
     fun `get all clubs`() {
         val response =
-            userRoutes(
+            clubRoutes(
                 Request(GET, "/").query("skip", "0"),
             )
         assertEquals(Status.OK, response.status)
@@ -68,7 +70,7 @@ class ClubsTestsMem {
     @Test
     fun `Club created`() {
         val response =
-            userRoutes(
+            clubRoutes(
                 Request(POST, "/").body(
                     """
                     {
@@ -84,7 +86,7 @@ class ClubsTestsMem {
     @Test
     fun `cannot create club`() {
         val response =
-            userRoutes(
+            clubRoutes(
                 Request(POST, "/").body(
                     """
                     {
@@ -95,5 +97,20 @@ class ClubsTestsMem {
             )
         assertEquals(Status.BAD_REQUEST, response.status)
         assertEquals(response.bodyString(), "invalid input")
+    }
+
+    @Test
+    fun `search clubs by name`() {
+        val response =
+            clubRoutes(
+                Request(GET, "/search").query("name", "padle"),
+            )
+        assertEquals(Status.OK, response.status)
+        val std = Json.decodeFromString<PaginatedResult<ClubOutput>>(response.bodyString())
+        assertEquals(1, std.list.size)
+        assertEquals(clubs.cid, std.list[0].cid)
+        assertEquals(clubs.name, std.list[0].name)
+        assertEquals(clubs.owner.uid, std.list[0].owner.uid)
+        assertEquals(clubs.owner.name, std.list[0].owner.name)
     }
 }

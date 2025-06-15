@@ -1,2 +1,13 @@
 Manifest-Version: 1.0
+Main-Class: pt.isel.ls.http.ServerKt
+Class-Path: http4k-server-jetty-6.1.0.1.jar http4k-realtime-core-6.1.0.1
+ .jar http4k-core-6.1.0.1.jar kotlinx-datetime-jvm-0.6.2.jar kotlinx-ser
+ ialization-core-jvm-1.8.0.jar kotlinx-serialization-json-jvm-1.8.0.jar 
+ kotlin-stdlib-2.1.10.jar slf4j-simple-2.0.9.jar postgresql-42.7.7.jar j
+ bcrypt-0.4.jar annotations-13.0.jar jetty-websocket-jetty-server-12.0.1
+ 6.jar jetty-websocket-core-server-12.0.16.jar jetty-server-12.0.16.jar 
+ jetty-websocket-jetty-common-12.0.16.jar jetty-websocket-core-common-12
+ .0.16.jar jetty-http-12.0.16.jar jetty-io-12.0.16.jar jetty-util-12.0.1
+ 6.jar slf4j-api-2.0.16.jar checker-qual-3.49.3.jar jetty-websocket-jett
+ y-api-12.0.16.jar
 
