@@ -44,15 +44,15 @@ class ClubTests {
         assertEquals("Club name must not be blank", exception.message)
     }
 
-   @OptIn(ExperimentalUuidApi::class)
-   @Test
+    @OptIn(ExperimentalUuidApi::class)
+    @Test
     fun `Club must have an owner`() {
         // Act & Assert
-        val exception = assertFailsWith<IllegalArgumentException> {
-            Club(12, "No Owner Club", User(1, "", Email("pedrols@gmail.com"), Uuid.random().toString(), "1234"))
-        }
+        val exception =
+            assertFailsWith<IllegalArgumentException> {
+                Club(12, "No Owner Club", User(1, "", Email("pedrols@gmail.com"), Uuid.random().toString(), "1234"))
+            }
 
         assertEquals("Club owner cannot be null", exception.message)
     }
 }
-

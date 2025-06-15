@@ -24,7 +24,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 rs.getString("user_name"),
                 Email(rs.getString("email")),
                 rs.getString("token"),
-                rs.getString("password")
+                rs.getString("password"),
             )
         return user
     }
@@ -98,7 +98,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     userRs.getString("name"),
                     Email(userRs.getString("email")),
                     token,
-                    userRs.getString("password")
+                    userRs.getString("password"),
                 )
 
             // Corrigido: incluído o campo password na seleção
@@ -121,10 +121,9 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                     courtRs.getString("owner_name"),
                     Email(courtRs.getString("owner_email")),
                     courtRs.getString("token"),
-                    courtRs.getString("password") // Adicionado o campo password
+                    courtRs.getString("password"),
                 )
 
-            // O restante do método permanece o mesmo
             val club =
                 Club(
                     courtRs.getInt("cid"),
@@ -479,7 +478,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                         detailsRs.getString("user_name"),
                         Email(detailsRs.getString("email")),
                         detailsRs.getString("token"),
-                        detailsRs.getString("password")
+                        detailsRs.getString("password"),
                     )
                 val club =
                     Club(

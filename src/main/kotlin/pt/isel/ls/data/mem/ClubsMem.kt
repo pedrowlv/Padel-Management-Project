@@ -51,9 +51,10 @@ class ClubsMem : ClubsData {
         limit: Int,
         skip: Int,
     ): PaginatedResult<Club> {
-        val filteredClubs = clubs.filter {
-            it.name.lowercase().startsWith(name.lowercase())
-        }
+        val filteredClubs =
+            clubs.filter {
+                it.name.lowercase().startsWith(name.lowercase())
+            }
         return filteredClubs.paginateWithInfo(limit, skip)
     }
 }

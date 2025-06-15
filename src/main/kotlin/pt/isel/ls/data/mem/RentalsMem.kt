@@ -23,13 +23,14 @@ class RentalsMem : RentalsData {
         date: String,
         startTime: Int,
         endTime: Int,
-        excludeRid: Int? = null
+        excludeRid: Int? = null,
     ): Boolean {
-        val rentalsToCheck = if (excludeRid != null) {
-            rentals.filter { it.court.crid == crid && it.date.date == date && it.rid != excludeRid }
-        } else {
-            rentals.filter { it.court.crid == crid && it.date.date == date }
-        }
+        val rentalsToCheck =
+            if (excludeRid != null) {
+                rentals.filter { it.court.crid == crid && it.date.date == date && it.rid != excludeRid }
+            } else {
+                rentals.filter { it.court.crid == crid && it.date.date == date }
+            }
 
         for (rental in rentalsToCheck) {
             val rentalStart = rental.duration.startTime

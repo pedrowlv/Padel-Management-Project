@@ -24,8 +24,7 @@ class ClubsTestsMem {
             "/search" bind GET to clubsMem::searchClubsByName,
             "/" bind GET to clubsMem::getClubs,
             "/" bind POST to clubsMem::createClubs,
-            "/{cid}" bind GET to clubsMem::getClubById
-
+            "/{cid}" bind GET to clubsMem::getClubById,
         )
 
     @Test

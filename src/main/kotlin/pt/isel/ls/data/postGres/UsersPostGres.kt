@@ -17,7 +17,13 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
             stm.setInt(1, uid)
             val rs = stm.executeQuery()
             if (rs.next()) {
-                return User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"), rs.getString("password"))
+                return User(
+                    rs.getInt("uid"),
+                    rs.getString("name"),
+                    Email(rs.getString("email")),
+                    rs.getString("token"),
+                    rs.getString("password"),
+                )
             } else {
                 throw NotFound("Users not found")
             }
@@ -28,12 +34,11 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
     override fun createUser(
         name: String,
         email: Email,
-        password: String
+        password: String,
     ): User {
         val nextUid = Uuid.random().toString()
 
         dataSource.connection.use {
-
             val checkStm = it.prepareStatement("SELECT COUNT(*) FROM users WHERE email = ?")
             checkStm.setString(1, email.email)
             val checkRs = checkStm.executeQuery()
@@ -74,7 +79,7 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
 
     override fun matchUser(
         name: String,
-        password: String
+        password: String,
     ): User {
         dataSource.connection.use {
             val stm = it.prepareStatement("SELECT * FROM users WHERE name = ?")
@@ -82,7 +87,14 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
             val rs = stm.executeQuery()
 
             if (rs.next()) {
-                val user = User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"), rs.getString("password"))
+                val user =
+                    User(
+                        rs.getInt("uid"),
+                        rs.getString("name"),
+                        Email(rs.getString("email")),
+                        rs.getString("token"),
+                        rs.getString("password"),
+                    )
                 if (BCrypt.checkpw(password, user.password)) {
                     return user
                 } else {

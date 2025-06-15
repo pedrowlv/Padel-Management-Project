@@ -2,9 +2,9 @@ package pt.isel.ls.webApiTests
 
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method.DELETE
-import org.http4k.core.Method.PUT
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
+import org.http4k.core.Method.PUT
 import org.http4k.core.Request
 import org.http4k.core.Status
 import org.http4k.routing.bind
@@ -137,7 +137,8 @@ class RentalsMemTests {
     fun `Delete rental`() {
         val response =
             rentalRoutes(
-                Request(DELETE, "/1").header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5"))
+                Request(DELETE, "/1").header("Authorization", "8a96586e-c389-4712-a854-8263fdd920f5"),
+            )
         val check =
             rentalRoutes(
                 Request(GET, "/1"),
@@ -153,7 +154,7 @@ class RentalsMemTests {
                 Request(GET, "/1"),
             )
         val std = Json.decodeFromString<RentalOutput>(check.bodyString())
-        assertEquals(15,std.duration.first)
+        assertEquals(15, std.duration.first)
         val response =
             rentalRoutes(
                 Request(PUT, "/1").body(
@@ -171,5 +172,4 @@ class RentalsMemTests {
         assertEquals(Status.OK, response.status)
         assertEquals(5, new.duration.first)
     }
-
 }

@@ -17,10 +17,10 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
             val stmt =
                 it.prepareStatement(
                     "SELECT cr.crid, cr.name, c.cid, c.name AS club_name, u.uid, u.name AS user_name, u.email, u.token, u.password " +
-                            "FROM courts cr " +
-                            "JOIN clubs c ON cr.club = c.cid " +
-                            "JOIN users u ON c.owner = u.uid " +
-                            "WHERE cr.crid = ?",
+                        "FROM courts cr " +
+                        "JOIN clubs c ON cr.club = c.cid " +
+                        "JOIN users u ON c.owner = u.uid " +
+                        "WHERE cr.crid = ?",
                 )
             stmt.setInt(1, crid)
             val rs = stmt.executeQuery()
@@ -32,7 +32,7 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
                         rs.getString("user_name"),
                         Email(rs.getString("email")),
                         rs.getString("token"),
-                        rs.getString("password")
+                        rs.getString("password"),
                     )
                 val club = Club(rs.getInt("cid"), rs.getString("club_name"), owner)
                 Court(rs.getInt("crid"), rs.getString("name"), club)
@@ -69,7 +69,7 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
                         rs.getString("user_name"),
                         Email(rs.getString("email")),
                         rs.getString("token"),
-                        rs.getString("password")
+                        rs.getString("password"),
                     )
                 val club = Club(rs.getInt("cid"), rs.getString("club_name"), owner)
                 courts.add(Court(rs.getInt("crid"), rs.getString("name"), club))
@@ -96,7 +96,6 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
         token: String,
     ): Court {
         dataSource.connection.use {
-            // Corrigindo a consulta SQL para selecionar explicitamente todas as colunas necessárias
             val userStmt = it.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
             userStmt.setString(1, token)
             val userRs = userStmt.executeQuery()
@@ -108,7 +107,7 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
                     userRs.getString("name"),
                     Email(userRs.getString("email")),
                     userRs.getString("token"),
-                    userRs.getString("password")
+                    userRs.getString("password"),
                 )
 
             val clubStmt = it.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner = ?")
@@ -118,7 +117,6 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
             if (!clubRs.next()) throw NotFound("Club not found or does not belong to the user")
 
             val club = Club(clubRs.getInt("cid"), clubRs.getString("name"), userFound)
-
 
             val nameCheckStm = it.prepareStatement("SELECT crid FROM courts WHERE name = ? AND club = ?")
             nameCheckStm.setString(1, input.name)

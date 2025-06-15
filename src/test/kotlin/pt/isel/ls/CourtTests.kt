@@ -16,7 +16,6 @@ class CourtTests {
 
     @Test
     fun `Court is created successfully`() {
-
         val cid = 10
         val clubName = "Clube de Tenis de Lisboa"
         val owner = users[0]
@@ -24,9 +23,7 @@ class CourtTests {
         val crid = 100
         val courtName = "Court 1"
 
-
         val court = Court(crid, courtName, club)
-
 
         assertNotNull(court)
         assertEquals(crid, court.crid)
@@ -42,7 +39,6 @@ class CourtTests {
         val owner = users[0]
         val club = Club(cid, clubName, owner)
 
-
         val exception =
             assertFailsWith<IllegalArgumentException> {
                 Court(100, "", club)
@@ -54,7 +50,6 @@ class CourtTests {
     @OptIn(ExperimentalUuidApi::class)
     @Test
     fun `Court must have a valid club`() {
-
         assertFailsWith<IllegalArgumentException> {
             Court(10, "Court 1", Club(1, "", User(1, "pedro", Email("adada@gmail.com"), Uuid.random().toString(), "1234")))
         }

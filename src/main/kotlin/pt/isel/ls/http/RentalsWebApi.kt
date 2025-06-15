@@ -11,7 +11,10 @@ import pt.isel.ls.domain.Rental
 import pt.isel.ls.exceptions.InvalidDate
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.http.models.*
+import pt.isel.ls.http.models.PaginatedResult
+import pt.isel.ls.http.models.RentalInput
+import pt.isel.ls.http.models.RentalOutput
+import pt.isel.ls.http.models.RentalUpdateInput
 import pt.isel.ls.server.logRequest
 import pt.isel.ls.services.RentalsServices
 
@@ -147,5 +150,6 @@ class RentalsWebApi(private val services: RentalsServices) {
             input.user.uid,
             input.user.name,
             input.court.crid,
-            input.court.name)
+            input.court.name,
+        )
 }

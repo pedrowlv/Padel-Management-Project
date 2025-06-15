@@ -8,13 +8,15 @@ import org.http4k.routing.path
 import pt.isel.ls.domain.Court
 import pt.isel.ls.exceptions.InvalidInput
 import pt.isel.ls.exceptions.NotFound
-import pt.isel.ls.http.models.*
+import pt.isel.ls.http.models.CourtInput
+import pt.isel.ls.http.models.CourtOutput
+import pt.isel.ls.http.models.PaginatedResult
 import pt.isel.ls.server.logRequest
 import pt.isel.ls.services.CourtsServices
 
 class CourtsWebApi(private val services: CourtsServices) {
     private fun tryCatch(block: () -> Response): Response {
-        return try{
+        return try {
             block()
         } catch (ex: InvalidInput) {
             Response(Status.BAD_REQUEST)
@@ -75,7 +77,7 @@ class CourtsWebApi(private val services: CourtsServices) {
             this.club.cid,
             this.club.name,
             this.club.owner.uid,
-            this.club.owner.name
+            this.club.owner.name,
         )
     }
 }

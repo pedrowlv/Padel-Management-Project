@@ -9,11 +9,11 @@ interface UsersData {
     fun createUser(
         name: String,
         email: Email,
-        password: String
+        password: String,
     ): User
 
     fun matchUser(
         name: String,
-        password: String
+        password: String,
     ): User
 }

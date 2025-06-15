@@ -21,7 +21,10 @@ class UsersServices(private val mem: UsersData) {
         return mem.createUser(input.name, Email(input.email), input.password)
     }
 
-    fun sMatchUser(name: String, password: String): User {
+    fun sMatchUser(
+        name: String,
+        password: String,
+    ): User {
         if (name.isEmpty() || password.isEmpty()) {
             throw InvalidInput("Invalid input")
         }
