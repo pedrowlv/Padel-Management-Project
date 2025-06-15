@@ -1,0 +1,12 @@
+{
+  "devDependencies": {
+    "chai": "^5.2.0",
+    "jsdom": "^26.1.0",
+    "mocha": "^11.6.0",
+    "sinon": "^20.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "test": "mocha --require ./StaticContent/SPA/testsViews/setup.js StaticContent/SPA/testsViews/**/*.test.js"
+  }
+}
