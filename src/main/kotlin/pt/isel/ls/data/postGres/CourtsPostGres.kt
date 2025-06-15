@@ -95,53 +95,73 @@ class CourtsPostGres(private val dataSource: DataSource) : CourtsData {
         input: CourtInput,
         token: String,
     ): Court {
-        dataSource.connection.use {
-            val userStmt = it.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
-            userStmt.setString(1, token)
-            val userRs = userStmt.executeQuery()
-            if (!userRs.next()) throw NotFound("User not found")
+        dataSource.connection.use { conn ->
+            conn.autoCommit = false
 
-            val userFound =
-                User(
-                    userRs.getInt("uid"),
-                    userRs.getString("name"),
-                    Email(userRs.getString("email")),
-                    userRs.getString("token"),
-                    userRs.getString("password"),
-                )
+            try {
+                val userStmt = conn.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
+                userStmt.setString(1, token)
+                val userRs = userStmt.executeQuery()
 
-            val clubStmt = it.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner = ?")
-            clubStmt.setInt(1, input.cid)
-            clubStmt.setInt(2, userFound.uid)
-            val clubRs = clubStmt.executeQuery()
-            if (!clubRs.next()) throw NotFound("Club not found or does not belong to the user")
+                if (!userRs.next()) {
+                    conn.rollback()
+                    throw NotFound("User not found")
+                }
 
-            val club = Club(clubRs.getInt("cid"), clubRs.getString("name"), userFound)
+                val userFound =
+                    User(
+                        userRs.getInt("uid"),
+                        userRs.getString("name"),
+                        Email(userRs.getString("email")),
+                        userRs.getString("token"),
+                        userRs.getString("password"),
+                    )
 
-            val nameCheckStm = it.prepareStatement("SELECT crid FROM courts WHERE name = ? AND club = ?")
-            nameCheckStm.setString(1, input.name)
-            nameCheckStm.setInt(2, club.cid)
-            val nameCheckRs = nameCheckStm.executeQuery()
+                val clubStmt = conn.prepareStatement("SELECT cid, name FROM clubs WHERE cid = ? AND owner = ?")
+                clubStmt.setInt(1, input.cid)
+                clubStmt.setInt(2, userFound.uid)
+                val clubRs = clubStmt.executeQuery()
 
-            if (nameCheckRs.next()) {
-                throw InvalidInput("Court Name already exists")
-            }
+                if (!clubRs.next()) {
+                    conn.rollback()
+                    throw NotFound("Club not found or does not belong to the user")
+                }
 
-            val insertStmt =
-                it.prepareStatement(
-                    "INSERT INTO courts (name, club) VALUES (?, ?)",
-                    java.sql.Statement.RETURN_GENERATED_KEYS,
-                )
-            insertStmt.setString(1, input.name)
-            insertStmt.setInt(2, club.cid)
-            insertStmt.executeUpdate()
-            val rs = insertStmt.generatedKeys
+                val club = Club(clubRs.getInt("cid"), clubRs.getString("name"), userFound)
 
-            if (rs.next()) {
-                return Court(rs.getInt("crid"), input.name, club)
-            } else {
-                it.rollback()
-                throw InvalidInput("Court creation failed")
+                val nameCheckStm = conn.prepareStatement("SELECT crid FROM courts WHERE name = ? AND club = ?")
+                nameCheckStm.setString(1, input.name)
+                nameCheckStm.setInt(2, club.cid)
+                val nameCheckRs = nameCheckStm.executeQuery()
+
+                if (nameCheckRs.next()) {
+                    conn.rollback()
+                    throw InvalidInput("Court Name already exists")
+                }
+
+                val insertStmt =
+                    conn.prepareStatement(
+                        "INSERT INTO courts (name, club) VALUES (?, ?)",
+                        java.sql.Statement.RETURN_GENERATED_KEYS,
+                    )
+                insertStmt.setString(1, input.name)
+                insertStmt.setInt(2, club.cid)
+                insertStmt.executeUpdate()
+                val rs = insertStmt.generatedKeys
+
+                if (rs.next()) {
+                    val court = Court(rs.getInt("crid"), input.name, club)
+                    conn.commit()
+                    return court
+                } else {
+                    conn.rollback()
+                    throw InvalidInput("Court creation failed")
+                }
+            } catch (e: Exception) {
+                conn.rollback()
+                throw e
+            } finally {
+                conn.autoCommit = true
             }
         }
     }

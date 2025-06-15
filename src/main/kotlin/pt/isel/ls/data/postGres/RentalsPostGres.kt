@@ -84,99 +84,117 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         input: RentalInput,
         token: String,
     ): Rental {
-        dataSource.connection.use {
-            // Corrigido: incluído o campo token na seleção
-            val userStm = it.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
-            userStm.setString(1, token)
-            val userRs = userStm.executeQuery()
+        dataSource.connection.use { conn ->
+            conn.autoCommit = false
 
-            if (!userRs.next()) throw NotFound("User not found")
+            try {
+                val userStm = conn.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
+                userStm.setString(1, token)
+                val userRs = userStm.executeQuery()
 
-            val user =
-                User(
-                    userRs.getInt("uid"),
-                    userRs.getString("name"),
-                    Email(userRs.getString("email")),
-                    token,
-                    userRs.getString("password"),
-                )
+                if (!userRs.next()) {
+                    conn.rollback()
+                    throw NotFound("User not found")
+                }
 
-            // Corrigido: incluído o campo password na seleção
-            val courtStm =
-                it.prepareStatement(
-                    """SELECT cr.crid, cr.name, c.cid, c.name AS club_name,
+                val user =
+                    User(
+                        userRs.getInt("uid"),
+                        userRs.getString("name"),
+                        Email(userRs.getString("email")),
+                        token,
+                        userRs.getString("password"),
+                    )
+
+                val courtStm =
+                    conn.prepareStatement(
+                        """SELECT cr.crid, cr.name, c.cid, c.name AS club_name,
                u.uid AS owner_uid, u.name AS owner_name, u.email AS owner_email, u.token, u.password
                FROM courts cr
                JOIN clubs c ON cr.club = c.cid
                JOIN users u ON c.owner = u.uid
                WHERE cr.crid = ?""",
-                )
-            courtStm.setInt(1, input.crid)
-            val courtRs = courtStm.executeQuery()
-            if (!courtRs.next()) throw NotFound("Court not found")
+                    )
+                courtStm.setInt(1, input.crid)
+                val courtRs = courtStm.executeQuery()
+                if (!courtRs.next()) {
+                    conn.rollback()
+                    throw NotFound("Court not found")
+                }
 
-            val owner =
-                User(
-                    courtRs.getInt("owner_uid"),
-                    courtRs.getString("owner_name"),
-                    Email(courtRs.getString("owner_email")),
-                    courtRs.getString("token"),
-                    courtRs.getString("password"),
-                )
+                val owner =
+                    User(
+                        courtRs.getInt("owner_uid"),
+                        courtRs.getString("owner_name"),
+                        Email(courtRs.getString("owner_email")),
+                        courtRs.getString("token"),
+                        courtRs.getString("password"),
+                    )
 
-            val club =
-                Club(
-                    courtRs.getInt("cid"),
-                    courtRs.getString("club_name"),
-                    owner,
-                )
+                val club =
+                    Club(
+                        courtRs.getInt("cid"),
+                        courtRs.getString("club_name"),
+                        owner,
+                    )
 
-            val court =
-                Court(
-                    courtRs.getInt("crid"),
-                    courtRs.getString("name"),
-                    club,
-                )
+                val court =
+                    Court(
+                        courtRs.getInt("crid"),
+                        courtRs.getString("name"),
+                        club,
+                    )
 
-            // Check if the hours are available
-            val checkStm =
-                it.prepareStatement(
-                    """SELECT 1 FROM rentals
+                val checkStm =
+                    conn.prepareStatement(
+                        """SELECT 1 FROM rentals
                 WHERE court_id = ? AND date = ? AND
                 NOT (endtime <= ? OR starttime >= ?)""",
-                )
-            checkStm.setInt(1, input.crid)
-            checkStm.setString(2, input.date)
-            checkStm.setInt(3, input.startTime)
-            checkStm.setInt(4, input.endTime)
-            val checkRs = checkStm.executeQuery()
+                    )
+                checkStm.setInt(1, input.crid)
+                checkStm.setString(2, input.date)
+                checkStm.setInt(3, input.startTime)
+                checkStm.setInt(4, input.endTime)
+                val checkRs = checkStm.executeQuery()
 
-            if (checkRs.next()) throw InvalidDate("The selected hours are not available")
+                if (checkRs.next()) {
+                    conn.rollback()
+                    throw InvalidDate("The selected hours are not available")
+                }
 
-            val insertStm =
-                it.prepareStatement(
-                    "INSERT INTO rentals (date, starttime, endtime, user_id, court_id) VALUES (?, ?, ?, ?, ?)",
-                    java.sql.Statement.RETURN_GENERATED_KEYS,
-                )
-            insertStm.setString(1, input.date)
-            insertStm.setInt(2, input.startTime)
-            insertStm.setInt(3, input.endTime)
-            insertStm.setInt(4, user.uid)
-            insertStm.setInt(5, court.crid)
-            insertStm.executeUpdate()
-            val insertRs = insertStm.generatedKeys
+                val insertStm =
+                    conn.prepareStatement(
+                        "INSERT INTO rentals (date, starttime, endtime, user_id, court_id) VALUES (?, ?, ?, ?, ?)",
+                        java.sql.Statement.RETURN_GENERATED_KEYS,
+                    )
+                insertStm.setString(1, input.date)
+                insertStm.setInt(2, input.startTime)
+                insertStm.setInt(3, input.endTime)
+                insertStm.setInt(4, user.uid)
+                insertStm.setInt(5, court.crid)
+                insertStm.executeUpdate()
+                val insertRs = insertStm.generatedKeys
 
-            if (insertRs.next()) {
-                return Rental(
-                    insertRs.getInt("rid"),
-                    Date(insertRs.getString("date")),
-                    Duration(Pair(input.startTime, input.endTime)),
-                    user,
-                    court,
-                )
-            } else {
-                it.rollback()
-                throw InvalidInput("Rental creation failed")
+                if (insertRs.next()) {
+                    val rental =
+                        Rental(
+                            insertRs.getInt("rid"),
+                            Date(insertRs.getString("date")),
+                            Duration(Pair(input.startTime, input.endTime)),
+                            user,
+                            court,
+                        )
+                    conn.commit()
+                    return rental
+                } else {
+                    conn.rollback()
+                    throw InvalidInput("Rental creation failed")
+                }
+            } catch (e: Exception) {
+                conn.rollback()
+                throw e
+            } finally {
+                conn.autoCommit = true
             }
         }
     }
@@ -354,9 +372,9 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         token: String,
     ): Boolean {
         dataSource.connection.use { conn ->
-            try {
-                conn.autoCommit = false
+            conn.autoCommit = false
 
+            try {
                 val selectStm =
                     conn.prepareStatement(
                         """SELECT u.token
@@ -368,12 +386,14 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 val rs = selectStm.executeQuery()
 
                 if (!rs.next()) {
+                    conn.rollback()
                     throw NotFound("Rental not found")
                 }
 
                 val rentalToken = rs.getString("token")
 
                 if (rentalToken != token) {
+                    conn.rollback()
                     throw InvalidInput("User does not have permission to delete this rental")
                 }
 
@@ -382,6 +402,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 val affectedRows = deleteStm.executeUpdate()
 
                 if (affectedRows == 0) {
+                    conn.rollback()
                     throw InvalidInput("Failed to delete rental with ID $rid.")
                 }
 
@@ -390,6 +411,8 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
             } catch (ex: Exception) {
                 conn.rollback()
                 throw ex
+            } finally {
+                conn.autoCommit = true
             }
         }
     }
@@ -402,9 +425,9 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         token: String,
     ): Rental {
         dataSource.connection.use { conn ->
-            try {
-                conn.autoCommit = false
+            conn.autoCommit = false
 
+            try {
                 val selectStmt =
                     conn.prepareStatement(
                         """SELECT r.court_id, u.token
@@ -415,12 +438,16 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 selectStmt.setInt(1, rid)
                 val rs = selectStmt.executeQuery()
 
-                if (!rs.next()) throw NotFound("Rental with ID $rid not found")
+                if (!rs.next()) {
+                    conn.rollback()
+                    throw NotFound("Rental with ID $rid not found")
+                }
 
                 val courtId = rs.getInt("court_id")
                 val rentalToken = rs.getString("token")
 
                 if (rentalToken != token) {
+                    conn.rollback()
                     throw InvalidInput("User does not have permission to update this rental")
                 }
 
@@ -438,6 +465,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
 
                 val checkRs = checkStmt.executeQuery()
                 if (checkRs.next()) {
+                    conn.rollback()
                     throw InvalidDate("The new time slot [$newStart-$newEnd] on $newDate is not available for this court.")
                 }
 
@@ -451,6 +479,7 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 updateStmt.setInt(4, rid)
 
                 if (updateStmt.executeUpdate() == 0) {
+                    conn.rollback()
                     throw InvalidInput("Failed to update rental with ID $rid.")
                 }
 
@@ -470,7 +499,10 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 detailsStmt.setInt(1, rid)
                 val detailsRs = detailsStmt.executeQuery()
 
-                if (!detailsRs.next()) throw NotFound("Rental details not found after update")
+                if (!detailsRs.next()) {
+                    conn.rollback()
+                    throw NotFound("Rental details not found after update")
+                }
 
                 val user =
                     User(
@@ -506,6 +538,8 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
             } catch (ex: Exception) {
                 conn.rollback()
                 throw ex
+            } finally {
+                conn.autoCommit = true
             }
         }
     }

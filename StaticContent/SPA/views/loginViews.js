@@ -9,12 +9,23 @@ function viewLogin(mainContent) {
             required: true
         });
 
+        usernameInput.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.keyCode === 32) {
+            e.preventDefault();
+            }
+         });
+
         const passwordInput = input({
             type: 'password',
             className: 'form-control mb-3',
             placeholder: 'Password',
             required: true
         });
+    passwordInput.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.keyCode === 32) {
+            e.preventDefault();
+        }
+    });
 
         const loginBtn = button(
             { type: 'submit', className: 'btn login-button w-100' },
@@ -91,6 +102,12 @@ function viewSignUp(mainContent) {
         required: true
     });
 
+    nameInput.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.keyCode === 32) {
+            e.preventDefault();
+        }
+    });
+
     const emailInput = input({
         type: 'text',
         className: 'form-control mb-3',
@@ -98,11 +115,23 @@ function viewSignUp(mainContent) {
         required: true
     });
 
+    emailInput.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.keyCode === 32) {
+            e.preventDefault();
+        }
+    });
+
     const passwordInput = input({
         type: 'password',
         className: 'form-control mb-3',
         placeholder: 'Password',
         required: true
+    });
+
+    passwordInput.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.keyCode === 32) {
+            e.preventDefault();
+        }
     });
 
     const confirmPasswordInput = input({

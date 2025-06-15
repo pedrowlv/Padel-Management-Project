@@ -1,0 +1,48 @@
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m59[90m:28:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m60[90m:21:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m61[90m:25:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m62[90m:29:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m63[90m:33:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m64[90m:37:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m67[90m:22:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m76[90m:47:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m76[90m:89:[0m Missing newline after "(" [90m(standard:wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m78[90m:28:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m79[90m:24:[0m Missing newline before ")" [90m(standard:wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mClubsPostGres.kt[90m:[0m79[90m:25:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m111[90m:33:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m112[90m:21:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m113[90m:25:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m114[90m:29:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m115[90m:33:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m116[90m:37:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m119[90m:22:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m141[90m:54:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m142[90m:65:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m144[90m:7:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mCourtsPostGres.kt[90m:[0m146[90m:3:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mRentalsPostGres.kt[90m:[0m179[90m:34:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mRentalsPostGres.kt[90m:[0m180[90m:25:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mRentalsPostGres.kt[90m:[0m181[90m:29:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mRentalsPostGres.kt[90m:[0m182[90m:33:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mRentalsPostGres.kt[90m:[0m184[90m:7:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mRentalsPostGres.kt[90m:[0m185[90m:10:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mRentalsPostGres.kt[90m:[0m186[90m:23:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m63[90m:27:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m64[90m:21:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m65[90m:25:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m67[90m:11:[0m Unexpected indentation (16) (should be 20) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m77[90m:15:[0m A multiline expression should start on a new line [90m(standard:multiline-expression-wrapping)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m78[90m:15:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m79[90m:15:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m80[90m:11:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m81[90m:22:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m83[90m:2:[0m Unexpected indentation (24) (should be 28) [90m(standard:indent)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m83[90m:22:[0m Missing trailing comma before ")" [90m(standard:trailing-comma-on-call-site)[0m
+[90mC:\Users\pedro\Desktop\LS\src\main\kotlin\pt\isel\ls\data\postGres\[0mUsersPostGres.kt[90m:[0m84[90m:22:[0m Unexpected indentation (20) (should be 24) [90m(standard:indent)[0m
+
+Summary error count (descending) by rule:
+  standard:indent: 31
+  standard:multiline-expression-wrapping: 7
+  standard:trailing-comma-on-call-site: 2
+  standard:wrapping: 2

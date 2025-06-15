@@ -43,38 +43,60 @@ class ClubsPostGres(private val dataSource: DataSource) : ClubsData {
         name: String,
         token: String,
     ): Club {
-        dataSource.connection.use {
-            val userStm = it.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
-            userStm.setString(1, token)
-            val userRs = userStm.executeQuery()
+        dataSource.connection.use { conn ->
+            conn.autoCommit = false
 
-            if (!userRs.next()) throw IllegalArgumentException("User with token $token not found")
+            try {
+                val userStm = conn.prepareStatement("SELECT uid, name, email, token, password FROM users WHERE token = ?")
+                userStm.setString(1, token)
+                val userRs = userStm.executeQuery()
 
-            val user =
-                User(
-                    userRs.getInt("uid"),
-                    userRs.getString("name"),
-                    Email(userRs.getString("email")),
-                    userRs.getString("token"),
-                    userRs.getString("password"),
-                )
+                if (!userRs.next()) {
+                    conn.rollback()
+                    throw IllegalArgumentException("User with token $token not found")
+                }
 
-            val clubCheckStm = it.prepareStatement("SELECT cid FROM clubs WHERE name = ?")
-            clubCheckStm.setString(1, name)
-            val clubCheckRs = clubCheckStm.executeQuery()
-            if (clubCheckRs.next()) throw InvalidInput("Club name '$name' is already taken")
+                val user =
+                    User(
+                        userRs.getInt("uid"),
+                        userRs.getString("name"),
+                        Email(userRs.getString("email")),
+                        userRs.getString("token"),
+                        userRs.getString("password"),
+                    )
 
-            val stm = it.prepareStatement("INSERT INTO clubs (name, owner) VALUES (?, ?)", java.sql.Statement.RETURN_GENERATED_KEYS)
-            stm.setString(1, name)
-            stm.setInt(2, user.uid)
-            stm.executeUpdate()
-            val rs = stm.generatedKeys
+                val clubCheckStm = conn.prepareStatement("SELECT cid FROM clubs WHERE name = ?")
+                clubCheckStm.setString(1, name)
+                val clubCheckRs = clubCheckStm.executeQuery()
 
-            return if (rs.next()) {
-                Club(rs.getInt("cid"), rs.getString("name"), user)
-            } else {
-                it.rollback()
-                throw InvalidInput("Club creation failed")
+                if (clubCheckRs.next()) {
+                    conn.rollback()
+                    throw InvalidInput("Club name '$name' is already taken")
+                }
+
+                val stm =
+                    conn.prepareStatement(
+                        "INSERT INTO clubs (name, owner) VALUES (?, ?)",
+                        java.sql.Statement.RETURN_GENERATED_KEYS,
+                    )
+                stm.setString(1, name)
+                stm.setInt(2, user.uid)
+                stm.executeUpdate()
+                val rs = stm.generatedKeys
+
+                if (rs.next()) {
+                    val club = Club(rs.getInt("cid"), rs.getString("name"), user)
+                    conn.commit()
+                    return club
+                } else {
+                    conn.rollback()
+                    throw InvalidInput("Club creation failed")
+                }
+            } catch (e: Exception) {
+                conn.rollback()
+                throw e
+            } finally {
+                conn.autoCommit = true
             }
         }
     }

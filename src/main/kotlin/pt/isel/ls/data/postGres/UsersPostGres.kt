@@ -38,41 +38,61 @@ class UsersPostGres(private val dataSource: DataSource) : UsersData {
     ): User {
         val nextUid = Uuid.random().toString()
 
-        dataSource.connection.use {
-            val checkStm = it.prepareStatement("SELECT COUNT(*) FROM users WHERE email = ?")
-            checkStm.setString(1, email.email)
-            val checkRs = checkStm.executeQuery()
+        dataSource.connection.use { conn ->
+            conn.autoCommit = false
 
-            if (checkRs.next() && checkRs.getInt(1) > 0) {
-                throw InvalidInput("User with email already exists")
-            }
+            try {
+                val checkStm = conn.prepareStatement("SELECT COUNT(*) FROM users WHERE email = ?")
+                checkStm.setString(1, email.email)
+                val checkRs = checkStm.executeQuery()
 
-            val nameCheckStm = it.prepareStatement("SELECT uid FROM users WHERE name = ?")
-            nameCheckStm.setString(1, name)
-            val nameCheckRs = nameCheckStm.executeQuery()
+                if (checkRs.next() && checkRs.getInt(1) > 0) {
+                    conn.rollback()
+                    throw InvalidInput("User with email already exists")
+                }
 
-            if (nameCheckRs.next()) {
-                throw InvalidInput("Username already exists")
-            }
+                val nameCheckStm = conn.prepareStatement("SELECT uid FROM users WHERE name = ?")
+                nameCheckStm.setString(1, name)
+                val nameCheckRs = nameCheckStm.executeQuery()
 
-            val stm =
-                it.prepareStatement(
-                    "INSERT INTO users (name, email, token, password) VALUES (?, ?, ?, ?)",
-                    java.sql.Statement.RETURN_GENERATED_KEYS,
-                )
-            stm.setString(1, name)
-            stm.setString(2, email.email)
-            stm.setString(3, nextUid)
-            stm.setString(4, BCrypt.hashpw(password, BCrypt.gensalt()))
+                if (nameCheckRs.next()) {
+                    conn.rollback()
+                    throw InvalidInput("Username already exists")
+                }
 
-            stm.executeUpdate()
-            val rs = stm.generatedKeys
+                val stm =
+                    conn.prepareStatement(
+                        "INSERT INTO users (name, email, token, password) VALUES (?, ?, ?, ?)",
+                        java.sql.Statement.RETURN_GENERATED_KEYS,
+                    )
+                stm.setString(1, name)
+                stm.setString(2, email.email)
+                stm.setString(3, nextUid)
+                stm.setString(4, BCrypt.hashpw(password, BCrypt.gensalt()))
 
-            return if (rs.next()) {
-                User(rs.getInt("uid"), rs.getString("name"), Email(rs.getString("email")), rs.getString("token"), rs.getString("password"))
-            } else {
-                it.rollback()
-                throw InvalidInput("User creation failed")
+                stm.executeUpdate()
+                val rs = stm.generatedKeys
+
+                if (rs.next()) {
+                    val user =
+                        User(
+                            rs.getInt("uid"),
+                            rs.getString("name"),
+                            Email(rs.getString("email")),
+                            rs.getString("token"),
+                            rs.getString("password"),
+                        )
+                    conn.commit()
+                    return user
+                } else {
+                    conn.rollback()
+                    throw InvalidInput("User creation failed")
+                }
+            } catch (e: Exception) {
+                conn.rollback()
+                throw e
+            } finally {
+                conn.autoCommit = true
             }
         }
     }
