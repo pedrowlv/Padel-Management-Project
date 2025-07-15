@@ -128,8 +128,9 @@ class RentalsMemTests {
                 Request(GET, "/").query("cid", "1").query("crid", "1").query("date", "2025-11-11"),
             )
         assertEquals(Status.OK, response.status)
-        val std = Json.decodeFromString<List<Int>>(response.bodyString())
-        val expected = listOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 20, 21, 22, 23)
+        val std = Json.decodeFromString<List<Pair<Int, Int>>>(response.bodyString())
+
+        val expected = listOf(Pair(0, 15), Pair(20, 24))
         assertEquals(expected, std)
     }
 

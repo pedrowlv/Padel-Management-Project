@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="pt.isel.ls.ExampleTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-07-12T14:33:50" hostname="DESKTOP-MNODHVQ" time="0.0">
+<testsuite name="pt.isel.ls.ExampleTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-07-15T16:38:58" hostname="DESKTOP-MNODHVQ" time="0.0">
   <properties/>
   <testcase name="example" classname="pt.isel.ls.ExampleTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>

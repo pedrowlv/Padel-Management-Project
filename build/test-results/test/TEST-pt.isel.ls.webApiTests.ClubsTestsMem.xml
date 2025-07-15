@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="pt.isel.ls.webApiTests.ClubsTestsMem" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-07-12T14:33:50" hostname="DESKTOP-MNODHVQ" time="1.539">
+<testsuite name="pt.isel.ls.webApiTests.ClubsTestsMem" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-07-15T16:38:58" hostname="DESKTOP-MNODHVQ" time="0.781">
   <properties/>
-  <testcase name="get all clubs" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.892"/>
-  <testcase name="get a club by id" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.123"/>
-  <testcase name="cannot create club" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.155"/>
-  <testcase name="search clubs by name" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.127"/>
-  <testcase name="cannot get club" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.119"/>
-  <testcase name="Club created" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.122"/>
-  <system-out><![CDATA[[Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=d9bb00de-d335-481b-ba49-0b8e9a21ae6c, password=1234)), Club(cid=2, name=batetres, owner=User(uid=2, name=somosDois, email=Email(email=firsttest@gmail.com), token=507c2880-25d8-4d50-8f02-db3dbeed4f8e, password=12444))]
-[Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=981c0334-23d8-4e7f-90db-8f6d05353a5e, password=1234))]
+  <testcase name="get all clubs" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.192"/>
+  <testcase name="get a club by id" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.116"/>
+  <testcase name="cannot create club" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.119"/>
+  <testcase name="search clubs by name" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.119"/>
+  <testcase name="cannot get club" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.117"/>
+  <testcase name="Club created" classname="pt.isel.ls.webApiTests.ClubsTestsMem" time="0.118"/>
+  <system-out><![CDATA[[Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=f819b03a-d9fd-41e7-bad4-4ab72fefea34, password=1234)), Club(cid=2, name=batetres, owner=User(uid=2, name=somosDois, email=Email(email=firsttest@gmail.com), token=ed65166a-74f0-4c2f-b85e-1f5ed1722272, password=12444))]
+[Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=087965b0-0565-4a56-b068-d5919e20551d, password=1234))]
 {"cid":5,"name":"testeeeeee","owner":{"uid":1,"name":"Alice"}}]]></system-out>
   <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=GET, uri=/?skip=0, content-type=null accept=null
 [Test worker] INFO PadleServer - incoming request: method=GET, uri=/1, content-type=null accept=null

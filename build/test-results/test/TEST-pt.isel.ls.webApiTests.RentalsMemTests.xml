@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="pt.isel.ls.webApiTests.RentalsMemTests" tests="9" skipped="0" failures="0" errors="0" timestamp="2025-07-12T14:33:53" hostname="DESKTOP-MNODHVQ" time="4.47">
+<testsuite name="pt.isel.ls.webApiTests.RentalsMemTests" tests="9" skipped="0" failures="0" errors="0" timestamp="2025-07-15T16:39:00" hostname="DESKTOP-MNODHVQ" time="4.027">
   <properties/>
-  <testcase name="Rental created" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.736"/>
-  <testcase name="get available hours" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.468"/>
-  <testcase name="Update rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.468"/>
-  <testcase name="cannot create rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.468"/>
-  <testcase name="get a rental by id" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.466"/>
-  <testcase name="get Rentals by user" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.465"/>
-  <testcase name="cannot get rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.469"/>
-  <testcase name="Delete rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.464"/>
-  <testcase name="get Rentals by cid and crid" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.466"/>
-  <system-out><![CDATA[[Rental(rid=1, date=Date(date=2025-11-11), duration=pt.isel.ls.domain.Duration@38089a5a, user=User(uid=1, name=Alice, email=Email(email=aliceForTest@gmail.com), token=8a96586e-c389-4712-a854-8263fdd920f5, password=$2a$10$4YdGRLn9t19C3q/sfRN77uOzGCjRz02FDM5ofnxQLWxcaSgwYrfvq), court=Court(crid=1, name=FrFrOng, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=09733d25-6e45-4f6e-9686-96c554c99c47, password=1234))))]
-[Rental(rid=1, date=Date(date=2025-11-11), duration=pt.isel.ls.domain.Duration@3fed2870, user=User(uid=1, name=Alice, email=Email(email=aliceForTest@gmail.com), token=8a96586e-c389-4712-a854-8263fdd920f5, password=$2a$10$G1ftady6klXwTdL8pEEfy.6ZOhxCO9RJWYVWmR6DvyJ.jG/dPGjzy), court=Court(crid=1, name=FrFrOng, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=32b515d0-2784-47da-b58f-07413cf24d35, password=1234))))]
+  <testcase name="Rental created" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.478"/>
+  <testcase name="get available hours" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.442"/>
+  <testcase name="Update rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.441"/>
+  <testcase name="cannot create rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.439"/>
+  <testcase name="get a rental by id" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.441"/>
+  <testcase name="get Rentals by user" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.449"/>
+  <testcase name="cannot get rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.454"/>
+  <testcase name="Delete rental" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.442"/>
+  <testcase name="get Rentals by cid and crid" classname="pt.isel.ls.webApiTests.RentalsMemTests" time="0.441"/>
+  <system-out><![CDATA[[Rental(rid=1, date=Date(date=2025-11-11), duration=pt.isel.ls.domain.Duration@38089a5a, user=User(uid=1, name=Alice, email=Email(email=aliceForTest@gmail.com), token=8a96586e-c389-4712-a854-8263fdd920f5, password=$2a$10$C7nN.5I20jSJyu0KqUniKO9wDtTbHPfNWdyQNcrtsW5NcvCMoydXW), court=Court(crid=1, name=FrFrOng, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=1c5f3f7b-c873-466c-b5cb-77315538d44c, password=1234))))]
+[Rental(rid=1, date=Date(date=2025-11-11), duration=pt.isel.ls.domain.Duration@3fed2870, user=User(uid=1, name=Alice, email=Email(email=aliceForTest@gmail.com), token=8a96586e-c389-4712-a854-8263fdd920f5, password=$2a$10$fm9h/254v1WJfumisbC/OeYhRgXBMn.vOyddnJ9fgDq2qCYYyPHnG), court=Court(crid=1, name=FrFrOng, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=b15e8658-d610-4578-a38e-87438014639c, password=1234))))]
 ]]></system-out>
   <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
 [Test worker] INFO PadleServer - incoming request: method=GET, uri=/?cid=1&crid=1&date=2025-11-11, content-type=null accept=null

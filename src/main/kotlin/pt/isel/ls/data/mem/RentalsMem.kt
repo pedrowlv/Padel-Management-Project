@@ -102,25 +102,20 @@ class RentalsMem : RentalsData {
 
         val rentalsOnDate = rentals.filter { it.court.crid == crid && it.date.date == date }
         val bookedHours = rentalsOnDate.flatMap { it.duration.startTime until it.duration.endTime }.toSet()
-        val availableHours = (0 until 24).filter { it !in bookedHours }
+        val availableHours = (0..23).filterNot { it in bookedHours }
 
-        if (availableHours.isEmpty()) return emptyList()
-
-        val ranges = mutableListOf<Pair<Int, Int>>()
-        var start = availableHours.first()
-        var end = start
-
-        for (i in 1 until availableHours.size) {
-            if (availableHours[i] == end + 1) {
-                end = availableHours[i]
-            } else {
-                ranges.add(Pair(start, end + 1))
-                start = availableHours[i]
-                end = availableHours[i]
+        return if (availableHours.isEmpty()) {
+            emptyList()
+        } else {
+            availableHours.fold(mutableListOf<Pair<Int, Int>>()) { ranges, hour ->
+                if (ranges.isEmpty() || hour != ranges.last().second) {
+                    ranges.add(Pair(hour, hour + 1))
+                } else {
+                    ranges[ranges.lastIndex] = ranges.last().copy(second = hour + 1)
+                }
+                ranges
             }
         }
-        ranges.add(Pair(start, end + 1))
-        return ranges
     }
 
     override fun deleteRental(

@@ -340,13 +340,14 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         date: String,
     ): List<Pair<Int, Int>> {
         dataSource.connection.use {
-            val query = """
-            SELECT r.starttime, r.endtime
-            FROM rentals r
-            JOIN courts cr ON r.court_id = cr.crid
-            JOIN clubs c ON cr.club = c.cid
-            WHERE c.cid = ? AND cr.crid = ? AND r.date = ?
-        """.trimIndent()
+            val query =
+                """
+                SELECT r.starttime, r.endtime
+                FROM rentals r
+                JOIN courts cr ON r.court_id = cr.crid
+                JOIN clubs c ON cr.club = c.cid
+                WHERE c.cid = ? AND cr.crid = ? AND r.date = ?
+                """.trimIndent()
 
             val stm = it.prepareStatement(query)
             stm.setInt(1, cid)
@@ -362,24 +363,20 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 }
             }
 
-            val availableHours = (0 until 24).filter { it !in bookedHours }
-            if (availableHours.isEmpty()) return emptyList()
+            val availableHours = (0..23).filterNot { it in bookedHours }
 
-            val ranges = mutableListOf<Pair<Int, Int>>()
-            var start = availableHours.first()
-            var end = start
-
-            for (i in 1 until availableHours.size) {
-                if (availableHours[i] == end + 1) {
-                    end = availableHours[i]
-                } else {
-                    ranges.add(Pair(start, end + 1))
-                    start = availableHours[i]
-                    end = availableHours[i]
+            return if (availableHours.isEmpty()) {
+                emptyList()
+            } else {
+                availableHours.fold(mutableListOf<Pair<Int, Int>>()) { ranges, hour ->
+                    if (ranges.isEmpty() || hour != ranges.last().second) {
+                        ranges.add(Pair(hour, hour + 1))
+                    } else {
+                        ranges[ranges.lastIndex] = ranges.last().copy(second = hour + 1)
+                    }
+                    ranges
                 }
             }
-            ranges.add(Pair(start, end + 1))
-            return ranges
         }
     }
 

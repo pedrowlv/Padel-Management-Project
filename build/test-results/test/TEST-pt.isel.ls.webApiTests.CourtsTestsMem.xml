@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="pt.isel.ls.webApiTests.CourtsTestsMem" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-07-12T14:33:52" hostname="DESKTOP-MNODHVQ" time="1.229">
+<testsuite name="pt.isel.ls.webApiTests.CourtsTestsMem" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-07-15T16:38:59" hostname="DESKTOP-MNODHVQ" time="1.11">
   <properties/>
-  <testcase name="cannot create court" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.254"/>
-  <testcase name="get courts by club id" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.25"/>
-  <testcase name="cannot get court" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.244"/>
-  <testcase name="Court created" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.245"/>
-  <testcase name="get a court by id" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.235"/>
-  <system-out><![CDATA[[Court(crid=1, name=FrFrOng, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=7f4d4a71-00e5-4d96-ad6f-e330e1efd4ee, password=1234))), Court(crid=2, name=Badminton, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=7f4d4a71-00e5-4d96-ad6f-e330e1efd4ee, password=1234)))]
+  <testcase name="cannot create court" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.223"/>
+  <testcase name="get courts by club id" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.222"/>
+  <testcase name="cannot get court" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.222"/>
+  <testcase name="Court created" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.221"/>
+  <testcase name="get a court by id" classname="pt.isel.ls.webApiTests.CourtsTestsMem" time="0.222"/>
+  <system-out><![CDATA[[Court(crid=1, name=FrFrOng, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=fcfc3817-39ff-49ce-baf6-b87dc3f8c09e, password=1234))), Court(crid=2, name=Badminton, club=Club(cid=1, name=PadleUnited, owner=User(uid=1, name=Alice, email=Email(email=alicetest@gmail.com), token=fcfc3817-39ff-49ce-baf6-b87dc3f8c09e, password=1234)))]
 {"crid":3,"name":"testeeeeee","cid":1,"clubName":"PadleUnited","ownerUid":1,"ownerName":"Alice"}]]></system-out>
   <system-err><![CDATA[[Test worker] INFO PadleServer - incoming request: method=POST, uri=/, content-type=null accept=null
 [Test worker] INFO PadleServer - incoming request: method=GET, uri=/?cid=1&limit=2&skip=0, content-type=null accept=null

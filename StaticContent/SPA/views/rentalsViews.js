@@ -256,7 +256,7 @@ function viewAvailableHours(availableRanges, mainContent, crid, cid, date) {
                     div(
                         {},
                         h4({className: 'mb-1'}, rangeText),
-                        div({className: 'text-muted small'}, `${hoursCount} ${hoursCount > 1 ? 'Consecutive' : 'hora'} hour${hoursCount > 1 ? 's' : ''}`)
+                        div({className: 'text-muted small'}, `${hoursCount} ${hoursCount > 1 ? 'Consecutive' :''} hour${hoursCount > 1 ? 's' : ''}`)
                     )
                 )
             )
