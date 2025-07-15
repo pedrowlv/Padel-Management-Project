@@ -39,6 +39,7 @@ function checkLogin() {
     if (token) {
         button.addEventListener('click', () => {
             sessionStorage.removeItem('token');
+            sessionStorage.removeItem('uid');
             setGlobalToken(null);
             window.location.hash = '#home';
         });

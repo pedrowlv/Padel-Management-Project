@@ -1,5 +1,6 @@
 import {h1, ul, li, div, a, button, h4, form, label, input, img} from "../html/DLS.js";
 import {helpers} from "../html/HelperFunctions.js";
+import {globalToken} from "../utils/config.js";
 
 
 function viewCourtRentals(rentals, mainContent, crid, cid, limit, skip) {
@@ -148,6 +149,8 @@ function viewRentalDetails(rental, mainContent) {
     const backToUser = a({className: 'btn btn-secondary mt-3'}, "Back to User");
     backToUser.href = `#users/${rental.uid}`;
 
+    const logged = parseInt(sessionStorage.getItem('uid')) === parseInt(rental.uid);
+
     const rentalContainer = div(
         {className: 'container mt-4'},
         h1({className: 'mb-3 text-primary'}, "Rental Details"),
@@ -155,7 +158,9 @@ function viewRentalDetails(rental, mainContent) {
             {className: 'card shadow'},
             div({className: 'card-header bg-primary text-white d-flex justify-content-between align-items-center'},
                 h1({className: 'h3 mb-0'}, `Rental #${rental.rid}`),
-                div({className: 'd-flex'}, editIcon, deleteIcon)
+                logged
+                    ? div({className: 'd-flex'}, editIcon, deleteIcon)
+                    : null
             ),
             div(
                 {className: 'card-body'},
@@ -232,37 +237,15 @@ function viewUserRentals(rentals, mainContent, uid, limit, skip) {
     }
 }
 
-function viewAvailableHours(availableHours, mainContent, crid, cid, date) {
+function viewAvailableHours(availableRanges, mainContent, crid, cid, date) {
     const backToCourt = a({className: 'btn btn-secondary mt-3'}, "Back to Court");
     backToCourt.href = `#courts/${crid}`;
 
-    availableHours.sort((a, b) => a - b);
-
-    const findContinuousRanges = (hours) => {
-        const ranges = [];
-        if (hours.length === 0) return ranges;
-
-        let start = hours[0];
-        let end = hours[0];
-
-        for (let i = 1; i < hours.length; i++) {
-            if (hours[i] === end + 1) {
-                end = hours[i];
-            } else {
-                ranges.push({ start, end: end + 1 });
-                start = hours[i];
-                end = hours[i];
-            }
-        }
-        ranges.push({ start, end: end + 1 });
-        return ranges;
-    };
-
-    const ranges = findContinuousRanges(availableHours);
-
-    const rangeItems = ranges.map(range => {
-        const rangeText = `${range.start}:00 - ${range.end}:00`;
-        const hoursCount = range.end - range.start;
+    const rangeItems = availableRanges.map(range => {
+        const start = range.first;
+        const end = range.second;
+        const rangeText = `${start}:00 - ${end}:00`;
+        const hoursCount = end - start;
 
         return div(
             {className: 'card mb-2 shadow-sm'},

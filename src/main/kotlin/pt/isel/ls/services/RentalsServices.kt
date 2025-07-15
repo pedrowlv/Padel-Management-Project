@@ -64,7 +64,7 @@ class RentalsServices(private val mem: RentalsData) {
         cid: Int?,
         crid: Int?,
         date: String,
-    ): List<Int> {
+    ): List<Pair<Int, Int>> {
         if (cid == null || crid == null || cid <= 0 || crid <= 0 || date.isEmpty()) throw InvalidInput("Invalid input, please try again")
         return mem.getAvailableHours(cid, crid, date)
     }

@@ -30,7 +30,7 @@ interface RentalsData {
         cid: Int,
         crid: Int,
         date: String,
-    ): List<Int>
+    ): List<Pair<Int, Int>>
 
     fun deleteRental(
         rid: Int,

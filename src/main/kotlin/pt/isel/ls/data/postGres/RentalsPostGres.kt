@@ -338,16 +338,15 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
         cid: Int,
         crid: Int,
         date: String,
-    ): List<Int> {
+    ): List<Pair<Int, Int>> {
         dataSource.connection.use {
-            val query =
-                """
-                SELECT r.starttime, r.endtime
-                FROM rentals r
-                JOIN courts cr ON r.court_id = cr.crid
-                JOIN clubs c ON cr.club = c.cid
-                WHERE c.cid = ? AND cr.crid = ? AND r.date = ?
-                """.trimIndent()
+            val query = """
+            SELECT r.starttime, r.endtime
+            FROM rentals r
+            JOIN courts cr ON r.court_id = cr.crid
+            JOIN clubs c ON cr.club = c.cid
+            WHERE c.cid = ? AND cr.crid = ? AND r.date = ?
+        """.trimIndent()
 
             val stm = it.prepareStatement(query)
             stm.setInt(1, cid)
@@ -363,7 +362,24 @@ class RentalsPostGres(private val dataSource: DataSource) : RentalsData {
                 }
             }
 
-            return (0 until 24).filter { it !in bookedHours }
+            val availableHours = (0 until 24).filter { it !in bookedHours }
+            if (availableHours.isEmpty()) return emptyList()
+
+            val ranges = mutableListOf<Pair<Int, Int>>()
+            var start = availableHours.first()
+            var end = start
+
+            for (i in 1 until availableHours.size) {
+                if (availableHours[i] == end + 1) {
+                    end = availableHours[i]
+                } else {
+                    ranges.add(Pair(start, end + 1))
+                    start = availableHours[i]
+                    end = availableHours[i]
+                }
+            }
+            ranges.add(Pair(start, end + 1))
+            return ranges
         }
     }
 

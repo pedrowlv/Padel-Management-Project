@@ -27,6 +27,7 @@ async function afterLogin(mainContent){
         const user = await usersData.matchUser(name, password)
         sessionStorage.removeItem('loginData');
         sessionStorage.setItem('token', user.token);
+        sessionStorage.setItem('uid', user.id);
         setGlobalToken(user.token)
         loginViews.viewAfterLogin(mainContent, name)
     } catch(error) {

@@ -2,54 +2,55 @@ import {div, h1, button, img, input, form, a} from "../html/DLS.js";
 import {helpers} from "../html/HelperFunctions.js";
 
 function viewLogin(mainContent) {
-        const usernameInput = input({
-            type: 'text',
-            className: 'form-control mb-3',
-            placeholder: 'Username',
-            required: true
-        });
+    const usernameInput = input({
+        type: 'text',
+        className: 'form-control mb-3',
+        placeholder: 'Username',
+        required: true
+    });
 
-        usernameInput.addEventListener('keydown', (e) => {
-            if (e.key === ' ' || e.keyCode === 32) {
-            e.preventDefault();
-            }
-         });
+    usernameInput.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.keyCode === 32) {
+        e.preventDefault();
+        }
+     });
 
-        const passwordInput = input({
-            type: 'password',
-            className: 'form-control mb-3',
-            placeholder: 'Password',
-            required: true
-        });
+    const passwordInput = input({
+        type: 'password',
+        className: 'form-control mb-3',
+        placeholder: 'Password',
+        required: true
+    });
+
     passwordInput.addEventListener('keydown', (e) => {
         if (e.key === ' ' || e.keyCode === 32) {
             e.preventDefault();
         }
     });
 
-        const loginBtn = button(
-            { type: 'submit', className: 'btn login-button w-100' },
-            'Log In'
-        );
+    const loginBtn = button(
+        { type: 'submit', className: 'btn login-button w-100' },
+        'Log In'
+    );
 
-        const loginForm = form(
-            { className: 'mt-3' },
-            div({ className: 'mb-3' }, usernameInput),
-            div({ className: 'mb-3' }, passwordInput),
-            loginBtn
-        );
+    const loginForm = form(
+        { className: 'mt-3' },
+        div({ className: 'mb-3' }, usernameInput),
+        div({ className: 'mb-3' }, passwordInput),
+        loginBtn
+    );
 
-        loginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const username = usernameInput.value.trim();
-            const password = passwordInput.value.trim();
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
 
-            if (!username || !password) {
-                alert('Plase fill in all fields');
-            }
-            sessionStorage.setItem('loginData', JSON.stringify({name: username, password: password}));
-            window.location.hash = `#afterlogin`;
-        });
+        if (!username || !password) {
+            alert('Plase fill in all fields');
+        }
+        sessionStorage.setItem('loginData', JSON.stringify({name: username, password: password}));
+        window.location.hash = `#afterlogin`;
+    });
 
     const signupText = div(
         { className: 'text-center mt-3' },
@@ -62,36 +63,36 @@ function viewLogin(mainContent) {
         }, 'Sign up')
     );
 
-        const logoImage = img({
-            src: 'https://cdn-icons-png.flaticon.com/128/18579/18579811.png',
-            alt: 'Logo',
-            className: 'mx-auto d-block mb-4',
-            style: 'width: 100px; height: 100px;'
-        });
+    const logoImage = img({
+        src: 'https://cdn-icons-png.flaticon.com/128/18579/18579811.png',
+        alt: 'Logo',
+        className: 'mx-auto d-block mb-4',
+        style: 'width: 100px; height: 100px;'
+    });
 
-        const loginContainer = div(
-            { className: 'container mt-5' },
+    const loginContainer = div(
+        { className: 'container mt-5' },
+        div(
+            { className: 'row justify-content-center' },
             div(
-                { className: 'row justify-content-center' },
+                { className: 'col-md-6 col-lg-4' },
                 div(
-                    { className: 'col-md-6 col-lg-4' },
+                    { className: 'card shadow' },
                     div(
-                        { className: 'card shadow' },
-                        div(
-                            { className: 'card-header text-center', style: 'background-color: #c9f6b0;' },
-                            h1({ className: 'h4 mb-0' }, 'Login')
-                        ),
-                        div(
-                            { className: 'card-body' },
-                            logoImage,
-                            loginForm,
-                            signupText
-                        )
+                        { className: 'card-header text-center', style: 'background-color: #c9f6b0;' },
+                        h1({ className: 'h4 mb-0' }, 'Login')
+                    ),
+                    div(
+                        { className: 'card-body' },
+                        logoImage,
+                        loginForm,
+                        signupText
                     )
                 )
             )
-        );
-        mainContent.replaceChildren(loginContainer);
+        )
+    );
+    mainContent.replaceChildren(loginContainer);
 }
 
 function viewSignUp(mainContent) {

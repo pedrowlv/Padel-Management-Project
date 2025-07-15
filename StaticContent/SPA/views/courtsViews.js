@@ -218,7 +218,7 @@ function viewCourtDetails(court, mainContent) {
         h1({ className: 'mb-3' }, "Court Details"),
         div(
             { className: 'card' },
-            div({ className: 'card-header' }, h1({}, court.name)),
+            div({ className: 'card-header bg-primary text-white' }, h1({}, court.name)),
             div(
                 { className: 'card-body' },
                 ul(

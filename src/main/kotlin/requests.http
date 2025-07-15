@@ -38,7 +38,7 @@ Content-Type: application/json
 }
 
 ### Get Court By Id
-GET http://localhost:8080/courts/1
+GET http://localhost:8080/courts/2
 accept: application/json
 
 ### Get Courts By Club
@@ -81,7 +81,7 @@ GET http://localhost:8080/rentals/users/1?limit=6&skip=0
 accept: application/json
 
 ### Get available rent hours of court
-GET http://localhost:8080/rentals/courts/?date=2025-11-12&crid=1&cid=1
+GET http://localhost:8080/rentals/courts/?date=2025-07-16&crid=2&cid=2
 accept: application/json
 
 ### Delete a Rental
