@@ -64,8 +64,8 @@ function viewClubCourts(courts, mainContent, cid, limit, skip) {
         const previous = button({className: 'btn btn-primary mt-3'}, "Previous");
         previous.addEventListener('click', () => {
             if (courts.previous) {
-                courtsData.state.skip -= limit;
-                courtsHandler.getClubCourts(mainContent, {cid});
+                const newSkip = skip - limit;
+                window.location.href = `#clubs/${cid}/courts?skip=${newSkip}&limit=${limit}`;
             }
         });
 

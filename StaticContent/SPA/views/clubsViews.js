@@ -207,13 +207,13 @@ function viewClubsByName(clubs, mainContent, name, limit, skip) {
 
         prevBtn.addEventListener('click', () => {
             if (clubs.previous) {
-                const newSkip = clubsData.state.skip - limit;
+                const newSkip = skip - limit;
                 window.location.href = `#clubs/search/?name=${savedName}&limit=${limit}&skip=${newSkip}`;
             }
         });
         nextBtn.addEventListener('click', () => {
             if (clubs.next) {
-                const newSkip = clubsData.state.skip + limit;
+                const newSkip = skip + limit;
                 window.location.href = `#clubs/search/?name=${savedName}&limit=${limit}&skip=${newSkip}`;
             }
         });

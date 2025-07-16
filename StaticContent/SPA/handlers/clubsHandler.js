@@ -11,7 +11,7 @@ async function getClubs(mainContent, params, queryParams) {
         const clubs = await clubsData.fetchClubs(limitValue, skipValue);
         clubViews.viewClubs(clubs, mainContent, limitValue, skipValue);
     } catch (error) {
-        console.error("Erro ao buscar clubes:", error);
+        console.error("Error getting clubs:", error);
         errorViews.viewError(mainContent, error.message)
     }
 }
@@ -21,7 +21,7 @@ async function getClubById(mainContent, params) {
         const club = await clubsData.fetchClubById(params.cid);
         clubViews.viewClubById(club, mainContent);
     } catch (error) {
-        console.error("Erro ao buscar clube:", error);
+        console.error("Error getting club:", error);
         errorViews.viewError(mainContent, error.message)
     }
 }
@@ -35,7 +35,7 @@ async function getClubsByName(mainContent, params, queryParams) { // 'params' se
         const clubs = await clubsData.fetchClubsByName(clubName, limitValue, skipValue);
         clubViews.viewClubsByName(clubs, mainContent, clubName, limitValue, skipValue);
     } catch (error) {
-        console.error("Erro ao buscar clubes por nome:", error);
+        console.error("Error fetching clubs by name:", error);
         errorViews.viewError(mainContent, error.message)
     }
 }
@@ -46,7 +46,7 @@ async function createClub(mainContent, params) {
         const created = await clubsData.createClub(params.name);
         clubViews.viewClubById(created, mainContent);
     } catch (error) {
-        console.error("Erro ao criar Clube:", error);
+        console.error("Error creating club:", error);
         errorViews.viewError(mainContent, error.message)
     }
 }

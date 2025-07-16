@@ -51,7 +51,7 @@ function hashChangeHandler(){
     if (query) {
         query.split('&').forEach(param => {
             const [key, value] = param.split('=');
-            queryParams[key] = decodeURIComponent(value);
+            queryParams[key] = value;
         });
     }
 
